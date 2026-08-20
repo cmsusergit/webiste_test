@@ -590,7 +590,7 @@ function QualityProcess() {
   const [hoveredStepIndex, setHoveredStepIndex] = useState<number | null>(null)
 
   return (
-    <section className="relative py-16 lg:py-24 bg-cream overflow-hidden border-t border-sand/60">
+    <section className="relative py-8 lg:py-12 bg-cream overflow-hidden border-t border-sand/60">
       {/* South Asian Mandala Watermark Pattern */}
       <div className="absolute inset-0 pointer-events-none opacity-30">
         <MandalaSvgBackground accentColor="rgba(198, 40, 40, 0.1)" />
@@ -598,50 +598,50 @@ function QualityProcess() {
 
       <div className="relative max-w-[1280px] mx-auto px-4 lg:px-8">
         {/* Section Header */}
-        <div className="text-center mb-14 animate-fade-in-up">
+        <div className="text-center mb-6 animate-fade-in-up">
           <SectionLabel center>Processing Journey</SectionLabel>
-          <h2 className="font-serif text-4xl lg:text-5xl font-bold text-charcoal mb-3">
+          <h2 className="font-serif text-3xl lg:text-4xl font-bold text-charcoal mb-2">
             From Pulse to Pack
           </h2>
           <p className="text-charcoal/65 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
-            Hover over the stacked process cards to bring any stage to the front with our interactive uneven wave ripple effect.
+            Hover over any process card to expand its details and bring it to the front with our interactive wavy ripple effect.
           </p>
         </div>
 
-        {/* ─── DESKTOP VIEW: Closely Overlapping Uneven Height Wave Card Stack ──── */}
+        {/* ─── DESKTOP VIEW: Tightly Stacked Card Deck (Card 01 on top, Edge Peeking, Uneven Wave) ─── */}
         <div className="hidden lg:block relative py-12 px-2 mb-10 overflow-visible">
           <div
-            className="flex items-center justify-center -space-x-16 xl:-space-x-12 relative z-10 py-6 max-w-full mx-auto"
+            className="flex items-center justify-center -space-x-32 xl:-space-x-36 relative z-10 py-6 max-w-full mx-auto"
             onMouseLeave={() => setHoveredStepIndex(null)}
           >
             {qualitySteps.map((step, idx) => {
               // Uneven height stagger & sine wave vertical offset in resting state
               const normalizedIndex = idx / 8
-              const baseSinOffset = Math.sin(normalizedIndex * Math.PI * 2) * 26 + (idx % 2 === 1 ? -16 : 10)
+              const baseSinOffset = Math.sin(normalizedIndex * Math.PI * 2) * 28 + (idx % 2 === 1 ? -18 : 12)
 
-              // Calculate distance, z-index, and hover wave elevation from hovered card
+              // Default stacking order: First card (01. Planting) stacked on top of others!
+              let zIndex = 30 - idx * 2
               let hoverWaveY = 0
               let hoverScale = 1
               let hoverRotate = 0
-              let zIndex = 10 + idx
 
               if (hoveredStepIndex !== null) {
                 const distance = Math.abs(idx - hoveredStepIndex)
                 if (distance === 0) {
-                  hoverWaveY = -30 // Hovered card pops out to front highest
-                  hoverScale = 1.12
+                  hoverWaveY = -34 // Hovered card pops out to front highest & expands
+                  hoverScale = 1.15
                   hoverRotate = 0
                   zIndex = 50 // Bring card to absolute front!
                 } else if (distance === 1) {
-                  hoverWaveY = -16 // 1st adjacent neighbors wave up
-                  hoverScale = 1.05
-                  hoverRotate = idx < hoveredStepIndex ? -3 : 3
+                  hoverWaveY = -18 // 1st adjacent neighbors wave up
+                  hoverScale = 1.06
+                  hoverRotate = idx < hoveredStepIndex ? -3.5 : 3.5
                   zIndex = 40
                 } else if (distance === 2) {
                   hoverWaveY = -8 // 2nd adjacent neighbors wave up slightly
                   hoverScale = 1.02
                   hoverRotate = idx < hoveredStepIndex ? -1.5 : 1.5
-                  zIndex = 30
+                  zIndex = 35
                 }
               }
 
@@ -655,25 +655,25 @@ function QualityProcess() {
                     transform: `translateY(${baseSinOffset + hoverWaveY}px) scale(${hoverScale}) rotate(${hoverRotate}deg)`,
                     zIndex: zIndex,
                   }}
-                  className={`group relative w-48 sm:w-52 xl:w-56 shrink-0 bg-white/95 backdrop-blur-md border rounded-3xl p-4 text-left cursor-pointer transition-all duration-300 ease-out shadow-lg flex flex-col justify-between origin-bottom ${
+                  className={`group relative w-56 sm:w-60 xl:w-64 shrink-0 bg-white/95 backdrop-blur-md border rounded-3xl p-5 text-left cursor-pointer transition-all duration-300 ease-out shadow-xl flex flex-col justify-between origin-bottom ${
                     isHovered
-                      ? 'border-gold ring-4 ring-gold/40 shadow-2xl bg-white'
-                      : 'border-sand/80 hover:border-gold/60'
+                      ? 'border-gold ring-4 ring-gold/40 shadow-2xl bg-white ring-offset-2'
+                      : 'border-sand/90 hover:border-gold/70'
                   }`}
                 >
                   <div>
                     {/* Header Pill */}
-                    <div className="flex items-center justify-between mb-2.5">
-                      <span className="font-serif text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="font-serif text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-0.5 rounded-full border border-primary/20">
                         Stage {step.step}
                       </span>
-                      <span className="text-[11px] font-serif font-bold text-gold">
+                      <span className="text-xs font-serif font-bold text-gold bg-gold/15 px-2 py-0.5 rounded-md border border-gold/30">
                         0{idx + 1}
                       </span>
                     </div>
 
                     {/* Process Image */}
-                    <div className="w-full h-28 sm:h-32 rounded-2xl overflow-hidden mb-2.5 border border-sand/70 shadow-xs relative bg-cream">
+                    <div className="w-full h-32 sm:h-36 rounded-2xl overflow-hidden mb-3 border border-sand/70 shadow-xs relative bg-cream">
                       <img
                         src={step.image}
                         alt={step.title}
@@ -683,18 +683,18 @@ function QualityProcess() {
                     </div>
 
                     {/* Stage Title */}
-                    <h3 className="font-serif text-sm font-bold text-charcoal mb-1 group-hover:text-primary transition-colors line-clamp-1">
+                    <h3 className="font-serif text-base font-bold text-charcoal mb-1.5 group-hover:text-primary transition-colors line-clamp-1">
                       {step.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-[11px] text-charcoal/70 leading-snug line-clamp-3">
+                    <p className="text-xs text-charcoal/70 leading-relaxed line-clamp-3">
                       {step.description}
                     </p>
                   </div>
 
                   {/* Bottom Accent */}
-                  <div className="mt-3 pt-2 border-t border-sand/60 flex items-center justify-between text-[10px] font-bold text-charcoal/50 group-hover:text-gold transition-colors">
+                  <div className="mt-4 pt-2.5 border-t border-sand/60 flex items-center justify-between text-[10px] font-bold text-charcoal/50 group-hover:text-gold transition-colors">
                     <span>Laxmi Process</span>
                     <span>→</span>
                   </div>
