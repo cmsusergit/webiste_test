@@ -4,7 +4,6 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import VerticalSocialBar from './components/VerticalSocialBar'
-import type { Language } from './translations'
 import Home from './pages/Home'
 import About from './pages/About'
 import Products from './pages/Products'
@@ -28,7 +27,6 @@ function getInitialState(): { page: Page; productId: string | null } {
 export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>(() => getInitialState().page)
   const [selectedProductId, setSelectedProductId] = useState<string | null>(() => getInitialState().productId)
-  const [lang, setLang] = useState<Language>('en')
 
   useEffect(() => {
     const syncStateFromHash = () => {
@@ -62,23 +60,20 @@ export default function App() {
       <Header
         currentPage={currentPage}
         navigate={navigate}
-        lang={lang}
-        setLang={setLang}
       />
 
       <main>
-        {currentPage === 'home' && <Home navigate={navigate} lang={lang} />}
-        {currentPage === 'about' && <About navigate={navigate} lang={lang} />}
+        {currentPage === 'home' && <Home navigate={navigate} />}
+        {currentPage === 'about' && <About navigate={navigate} />}
         {currentPage === 'products' && (
           <Products
             navigate={navigate}
             initialProductId={selectedProductId}
-            lang={lang}
           />
         )}
-        {currentPage === 'quality' && <Quality navigate={navigate} lang={lang} />}
-        {currentPage === 'gallery' && <Gallery navigate={navigate} lang={lang} />}
-        {currentPage === 'contact' && <Contact navigate={navigate} lang={lang} />}
+        {currentPage === 'quality' && <Quality navigate={navigate} />}
+        {currentPage === 'gallery' && <Gallery navigate={navigate} />}
+        {currentPage === 'contact' && <Contact navigate={navigate} />}
       </main>
 
       <Footer navigate={navigate} />

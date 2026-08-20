@@ -2,11 +2,9 @@ import { useState } from 'react'
 import type { NavigateFn } from '../types'
 import { products } from '../data'
 import ScrollReveal from '../components/ScrollReveal'
-import { translations, type Language } from '../translations'
 
 interface ContactProps {
   navigate: NavigateFn
-  lang?: Language
 }
 
 interface FormData {
@@ -29,10 +27,7 @@ const initialForm: FormData = {
   message: '',
 }
 
-export default function Contact({ navigate, lang = 'en' }: ContactProps) {
-  const t = translations[lang]
-  const hero = t.contactHero
-
+export default function Contact({ navigate }: ContactProps) {
   const [form, setForm] = useState<FormData>(initialForm)
   const [submitted, setSubmitted] = useState(false)
 
@@ -58,16 +53,16 @@ export default function Contact({ navigate, lang = 'en' }: ContactProps) {
         </div>
         <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
           <nav className="flex items-center gap-2 text-xs text-white/40 mb-6">
-            <button onClick={() => navigate('home')} className="hover:text-white/70 transition-colors">{t.home}</button>
+            <button onClick={() => navigate('home')} className="hover:text-white/70 transition-colors">Home</button>
             <span>/</span>
-            <span className="text-white/65">{t.contact}</span>
+            <span className="text-white/65">Contact</span>
           </nav>
-          <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3">{hero.tag}</p>
+          <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3">📞 Get In Touch</p>
           <h1 className="font-serif text-4xl lg:text-5xl font-semibold text-white mb-4">
-            {hero.title}
+            We're Here to Help You
           </h1>
           <p className="text-white/75 max-w-lg leading-relaxed text-base">
-            {hero.desc}
+            Have questions about bulk orders, dealership opportunities, or product details? Reach out to our team at Vasad, Gujarat.
           </p>
         </div>
       </div>

@@ -1,11 +1,9 @@
 import type { NavigateFn } from '../types'
 import { qualitySteps, certifications } from '../data'
 import ScrollReveal from '../components/ScrollReveal'
-import { translations, type Language } from '../translations'
 
 interface QualityProps {
   navigate: NavigateFn
-  lang?: Language
 }
 
 const qualityDetails = [
@@ -29,10 +27,7 @@ const qualityDetails = [
   },
 ]
 
-export default function Quality({ navigate, lang = 'en' }: QualityProps) {
-  const t = translations[lang]
-  const hero = t.qualityHero
-
+export default function Quality({ navigate }: QualityProps) {
   return (
     <div className="min-h-screen bg-cream pt-24">
       {/* Hero */}
@@ -46,16 +41,16 @@ export default function Quality({ navigate, lang = 'en' }: QualityProps) {
         </div>
         <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
           <nav className="flex items-center gap-2 text-xs text-white/40 mb-6 animate-fade-in-up">
-            <button onClick={() => navigate('home')} className="hover:text-white/70 transition-colors">{t.home}</button>
+            <button onClick={() => navigate('home')} className="hover:text-white/70 transition-colors">Home</button>
             <span>/</span>
-            <span className="text-white/65">{t.quality}</span>
+            <span className="text-white/65">Quality</span>
           </nav>
-          <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3 animate-fade-in-up">{hero.tag}</p>
+          <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3 animate-fade-in-up">🔬 Farm to Pack Journey</p>
           <h1 className="font-serif text-4xl lg:text-6xl font-semibold text-white mb-5 max-w-2xl leading-tight animate-fade-in-up-delay-1">
-            {hero.title}
+            Uncompromised Quality & Purity
           </h1>
           <p className="text-white/75 max-w-xl leading-relaxed text-base animate-fade-in-up-delay-2">
-            {hero.desc}
+            Our 7-step quality control process ensures every grain of Laxmi Toor Dal meets international standards for cleanliness, taste, and nutrition.
           </p>
         </div>
       </div>

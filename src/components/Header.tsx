@@ -1,27 +1,23 @@
 import { useState, useEffect } from 'react'
 import type { Page, NavigateFn } from '../types'
 import { brandAssets } from '../data'
-import { translations, type Language } from '../translations'
 
 interface HeaderProps {
   currentPage: Page
   navigate: NavigateFn
-  lang: Language
-  setLang: (lang: Language) => void
 }
 
-export default function Header({ currentPage, navigate, lang, setLang }: HeaderProps) {
+export default function Header({ currentPage, navigate }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const t = translations[lang]
 
   const navLinks: { label: string; page: Page }[] = [
-    { label: t.home, page: 'home' },
-    { label: t.about, page: 'about' },
-    { label: t.products, page: 'products' },
-    { label: t.quality, page: 'quality' },
-    { label: t.gallery, page: 'gallery' },
-    { label: t.contact, page: 'contact' },
+    { label: 'Home', page: 'home' },
+    { label: 'About Us', page: 'about' },
+    { label: 'Products', page: 'products' },
+    { label: 'Quality', page: 'quality' },
+    { label: 'Gallery', page: 'gallery' },
+    { label: 'Contact', page: 'contact' },
   ]
 
   useEffect(() => {
@@ -66,7 +62,7 @@ export default function Header({ currentPage, navigate, lang, setLang }: HeaderP
               </span>
             </div>
             <p className="text-gold font-semibold text-xs lg:text-sm tracking-wider mt-0.5">
-              {t.brandSubtitle}
+              Dana Dana Swaad Ka Khazana
             </p>
           </div>
         </button>
@@ -97,38 +93,6 @@ export default function Header({ currentPage, navigate, lang, setLang }: HeaderP
 
         {/* Right actions */}
         <div className="flex items-center gap-2 shrink-0">
-          {/* Language Switcher Control (EN / GUJ) */}
-          <div
-            className={`flex items-center p-0.5 rounded-xl border transition-all ${
-              isLight
-                ? 'bg-sand/80 border-sand text-charcoal shadow-2xs'
-                : 'bg-white/10 border-white/20 text-white'
-            }`}
-          >
-            <button
-              onClick={() => setLang('en')}
-              title="English (Default)"
-              className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all ${
-                lang === 'en'
-                  ? 'bg-primary text-white shadow-2xs'
-                  : 'hover:bg-white/30 opacity-70 hover:opacity-100'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              onClick={() => setLang('gu')}
-              title="ગુજરાતી (Gujarati)"
-              className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-all ${
-                lang === 'gu'
-                  ? 'bg-primary text-white shadow-2xs'
-                  : 'hover:bg-white/30 opacity-70 hover:opacity-100'
-              }`}
-            >
-              ગુજ
-            </button>
-          </div>
-
           <a
             href="https://wa.me/919825045598"
             target="_blank"
@@ -146,7 +110,7 @@ export default function Header({ currentPage, navigate, lang, setLang }: HeaderP
             onClick={() => handleNav('contact')}
             className="hidden lg:block px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary-dark transition-colors"
           >
-            {t.enquireNow}
+            Enquire Now
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}

@@ -2,17 +2,15 @@ import { useState, useEffect } from 'react'
 import type { NavigateFn } from '../types'
 import { products, testimonials, stats, qualitySteps, brandAssets, processingStages, certifications } from '../data'
 import ScrollReveal from '../components/ScrollReveal'
-import { translations, type Language } from '../translations'
 
 interface HomeProps {
   navigate: NavigateFn
-  lang?: Language
 }
 
-export default function Home({ navigate, lang = 'en' }: HomeProps) {
+export default function Home({ navigate }: HomeProps) {
   return (
     <>
-      <HeroSection navigate={navigate} lang={lang} />
+      <HeroSection navigate={navigate} />
       <ScrollReveal><TrustBar /></ScrollReveal>
       <ScrollReveal><FeaturedProducts navigate={navigate} /></ScrollReveal>
       <ScrollReveal><AboutSection navigate={navigate} /></ScrollReveal>
@@ -29,9 +27,13 @@ export default function Home({ navigate, lang = 'en' }: HomeProps) {
 
 // ─── Hero Slides Data ─────────────────────────────────────────────────────────
 
-const heroSlidesData = [
+const heroSlides = [
   {
     id: 'oily-toor-dal',
+    title: 'Laxmi Super Premium Toor Dal',
+    subtitle: 'Vasad Famous — Naturally Oily Polished',
+    tag: '⭐ Vasad\'s No.1 Authentic Brand',
+    desc: 'Sourced from rich golden harvests of Vasad, Gujarat. Naturally processed with pure sesame oil for authentic aroma, rich taste, and 100% purity.',
     bgImage: 'https://toordal.com/wp-content/uploads/2017/08/oily-min.jpg',
     productPhoto: 'https://images.unsplash.com/photo-1612708056732-9e5bc0016178?w=600&h=420&fit=crop&auto=format',
     badge: '✨ #1 Bestseller',
@@ -40,6 +42,10 @@ const heroSlidesData = [
   },
   {
     id: 'unpolished-toor-dal',
+    title: 'Daily Feast Unpolished Toor Dal',
+    subtitle: 'Pure & Natural — Intact Dietary Fibre',
+    tag: '🌿 Zero Added Oil or Water',
+    desc: 'Processed without added oil or water to keep natural dietary fibre intact. Fast-cooking, wholesome, and nutritious for every Indian home.',
     bgImage: 'https://toordal.com/wp-content/uploads/2017/08/plain-min.jpg',
     productPhoto: 'https://images.unsplash.com/photo-1590517136325-5ddc364fc36f?w=600&h=420&fit=crop&auto=format',
     badge: '🌱 100% Unpolished',
@@ -48,6 +54,10 @@ const heroSlidesData = [
   },
   {
     id: 'vasad-facility',
+    title: 'Vasad Automated Sortex Facility',
+    subtitle: 'From Harvest to Hygienic BOPP Packaging',
+    tag: '⚡ 65+ Years Milling Heritage',
+    desc: 'Equipped with 2048-camera optical Sortex colour sorting machines and automated weighing to ensure every grain of Laxmi Toor Dal meets stringent purity standards.',
     bgImage: 'https://toordal.com/wp-content/uploads/2017/03/toor-dal-300x198.jpg',
     productPhoto: 'https://toordal.com/wp-content/uploads/2017/01/PROCESSING-A.png',
     badge: '🏭 Vasad Milling Plant',
@@ -58,20 +68,12 @@ const heroSlidesData = [
 
 // ─── Hero Component ──────────────────────────────────────────────────────────
 
-function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: Language }) {
+function HeroSection({ navigate }: { navigate: NavigateFn }) {
   const SLIDE_DURATION = 5000
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0)
   const [isAutoPlaying, setIsAutoPlaying] = useState(true)
   const [progress, setProgress] = useState(0)
-  const t = translations[lang]
-
-  const slideData = heroSlidesData[currentSlideIndex]
-  const slideText = t.slides[currentSlideIndex] || t.slides[0]
-
-  const slide = {
-    ...slideData,
-    ...slideText,
-  }
+  const slide = heroSlides[currentSlideIndex]
 
   // Auto-advance slides with sleek continuous progress bar
   useEffect(() => {
@@ -85,7 +87,7 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
       const currentProgress = Math.min((elapsed / SLIDE_DURATION) * 100, 100)
       setProgress(currentProgress)
       if (elapsed >= SLIDE_DURATION) {
-        setCurrentSlideIndex((prev) => (prev + 1) % heroSlidesData.length)
+        setCurrentSlideIndex((prev) => (prev + 1) % heroSlides.length)
         setProgress(0)
       }
     }, 30)
@@ -96,28 +98,28 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
   const nextSlide = () => {
     setIsAutoPlaying(false)
     setProgress(0)
-    setCurrentSlideIndex((prev) => (prev + 1) % heroSlidesData.length)
+    setCurrentSlideIndex((prev) => (prev + 1) % heroSlides.length)
   }
 
   const prevSlide = () => {
     setIsAutoPlaying(false)
     setProgress(0)
-    setCurrentSlideIndex((prev) => (prev - 1 + heroSlidesData.length) % heroSlidesData.length)
+    setCurrentSlideIndex((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
   }
 
   return (
     <section
-      className="relative min-h-[85vh] lg:min-h-[600px] lg:max-h-[800px] py-16 lg:py-24 flex items-center overflow-hidden bg-charcoal"
+      className="relative min-h-[85vh] lg:min-h-[600px] lg:max-h-[800px] py-16 lg:py-24 flex items-center overflow-hidden bg-primary-dark"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
     >
       {/* Animated Background Slideshow */}
-      {heroSlidesData.map((item, idx) => (
+      {heroSlides.map((item, idx) => (
         <div
           key={item.id}
           className={`absolute inset-0 transition-all duration-1000 ease-out ${
             idx === currentSlideIndex
-              ? 'opacity-40 scale-100 z-0'
+              ? 'opacity-35 scale-100 z-0'
               : 'opacity-0 scale-105 z-[-1]'
           }`}
         >
@@ -129,13 +131,13 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
         </div>
       ))}
 
-      {/* Radial Gradient Overlays for High Text Contrast */}
-      <div className="absolute inset-0 bg-gradient-to-r from-charcoal/95 via-charcoal/80 to-charcoal/40 z-10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-transparent to-charcoal/50 z-10" />
+      {/* Radial Reddish Gradient Overlays matching inner page hero styling */}
+      <div className="absolute inset-0 bg-gradient-to-r from-primary-dark/95 via-primary-dark/85 to-primary-dark/50 z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-transparent to-primary-dark/60 z-10" />
 
       {/* Decorative Gold Glow Orbs */}
-      <div className="absolute top-1/4 -left-20 w-80 h-80 bg-gold/15 rounded-full blur-3xl pointer-events-none z-10 animate-pulse-slow" />
-      <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-primary/20 rounded-full blur-3xl pointer-events-none z-10 animate-float-delayed" />
+      <div className="absolute top-1/4 -left-20 w-80 h-80 bg-gold/20 rounded-full blur-3xl pointer-events-none z-10 animate-pulse-slow" />
+      <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-gold/15 rounded-full blur-3xl pointer-events-none z-10 animate-float-delayed" />
 
       {/* Hero Main Content Grid */}
       <div className="relative z-20 max-w-[1280px] mx-auto px-5 lg:px-10 pt-20 lg:pt-24 pb-8 lg:pb-12 w-full">
@@ -150,23 +152,23 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
             </div>
 
             <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] text-white font-bold leading-[1.12] mb-5">
-              {t.goodFoodBegins} <br className="hidden sm:block" />
+              Good Food Begins With <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-cream to-white">
                 {slide.title}
               </span>
             </h1>
 
-            <p className="text-white/80 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 max-w-xl transition-all duration-500">
+            <p className="text-white/85 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 max-w-xl transition-all duration-500">
               {slide.desc}
             </p>
 
-            {/* Action Buttons */}
+            {/* Action Buttons with High-Contrast Gold Theme */}
             <div className="flex flex-wrap items-center gap-3.5 mb-8">
               <button
                 onClick={() => navigate('products')}
-                className="px-6 py-3.5 bg-primary text-white font-semibold text-sm rounded-xl hover:bg-primary-light shadow-lg hover:shadow-primary/30 transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2"
+                className="px-6 py-3.5 bg-gold text-charcoal font-bold text-sm rounded-xl hover:bg-turmeric shadow-lg hover:shadow-gold/30 transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2"
               >
-                <span>{t.exploreProducts}</span>
+                <span>Explore All Products</span>
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
@@ -174,9 +176,9 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
               
               <button
                 onClick={() => navigate('contact')}
-                className="px-6 py-3.5 bg-white/10 backdrop-blur-md text-white font-semibold text-sm rounded-xl border border-white/25 hover:bg-white/20 transition-all duration-200 hover:-translate-y-0.5"
+                className="px-6 py-3.5 bg-white/12 backdrop-blur-md text-white font-semibold text-sm rounded-xl border border-white/30 hover:bg-white/25 transition-all duration-200 hover:-translate-y-0.5"
               >
-                {t.bulkOrder}
+                Bulk Order Enquiry
               </button>
             </div>
 
@@ -184,15 +186,15 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
             <div className="pt-4 border-t border-white/15 grid grid-cols-3 gap-3 max-w-lg">
               <div>
                 <p className="font-serif text-xl lg:text-2xl font-bold text-gold">1959</p>
-                <p className="text-[11px] text-white/60 font-medium">{t.legacySince}</p>
+                <p className="text-[11px] text-white/60 font-medium">Legacy Since</p>
               </div>
               <div>
                 <p className="font-serif text-xl lg:text-2xl font-bold text-gold">100%</p>
-                <p className="text-[11px] text-white/60 font-medium">{t.vasadProcessed}</p>
+                <p className="text-[11px] text-white/60 font-medium">Vasad Processed</p>
               </div>
               <div>
                 <p className="font-serif text-xl lg:text-2xl font-bold text-gold">50K+ MT</p>
-                <p className="text-[11px] text-white/60 font-medium">{t.annualCapacity}</p>
+                <p className="text-[11px] text-white/60 font-medium">Annual Capacity</p>
               </div>
             </div>
           </div>
@@ -201,7 +203,7 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
           <div className="lg:col-span-5 relative flex flex-col items-center gap-4">
             
             {/* Bouncy Floating Interactive Card — SLIDE IN FROM LEFT */}
-            <div key={`card-${slide.id}`} className="relative w-full max-w-md h-[340px] flex flex-col justify-between bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl p-4 sm:p-5 shadow-2xl animate-float animate-slide-in-left">
+            <div key={`card-${slide.id}`} className="relative w-full max-w-md h-[340px] flex flex-col justify-between bg-black/30 backdrop-blur-xl border border-white/20 rounded-3xl p-4 sm:p-5 shadow-2xl animate-float animate-slide-in-left">
               
               {/* Badge */}
               <div className="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full bg-gold text-charcoal font-bold text-[11px] shadow-md">
@@ -209,13 +211,13 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
               </div>
 
               {/* Toor Dal Product Photo Container */}
-              <div className="relative rounded-2xl overflow-hidden h-44 bg-charcoal/40 mb-3 border border-white/15 group shrink-0">
+              <div className="relative rounded-2xl overflow-hidden h-44 bg-primary-dark/60 mb-3 border border-white/20 group shrink-0">
                 <img
                   src={slide.productPhoto}
                   alt={slide.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/95 via-primary-dark/30 to-transparent" />
                 <div className="absolute bottom-2.5 left-3 right-3 text-white">
                   <p className="text-[10px] font-semibold text-gold uppercase tracking-wider truncate">{slide.subtitle}</p>
                   <p className="font-serif text-base font-semibold leading-snug truncate">{slide.title}</p>
@@ -237,9 +239,9 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
               {/* Quick View Button */}
               <button
                 onClick={() => navigate('products')}
-                className="w-full py-2.5 bg-white text-charcoal hover:bg-gold font-semibold text-xs rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 shadow-md shrink-0"
+                className="w-full py-2.5 bg-white text-charcoal hover:bg-gold font-bold text-xs rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 shadow-md shrink-0"
               >
-                <span>{t.viewSpecs}</span>
+                <span>View Toor Dal Specifications</span>
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
@@ -251,7 +253,7 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
               
               {/* Slide Selector Thumbnails */}
               <div className="flex items-center gap-2">
-                {heroSlidesData.map((item, idx) => (
+                {heroSlides.map((item, idx) => (
                   <button
                     key={item.id}
                     onClick={() => {
@@ -268,7 +270,7 @@ function HeroSection({ navigate, lang = 'en' }: { navigate: NavigateFn; lang?: L
                       0{idx + 1}
                     </span>
                     <span className="hidden sm:inline text-[11px] max-w-[80px] truncate">
-                      {(t.slides[idx]?.title || '').split(' ')[0]}
+                      {item.title.split(' ')[0]}
                     </span>
                   </button>
                 ))}
@@ -459,7 +461,7 @@ function ProductCard({ product, onClick }: ProductCardProps) {
 
 function AboutSection({ navigate }: { navigate: NavigateFn }) {
   return (
-    <section className="relative py-12 lg:py-16 bg-gradient-to-b from-[#F7F2E7] via-[#F3EBDC] to-[#F7F2E7] overflow-hidden border-t border-sand/60">
+    <section className="relative py-12 lg:py-16 bg-gradient-to-b from-cream via-sand/50 to-cream overflow-hidden border-t border-sand/60">
       <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div className="relative animate-fade-in-up">
@@ -519,7 +521,7 @@ function AboutSection({ navigate }: { navigate: NavigateFn }) {
 
 function ProcessingStagesSection() {
   return (
-    <section className="relative py-12 lg:py-16 bg-[#EFE9DB] border-y border-sand/80 overflow-hidden">
+    <section className="relative py-12 lg:py-16 bg-sand/60 border-y border-sand/80 overflow-hidden">
       {/* Decorative Vector Wave Accent */}
       <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent opacity-60" />
 
@@ -573,7 +575,7 @@ function ProcessingStagesSection() {
 
 function QualityProcess() {
   return (
-    <section className="relative py-12 lg:py-16 bg-gradient-to-b from-cream via-[#F2ECE0] to-cream overflow-hidden">
+    <section className="relative py-12 lg:py-16 bg-gradient-to-b from-cream via-sand/40 to-cream overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
         <div className="text-center mb-14 animate-fade-in-up">
           <SectionLabel center>Our Process</SectionLabel>
@@ -609,7 +611,7 @@ function QualityProcess() {
 
 function CertificationsSection() {
   return (
-    <section className="relative py-10 lg:py-12 bg-[#EFE9DB] border-b border-sand">
+    <section className="relative py-10 lg:py-12 bg-sand/60 border-b border-sand">
       <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
         <div className="text-center mb-10 animate-fade-in-up">
           <SectionLabel center>Quality & Exports</SectionLabel>

@@ -1,19 +1,14 @@
 import { useState } from 'react'
 import type { NavigateFn } from '../types'
 import { galleryImages } from '../data'
-import { translations, type Language } from '../translations'
 
 interface GalleryProps {
   navigate: NavigateFn
-  lang?: Language
 }
 
 const galleryCategories = ['All', 'Products', 'Mill', 'Processing', 'Packaging']
 
-export default function Gallery({ navigate, lang = 'en' }: GalleryProps) {
-  const t = translations[lang]
-  const hero = t.galleryHero
-
+export default function Gallery({ navigate }: GalleryProps) {
   const [activeCategory, setActiveCategory] = useState('All')
   const [lightboxImg, setLightboxImg] = useState<(typeof galleryImages)[0] | null>(null)
 
@@ -35,14 +30,14 @@ export default function Gallery({ navigate, lang = 'en' }: GalleryProps) {
         </div>
         <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
           <nav className="flex items-center gap-2 text-xs text-white/40 mb-6 animate-fade-in-up">
-            <button onClick={() => navigate('home')} className="hover:text-white/70 transition-colors">{t.home}</button>
+            <button onClick={() => navigate('home')} className="hover:text-white/70 transition-colors">Home</button>
             <span>/</span>
-            <span className="text-white/65">{t.gallery}</span>
+            <span className="text-white/65">Gallery</span>
           </nav>
-          <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3 animate-fade-in-up">{hero.tag}</p>
-          <h1 className="font-serif text-4xl lg:text-5xl font-semibold text-white mb-4 animate-fade-in-up-delay-1">{hero.title}</h1>
+          <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3 animate-fade-in-up">📸 Vasad Facility & Heritage</p>
+          <h1 className="font-serif text-4xl lg:text-5xl font-semibold text-white mb-4 animate-fade-in-up-delay-1">Our Heritage in Pictures</h1>
           <p className="text-white/75 max-w-lg leading-relaxed text-base animate-fade-in-up-delay-2">
-            {hero.desc}
+            Take a visual tour of our state-of-the-art milling plants, optical sortex machinery, packaging units, and rich company history spanning over 6 decades.
           </p>
         </div>
       </div>

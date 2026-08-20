@@ -1,11 +1,9 @@
 import type { NavigateFn } from '../types'
 import { stats } from '../data'
 import ScrollReveal from '../components/ScrollReveal'
-import { translations, type Language } from '../translations'
 
 interface AboutProps {
   navigate: NavigateFn
-  lang?: Language
 }
 
 const values = [
@@ -17,10 +15,7 @@ const values = [
   { title: 'Reliability', desc: 'We understand that distributors and bulk buyers depend on us. Reliable supply and timely delivery are non-negotiable commitments.' },
 ]
 
-export default function About({ navigate, lang = 'en' }: AboutProps) {
-  const t = translations[lang]
-  const hero = t.aboutHero
-
+export default function About({ navigate }: AboutProps) {
   return (
     <div className="min-h-screen bg-cream pt-24">
       {/* Hero */}
@@ -34,23 +29,23 @@ export default function About({ navigate, lang = 'en' }: AboutProps) {
         </div>
         <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
           <nav className="flex items-center gap-2 text-xs text-white/40 mb-6">
-            <button onClick={() => navigate('home')} className="hover:text-white/70 transition-colors">{t.home}</button>
+            <button onClick={() => navigate('home')} className="hover:text-white/70 transition-colors">Home</button>
             <span>/</span>
-            <span className="text-white/65">{t.about}</span>
+            <span className="text-white/65">About Us</span>
           </nav>
-          <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3">{hero.tag}</p>
+          <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3">🌟 65+ Years of Trust & Quality</p>
           <h1 className="font-serif text-4xl lg:text-6xl font-semibold text-white mb-5 max-w-2xl leading-tight">
-            {hero.title}
+            Crafting Purity & Taste Since 1959
           </h1>
           <p className="text-white/75 max-w-xl leading-relaxed text-base">
-            {hero.desc}
+            From humble beginnings in Vasad, Gujarat to becoming India's most loved Laxmi Toor Dal brand, explore our heritage of quality milling, sustainable sourcing, and customer commitment.
           </p>
         </div>
       </div>
 
       {/* Story section */}
       <ScrollReveal>
-        <section className="relative py-12 lg:py-16 bg-gradient-to-b from-[#F7F2E7] via-[#F3EBDC] to-[#F7F2E7] overflow-hidden">
+        <section className="relative py-12 lg:py-16 bg-gradient-to-b from-cream via-sand/50 to-cream overflow-hidden">
           <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
               <div className="relative rounded-3xl overflow-hidden h-[400px] lg:h-[520px] bg-sand border-2 border-gold/40 shadow-2xl group">
@@ -105,7 +100,7 @@ export default function About({ navigate, lang = 'en' }: AboutProps) {
 
       {/* Mission / Vision */}
       <ScrollReveal>
-        <section className="relative py-12 lg:py-16 bg-[#EFE9DB] border-b border-sand">
+        <section className="relative py-12 lg:py-16 bg-sand/60 border-b border-sand">
           <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
@@ -161,7 +156,7 @@ export default function About({ navigate, lang = 'en' }: AboutProps) {
 
       {/* Infrastructure */}
       <ScrollReveal>
-        <section className="relative py-12 lg:py-16 bg-gradient-to-b from-[#F7F2E7] via-[#F2ECE0] to-[#F7F2E7] border-t border-sand">
+        <section className="relative py-12 lg:py-16 bg-gradient-to-b from-cream via-sand/40 to-cream border-t border-sand">
           <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
               <div>

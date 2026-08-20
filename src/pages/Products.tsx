@@ -2,12 +2,10 @@ import { useState } from 'react'
 import type { NavigateFn } from '../types'
 import { products } from '../data'
 import type { Product } from '../data'
-import { translations, type Language } from '../translations'
 
 interface ProductsProps {
   navigate: NavigateFn
   initialProductId?: string | null
-  lang?: Language
 }
 
 const categories = [
@@ -27,10 +25,7 @@ const categories = [
   'Super Foods',
 ]
 
-export default function Products({ navigate, initialProductId, lang = 'en' }: ProductsProps) {
-  const t = translations[lang]
-  const hero = t.productsHero
-
+export default function Products({ navigate, initialProductId }: ProductsProps) {
   const [activeCategory, setActiveCategory] = useState('All')
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(
     initialProductId ? (products.find((p) => p.id === initialProductId) ?? null) : null
@@ -62,14 +57,14 @@ export default function Products({ navigate, initialProductId, lang = 'en' }: Pr
         </div>
         <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
           <nav className="flex items-center gap-2 text-xs text-white/50 mb-6 animate-fade-in-up">
-            <button onClick={() => navigate('home')} className="hover:text-white/80 transition-colors">{t.home}</button>
+            <button onClick={() => navigate('home')} className="hover:text-white/80 transition-colors">Home</button>
             <span>/</span>
-            <span className="text-white/75">{t.products}</span>
+            <span className="text-white/75">Products</span>
           </nav>
-          <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3 animate-fade-in-up">{hero.tag}</p>
-          <h1 className="font-serif text-4xl lg:text-5xl font-semibold text-white mb-4 animate-fade-in-up-delay-1">{hero.title}</h1>
+          <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3 animate-fade-in-up">🌱 Authentic Vasad Pulses</p>
+          <h1 className="font-serif text-4xl lg:text-5xl font-semibold text-white mb-4 animate-fade-in-up-delay-1">Our Premium Range of Toor Dal</h1>
           <p className="text-white/75 max-w-lg leading-relaxed text-base animate-fade-in-up-delay-2">
-            {hero.desc}
+            Explore Laxmi Daily Feast's complete selection of unpolished, oily polished, catering toor dal, and premium pulses processed at our ultra-modern Vasad facility.
           </p>
         </div>
       </div>
