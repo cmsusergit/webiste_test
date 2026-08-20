@@ -1,0 +1,11 @@
+{
+  "title": "Laxmi Dals & Pulses — Premium Quality Indian Pulses",
+  "description": "Official website for Laxmi Protein Products (Vasad, Gujarat). Premium quality Toor Dal, Moong Dal, Chana Dal and unpolished pulses trusted since 1959.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": true,
+    "ignoreReducedMotion": false
+  }
+}
