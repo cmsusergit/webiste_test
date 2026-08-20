@@ -2,16 +2,16 @@
 @import 'tailwindcss';
 
 @theme inline {
-  --color-primary: #355C3A;
-  --color-primary-dark: #243F27;
-  --color-primary-light: #4A7A50;
-  --color-secondary: #6F8F45;
-  --color-gold: #D7A93D;
-  --color-turmeric: #C98B2E;
-  --color-cream: #F7F2E7;
-  --color-sand: #E9DFC9;
-  --color-earth: #704B32;
-  --color-charcoal: #252A25;
+  --color-primary: #C62828;
+  --color-primary-dark: #8E0000;
+  --color-primary-light: #E53935;
+  --color-secondary: #FF8F00;
+  --color-gold: #FBC02D;
+  --color-turmeric: #FF8F00;
+  --color-cream: #F5F5DC;
+  --color-sand: #EBE5C5;
+  --color-earth: #795548;
+  --color-charcoal: #1C1917;
 }
 
 html {
@@ -20,8 +20,8 @@ html {
 
 body {
   font-family: 'DM Sans', system-ui, sans-serif;
-  background-color: #F7F2E7;
-  color: #252A25;
+  background-color: #F5F5DC;
+  color: #1C1917;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -37,11 +37,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(53, 92, 58, 0.25);
+  background: rgba(198, 40, 40, 0.25);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(53, 92, 58, 0.45);
+  background: rgba(198, 40, 40, 0.55);
 }
 
 @keyframes float {

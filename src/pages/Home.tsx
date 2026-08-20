@@ -689,7 +689,7 @@ function WhyChooseUs() {
 
 function BulkCTA({ navigate }: { navigate: NavigateFn }) {
   return (
-    <section className="relative py-10 lg:py-12 bg-gradient-to-r from-primary-dark via-[#1d351f] to-primary-dark overflow-hidden border-t border-gold/30 shadow-2xl">
+    <section className="relative py-10 lg:py-12 bg-gradient-to-r from-primary-dark via-primary to-primary-dark overflow-hidden border-t border-gold/30 shadow-2xl">
       <div
         className="absolute inset-0 opacity-20"
         style={{
