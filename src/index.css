@@ -1,7 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=DM+Sans:opsz,wght@9..40,300..700&family=Inter:wght@300..800&family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@300..800&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@300..800&display=swap');
 @import 'tailwindcss';
 
-@theme inline {
+:root {
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
   --color-primary: #C62828;
   --color-primary-dark: #8E0000;
   --color-primary-light: #E53935;
@@ -14,20 +16,33 @@
   --color-charcoal: #1C1917;
 }
 
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-primary-light: var(--color-primary-light);
+  --color-secondary: var(--color-secondary);
+  --color-gold: var(--color-gold);
+  --color-turmeric: var(--color-turmeric);
+  --color-cream: var(--color-cream);
+  --color-sand: var(--color-sand);
+  --color-earth: var(--color-earth);
+  --color-charcoal: var(--color-charcoal);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'DM Sans', system-ui, sans-serif;
-  background-color: #F5F5DC;
-  color: #1C1917;
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-serif {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-heading);
 }
 
 ::-webkit-scrollbar {

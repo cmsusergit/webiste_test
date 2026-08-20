@@ -4,6 +4,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
 import VerticalSocialBar from './components/VerticalSocialBar'
+import ColorPaletteDrawer from './components/ColorPaletteDrawer'
 import Home from './pages/Home'
 import About from './pages/About'
 import Products from './pages/Products'
@@ -79,6 +80,7 @@ export default function App() {
       <Footer navigate={navigate} />
       <ScrollToTop />
       <VerticalSocialBar />
+      <ColorPaletteDrawer />
     </div>
   )
 }

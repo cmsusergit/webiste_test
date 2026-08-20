@@ -3,12 +3,13 @@ import type { NavigateFn } from '../types'
 import { products, testimonials, stats, qualitySteps, brandAssets, processingStages, certifications } from '../data'
 import ScrollReveal from '../components/ScrollReveal'
 import DiagonalSvgBackground from '../components/DiagonalSvgBackground'
+import MandalaSvgBackground from '../components/MandalaSvgBackground'
 
 interface HomeProps {
   navigate: NavigateFn
 }
 
-export default function Home({ navigate }: HomeProps) {
+export default function Home({ navigate }: { navigate: NavigateFn }) {
   return (
     <>
       <HeroSection navigate={navigate} />
@@ -68,7 +69,7 @@ const heroSlides = [
   },
 ]
 
-// ─── Hero Component with omproduce.com Curved Bottom & SVG Geometric Accents ───
+// ─── Hero Component with Rectangular Clean Layout ─────────────────────────────
 
 function HeroSection({ navigate }: { navigate: NavigateFn }) {
   const SLIDE_DURATION = 5000
@@ -77,7 +78,6 @@ function HeroSection({ navigate }: { navigate: NavigateFn }) {
   const [progress, setProgress] = useState(0)
   const slide = heroSlides[currentSlideIndex]
 
-  // Auto-advance slides with sleek continuous progress bar
   useEffect(() => {
     if (!isAutoPlaying) {
       setProgress(0)
@@ -93,7 +93,6 @@ function HeroSection({ navigate }: { navigate: NavigateFn }) {
         setProgress(0)
       }
     }, 30)
-
     return () => clearInterval(interval)
   }, [isAutoPlaying, currentSlideIndex])
 
@@ -111,15 +110,13 @@ function HeroSection({ navigate }: { navigate: NavigateFn }) {
 
   return (
     <section
-      className="relative min-h-[85vh] lg:min-h-[620px] lg:max-h-[820px] py-16 lg:py-24 flex items-center overflow-hidden bg-primary-dark rounded-b-[40px] lg:rounded-b-[56px] shadow-2xl z-20"
+      className="relative min-h-[85vh] lg:min-h-[620px] lg:max-h-[820px] py-16 lg:py-24 flex items-center overflow-hidden bg-primary-dark shadow-2xl z-20"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
     >
-      {/* Dynamic Geometric SVG Background Overlay from User Spec */}
       <div className="absolute inset-0 z-10 pointer-events-none opacity-30">
         <DiagonalSvgBackground accentColor="rgba(251, 192, 45, 0.25)" />
       </div>
-      {/* Animated Background Slideshow */}
       {heroSlides.map((item, idx) => (
         <div
           key={item.id}
@@ -137,184 +134,117 @@ function HeroSection({ navigate }: { navigate: NavigateFn }) {
         </div>
       ))}
 
-      {/* Radial Reddish Gradient Overlays matching inner page hero styling */}
       <div className="absolute inset-0 bg-gradient-to-r from-primary-dark/95 via-primary-dark/85 to-primary-dark/50 z-10" />
       <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-transparent to-primary-dark/60 z-10" />
 
-      {/* Decorative Gold Glow Orbs */}
       <div className="absolute top-1/4 -left-20 w-80 h-80 bg-gold/20 rounded-full blur-3xl pointer-events-none z-10 animate-pulse-slow" />
-      <div className="absolute bottom-1/4 right-10 w-80 h-80 bg-gold/15 rounded-full blur-3xl pointer-events-none z-10 animate-float-delayed" />
+      <div className="absolute bottom-10 right-10 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none z-10 animate-float-delayed" />
 
-      {/* Hero Main Content Grid */}
-      <div className="relative z-20 max-w-[1280px] mx-auto px-5 lg:px-10 pt-20 lg:pt-24 pb-8 lg:pb-12 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          
-          {/* Left Column: Heading & Taglines — SLIDE IN FROM LEFT */}
-          <div key={`left-${slide.id}`} className="lg:col-span-7 animate-slide-in-left">
-            {/* Animated Tagline Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/12 backdrop-blur-md border border-gold/40 text-gold text-xs sm:text-sm font-bold tracking-wider uppercase mb-5 shadow-md">
-              <span className="w-2.5 h-2.5 rounded-full bg-gold animate-ping" />
+      <div className="relative z-20 max-w-[1280px] mx-auto px-5 lg:px-10 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7 text-white animate-fade-in-up">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/20 text-gold font-bold text-xs border border-gold/40 mb-6 backdrop-blur-md">
               <span>{slide.tag}</span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[56px] text-white font-bold leading-[1.12] mb-5">
-              Good Food Begins With <br className="hidden sm:block" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-cream to-white">
-                {slide.title}
-              </span>
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] mb-4 text-white tracking-tight">
+              {slide.title}
             </h1>
 
-            <p className="text-white/85 text-sm sm:text-base lg:text-lg leading-relaxed mb-6 max-w-xl transition-all duration-500">
+            <p className="text-gold font-medium text-lg sm:text-xl mb-4">
+              {slide.subtitle}
+            </p>
+
+            <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-xl mb-8">
               {slide.desc}
             </p>
 
-            {/* Action Buttons with High-Contrast Gold Theme */}
-            <div className="flex flex-wrap items-center gap-3.5 mb-8">
-              <button
-                onClick={() => navigate('products')}
-                className="px-6 py-3.5 bg-gold text-charcoal font-bold text-sm rounded-xl hover:bg-turmeric shadow-lg hover:shadow-gold/30 transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2"
-              >
-                <span>Explore All Products</span>
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </button>
-              
-              <button
-                onClick={() => navigate('contact')}
-                className="px-6 py-3.5 bg-white/12 backdrop-blur-md text-white font-semibold text-sm rounded-xl border border-white/30 hover:bg-white/25 transition-all duration-200 hover:-translate-y-0.5"
-              >
-                Bulk Order Enquiry
-              </button>
+            <div className="flex flex-wrap gap-2.5 mb-8">
+              {slide.specs.map((spec) => (
+                <span
+                  key={spec}
+                  className="px-3.5 py-1.5 rounded-lg bg-white/10 text-white text-xs font-semibold border border-white/20 backdrop-blur-md flex items-center gap-1.5"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-gold" />
+                  {spec}
+                </span>
+              ))}
             </div>
 
-            {/* Trust Metrics Pill */}
-            <div className="pt-4 border-t border-white/15 grid grid-cols-3 gap-3 max-w-lg">
-              <div>
-                <p className="font-serif text-xl lg:text-2xl font-bold text-gold">1959</p>
-                <p className="text-[11px] text-white/60 font-medium">Legacy Since</p>
-              </div>
-              <div>
-                <p className="font-serif text-xl lg:text-2xl font-bold text-gold">100%</p>
-                <p className="text-[11px] text-white/60 font-medium">Vasad Processed</p>
-              </div>
-              <div>
-                <p className="font-serif text-xl lg:text-2xl font-bold text-gold">50K+ MT</p>
-                <p className="text-[11px] text-white/60 font-medium">Annual Capacity</p>
-              </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                onClick={() => navigate('products', slide.productId)}
+                className="px-8 py-4 bg-gold text-charcoal font-bold text-sm rounded-xl hover:bg-turmeric shadow-xl hover:shadow-gold/30 transition-all duration-300 hover:-translate-y-0.5"
+              >
+                Explore {slide.title.split(' ')[1]}
+              </button>
+              <button
+                onClick={() => navigate('contact')}
+                className="px-7 py-4 bg-white/15 text-white font-semibold text-sm rounded-xl hover:bg-white/25 border border-white/25 backdrop-blur-md transition-all duration-300"
+              >
+                Bulk & Wholesale Quote
+              </button>
             </div>
           </div>
 
-          {/* Right Column: Floating Bouncy Showcase Card */}
-          <div className="lg:col-span-5 relative flex flex-col items-center gap-4">
-            
-            {/* Bouncy Floating Interactive Card — SLIDE IN FROM LEFT */}
-            <div key={`card-${slide.id}`} className="relative w-full max-w-md h-[340px] flex flex-col justify-between bg-black/30 backdrop-blur-xl border border-white/20 rounded-3xl p-4 sm:p-5 shadow-2xl animate-float animate-slide-in-left">
-              
-              {/* Badge */}
-              <div className="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full bg-gold text-charcoal font-bold text-[11px] shadow-md">
-                {slide.badge}
-              </div>
-
-              {/* Toor Dal Product Photo Container */}
-              <div className="relative rounded-2xl overflow-hidden h-44 bg-primary-dark/60 mb-3 border border-white/20 group shrink-0">
+          <div className="lg:col-span-5 relative animate-fade-in-up-delay-1">
+            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-white/15 to-white/5 border border-white/20 backdrop-blur-md p-4 lg:p-6 shadow-2xl group">
+              <div className="relative rounded-2xl overflow-hidden h-[280px] sm:h-[340px] bg-charcoal/40">
                 <img
+                  key={slide.id}
                   src={slide.productPhoto}
                   alt={slide.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/95 via-primary-dark/30 to-transparent" />
-                <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                  <p className="text-[10px] font-semibold text-gold uppercase tracking-wider truncate">{slide.subtitle}</p>
-                  <p className="font-serif text-base font-semibold leading-snug truncate">{slide.title}</p>
+                <div className="absolute top-4 left-4 bg-gold text-charcoal text-xs font-bold px-3 py-1 rounded-full border border-gold/40 shadow-md">
+                  {slide.badge}
                 </div>
               </div>
 
-              {/* Specs Pills */}
-              <div className="flex flex-wrap gap-1.5 mb-3 h-7 overflow-hidden">
-                {slide.specs.map((spec) => (
-                  <span
-                    key={spec}
-                    className="px-2.5 py-0.5 bg-white/15 backdrop-blur-sm text-white/90 rounded-md text-[11px] font-medium border border-white/10 shrink-0"
-                  >
-                    ✓ {spec}
-                  </span>
-                ))}
-              </div>
+              <div className="flex items-center justify-between mt-4 pt-2 text-white">
+                <div className="flex items-center gap-2">
+                  {heroSlides.map((_, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => {
+                        setIsAutoPlaying(false)
+                        setProgress(0)
+                        setCurrentSlideIndex(idx)
+                      }}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        idx === currentSlideIndex ? 'w-8 bg-gold' : 'w-2 bg-white/40 hover:bg-white/70'
+                      }`}
+                      aria-label={`Go to slide ${idx + 1}`}
+                    />
+                  ))}
+                </div>
 
-              {/* Quick View Button */}
-              <button
-                onClick={() => navigate('products')}
-                className="w-full py-2.5 bg-white text-charcoal hover:bg-gold font-bold text-xs rounded-xl transition-colors duration-200 flex items-center justify-center gap-1.5 shadow-md shrink-0"
-              >
-                <span>View Toor Dal Specifications</span>
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Slideshow Controls Directly Below Bouncy Showcase Card */}
-            <div className="w-full max-w-md bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 shadow-lg">
-              
-              {/* Slide Selector Thumbnails */}
-              <div className="flex items-center gap-2">
-                {heroSlides.map((item, idx) => (
+                <div className="flex items-center gap-2">
                   <button
-                    key={item.id}
-                    onClick={() => {
-                      setIsAutoPlaying(false)
-                      setCurrentSlideIndex(idx)
-                    }}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all duration-300 text-xs ${
-                      idx === currentSlideIndex
-                        ? 'bg-white/25 text-white font-bold border border-white/30 shadow-xs'
-                        : 'bg-white/5 hover:bg-white/15 text-white/60 font-medium'
-                    }`}
+                    onClick={prevSlide}
+                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-charcoal border border-white/20 flex items-center justify-center transition-all"
+                    aria-label="Previous slide"
                   >
-                    <span className={`font-serif text-[11px] ${idx === currentSlideIndex ? 'text-gold' : 'text-white/40'}`}>
-                      0{idx + 1}
-                    </span>
-                    <span className="hidden sm:inline text-[11px] max-w-[80px] truncate">
-                      {item.title.split(' ')[0]}
-                    </span>
+                    <ChevronLeft className="w-4 h-4" />
                   </button>
-                ))}
-              </div>
-
-              {/* Prev / Next Buttons */}
-              <div className="flex items-center gap-1.5">
-                <button
-                  onClick={prevSlide}
-                  aria-label="Previous Slide"
-                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-gold hover:text-charcoal flex items-center justify-center transition-all text-white shadow-xs"
-                >
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-                <button
-                  onClick={nextSlide}
-                  aria-label="Next Slide"
-                  className="w-8 h-8 rounded-lg bg-white/10 hover:bg-gold hover:text-charcoal flex items-center justify-center transition-all text-white shadow-xs"
-                >
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
+                  <button
+                    onClick={nextSlide}
+                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-charcoal border border-white/20 flex items-center justify-center transition-all"
+                    aria-label="Next slide"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
-
-            {/* Sleek Slide Progress Bar directly below card controls */}
-            <div className="w-full max-w-md h-1.5 bg-white/15 rounded-full overflow-hidden border border-white/10 shadow-inner">
-              <div
-                className="h-full bg-gradient-to-r from-gold via-turmeric to-gold transition-all duration-75 ease-linear shadow-[0_0_10px_rgba(215,169,61,0.9)] rounded-full"
-                style={{ width: `${progress}%` }}
-              />
-            </div>
-
           </div>
+        </div>
 
+        <div className="mt-8 w-full bg-white/15 h-1 rounded-full overflow-hidden">
+          <div
+            className="bg-gold h-full transition-all duration-75 ease-linear"
+            style={{ width: `${progress}%` }}
+          />
         </div>
       </div>
     </section>
@@ -333,9 +263,7 @@ const trustItems = [
 function TrustBar() {
   return (
     <section className="relative bg-gradient-to-r from-primary-dark via-primary to-primary-dark border-y border-gold/30 text-white py-8 overflow-hidden shadow-lg">
-      {/* Subtle Background Vector Grid */}
       <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#D7A93D_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
-      
       <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {trustItems.map(({ icon, title, desc }) => (
@@ -355,7 +283,7 @@ function TrustBar() {
   )
 }
 
-// ─── 3 Key Pillars (omproduce.com Style 3-Card Trust Layout) ─────────────────────
+// ─── 3 Key Pillars ───────────────────────────────────────────────────────────
 
 const brandPillars = [
   {
@@ -384,12 +312,11 @@ const brandPillars = [
 function PillarsSection({ navigate }: { navigate: NavigateFn }) {
   return (
     <section className="relative py-12 lg:py-16 bg-cream overflow-hidden">
-      {/* Background SVG Pattern */}
-      <div className="absolute inset-0 opacity-15 pointer-events-none">
-        <DiagonalSvgBackground accentColor="rgba(198, 40, 40, 0.15)" />
+      <div className="absolute inset-0 opacity-45 pointer-events-none overflow-hidden">
+        <DiagonalSvgBackground accentColor="rgba(198, 40, 40, 0.18)" />
       </div>
 
-      <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-5 lg:px-10">
         <div className="text-center mb-12 animate-fade-in-up">
           <SectionLabel center>Our Core Promises</SectionLabel>
           <h2 className="font-serif text-3xl lg:text-5xl font-semibold text-charcoal">
@@ -420,7 +347,6 @@ function PillarsSection({ navigate }: { navigate: NavigateFn }) {
                   {pillar.desc}
                 </p>
               </div>
-
               <button
                 onClick={() => navigate('products')}
                 className="w-full py-3 bg-cream hover:bg-gold text-charcoal font-semibold text-xs rounded-xl border border-sand transition-all duration-200 flex items-center justify-center gap-2 shadow-xs group-hover:border-gold"
@@ -439,12 +365,14 @@ function PillarsSection({ navigate }: { navigate: NavigateFn }) {
 // ─── Featured Products ────────────────────────────────────────────────────────
 
 function FeaturedProducts({ navigate }: { navigate: NavigateFn }) {
-  // Show exactly 4 featured products
   const featured = products.filter((p) => p.featured).slice(0, 4)
 
   return (
     <section className="relative py-12 lg:py-16 bg-cream overflow-hidden">
-      {/* Decorative Ambient Background Orbs */}
+      <div className="absolute inset-0 opacity-45 pointer-events-none overflow-hidden">
+        <DiagonalSvgBackground accentColor="rgba(255, 143, 0, 0.18)" />
+      </div>
+
       <div className="absolute top-10 right-10 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none animate-pulse-slow" />
       <div className="absolute bottom-10 left-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none animate-float-delayed" />
 
@@ -461,7 +389,6 @@ function FeaturedProducts({ navigate }: { navigate: NavigateFn }) {
           </div>
         </div>
 
-        {/* 4 Cards Grid: 1 col on mobile, 2x2 on tablet (sm), 4 in a single row on desktop (lg) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {featured.map((product, index) => (
             <div
@@ -474,16 +401,6 @@ function FeaturedProducts({ navigate }: { navigate: NavigateFn }) {
               />
             </div>
           ))}
-        </div>
-
-        <div className="mt-12 text-center animate-fade-in-up-delay-3">
-          <button
-            onClick={() => navigate('products')}
-            className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-semibold rounded-xl hover:bg-gold hover:text-charcoal shadow-lg hover:shadow-gold/30 transition-all duration-300 hover:-translate-y-0.5"
-          >
-            <span>View All 29+ Products</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
         </div>
       </div>
     </section>
@@ -508,27 +425,11 @@ function ProductCard({ product, onClick }: ProductCardProps) {
             alt={product.name}
             className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          <div className="absolute top-3 left-3 bg-primary-dark/95 backdrop-blur-md text-gold text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-gold/40 shadow-sm">
-            {product.category}
-          </div>
         </div>
         <div className="p-4 sm:p-5">
-          <h3 className="font-serif text-lg font-semibold text-charcoal mb-2 leading-snug group-hover:text-primary transition-colors line-clamp-1">{product.name}</h3>
-          <p className="text-xs text-charcoal/65 leading-relaxed mb-3 line-clamp-2">{product.description}</p>
-          <div className="flex flex-wrap gap-1 mb-3">
-            {product.packSizes.map((size) => (
-              <span
-                key={size}
-                className="text-[10px] font-medium text-charcoal/70 bg-cream border border-sand px-2 py-0.5 rounded-md"
-              >
-                {size}
-              </span>
-            ))}
-          </div>
+          <h3 className="font-serif text-lg font-semibold text-charcoal mb-2 leading-snug">{product.name}</h3>
         </div>
       </div>
-      
       <div className="p-4 sm:p-5 pt-0">
         <button
           className="w-full py-2.5 bg-primary text-white text-xs sm:text-sm font-semibold rounded-xl group-hover:bg-gold group-hover:text-charcoal transition-all duration-300 shadow-xs flex items-center justify-center gap-1.5"
@@ -544,59 +445,72 @@ function ProductCard({ product, onClick }: ProductCardProps) {
   )
 }
 
-// ─── About Section ────────────────────────────────────────────────────────────
+// ─── About Section (Redesigned with ttyy.png Overlapping Tilted Photo Frame Layout) ──
 
 function AboutSection({ navigate }: { navigate: NavigateFn }) {
   return (
-    <section className="relative py-12 lg:py-16 bg-gradient-to-b from-cream via-sand/50 to-cream overflow-hidden border-t border-sand/60">
-      <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div className="relative animate-fade-in-up">
-            {/* Multi-layer Decorative Frame */}
-            <div className="relative rounded-2xl overflow-hidden h-[400px] lg:h-[500px] bg-sand border-2 border-gold/40 shadow-2xl group">
-              <img
-                src="https://toordal.com/wp-content/uploads/2017/08/plain-min.jpg"
-                alt="Laxmi Dals processing facility"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-transparent" />
+    <section className="relative py-16 lg:py-24 bg-cream overflow-hidden border-t border-sand/60">
+      {/* South Asian Mandala Watermark Background Pattern from ttyy.png */}
+      <div className="absolute inset-0 pointer-events-none opacity-40">
+        <MandalaSvgBackground accentColor="rgba(198, 40, 40, 0.12)" />
+      </div>
+
+      <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
+        {/* Large Rounded Card Container (Matching ttyy.png) */}
+        <div className="relative bg-[#FBF8F3] rounded-[36px] border border-sand/80 shadow-xl p-7 sm:p-10 lg:p-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            
+            {/* Left Side: Copy & CTA */}
+            <div className="lg:col-span-6 animate-fade-in-up">
+              <SectionLabel>Our Heritage</SectionLabel>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-[1.2] mb-6">
+                Your Success Is Our Shared Tradition
+              </h2>
+              <p className="text-charcoal/70 leading-relaxed text-sm sm:text-base mb-6">
+                Founded in 1959 by Late Shri Shanabhai Darubhai Patel as Shri Mahalaxmi Pulse Mills in Vasad, Gujarat, our story is rooted in authentic South Asian flavours, uncompromised purity, and lasting relationships. We value every partnership, working closely with farmers, suppliers, retailers, and households across India and worldwide.
+              </p>
+              <p className="text-charcoal/70 leading-relaxed text-sm sm:text-base mb-8">
+                The Laxmi Daily Feast range covers over 50 product variants across 13 categories — delivering dependability, rich taste, and 65+ years of trusted milling heritage to every dining table.
+              </p>
+
+              <button
+                onClick={() => navigate('about')}
+                className="inline-flex items-center gap-2.5 px-8 py-4 bg-primary text-white font-bold text-sm rounded-xl hover:bg-primary-dark transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+              >
+                <span>Discover Our Story</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
 
-            {/* Glowing Badge */}
-            <div className="absolute -bottom-5 -right-5 bg-gradient-to-br from-gold via-turmeric to-gold text-charcoal rounded-2xl p-5 shadow-2xl hidden lg:block border border-white/40 animate-pulse-slow">
-              <p className="font-serif text-3xl font-bold">65+</p>
-              <p className="text-xs font-bold mt-0.5 uppercase tracking-wide">Years of Vasad Trust</p>
-            </div>
-          </div>
-
-          <div className="animate-fade-in-up-delay-1">
-            <SectionLabel>Our Story</SectionLabel>
-            <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-charcoal leading-tight mb-6">
-              Rooted in Quality. Built for Trust.
-            </h2>
-            <p className="text-charcoal/65 leading-relaxed mb-4">
-              Founded in 1959 by Late Shri Shanabhai Darubhai Patel as Shri Mahalaxmi Pulse Mills in Vasad, Gujarat, Laxmi Protein Products Pvt. Ltd. has grown from a humble hand mill into a fully automated, modern pulse-processing organization over six decades.
-            </p>
-            <p className="text-charcoal/65 leading-relaxed mb-8">
-              The Laxmi Daily Feast range covers over 50 product variants across 13 categories — from premium Toor Dal to Super Foods — supplied to homes, retailers and bulk buyers across India and internationally.
-            </p>
-
-            <div className="grid grid-cols-2 gap-5 mb-8">
-              {stats.map(({ value, label }) => (
-                <div key={label} className="bg-white/80 backdrop-blur-md rounded-xl p-5 border border-primary/15 hover:border-gold/50 hover:shadow-md transition-all">
-                  <p className="font-serif text-3xl font-bold text-primary">{value}</p>
-                  <p className="text-xs font-medium text-charcoal/60 mt-1">{label}</p>
+            {/* Right Side: Overlapping Tilted Photo Frame Stack (Matching ttyy.png) */}
+            <div className="lg:col-span-6 relative animate-fade-in-up-delay-1 min-h-[320px] sm:min-h-[380px] flex items-center justify-center">
+              
+              {/* Photo Frame 1: Vasad Mill / Team Photo (Tilted Left -3deg with thick primary border) */}
+              <div className="absolute left-0 top-0 sm:top-2 w-[70%] sm:w-[65%] h-[220px] sm:h-[270px] rounded-2xl overflow-hidden border-[8px] sm:border-[10px] border-primary-dark shadow-2xl transform -rotate-3 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-500 bg-charcoal">
+                <img
+                  src="https://toordal.com/wp-content/uploads/2017/08/oily-min.jpg"
+                  alt="Laxmi Dals Milling Heritage"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute bottom-2 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-md text-[11px] font-semibold text-gold">
+                  📍 Vasad Milling Facility
                 </div>
-              ))}
+              </div>
+
+              {/* Photo Frame 2: Authentic Meal / Table (Tilted Right 6deg with thick primary orange border) */}
+              <div className="absolute right-0 bottom-0 sm:bottom-2 w-[70%] sm:w-[65%] h-[220px] sm:h-[270px] rounded-2xl overflow-hidden border-[8px] sm:border-[10px] border-primary shadow-2xl transform rotate-6 hover:rotate-0 hover:scale-105 hover:z-30 transition-all duration-500 bg-charcoal z-20">
+                <img
+                  src="https://images.unsplash.com/photo-1590517136325-5ddc364fc36f?w=600&h=450&fit=crop"
+                  alt="Authentic Indian Dal Feast"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute bottom-2 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-md text-[11px] font-semibold text-gold">
+                  🍲 Dana Dana Swaad Ka Khazana
+                </div>
+              </div>
+
             </div>
 
-            <button
-              onClick={() => navigate('about')}
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-all shadow-md hover:shadow-lg"
-            >
-              Discover Our Full Story
-              <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
         </div>
       </div>
@@ -658,37 +572,174 @@ function ProcessingStagesSection() {
   )
 }
 
-// ─── Quality Process ──────────────────────────────────────────────────────────
+// ─── Quality Process (Interactive Mouse Hover Wavy Card Ripple System) ────────
+
+const waveStepIcons: Record<string, string> = {
+  '01': '🌱',
+  '02': '🌾',
+  '03': '🌪️',
+  '04': '☀️',
+  '05': '⚙️',
+  '06': '✂️',
+  '07': '⚡',
+  '08': '✨',
+  '09': '📦',
+}
 
 function QualityProcess() {
+  const [hoveredStepIndex, setHoveredStepIndex] = useState<number | null>(null)
+
   return (
-    <section className="relative py-12 lg:py-16 bg-gradient-to-b from-cream via-sand/40 to-cream overflow-hidden">
-      <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
+    <section className="relative py-16 lg:py-24 bg-cream overflow-hidden border-t border-sand/60">
+      {/* South Asian Mandala Watermark Pattern */}
+      <div className="absolute inset-0 pointer-events-none opacity-30">
+        <MandalaSvgBackground accentColor="rgba(198, 40, 40, 0.1)" />
+      </div>
+
+      <div className="relative max-w-[1280px] mx-auto px-4 lg:px-8">
+        {/* Section Header */}
         <div className="text-center mb-14 animate-fade-in-up">
-          <SectionLabel center>Our Process</SectionLabel>
-          <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-charcoal">
+          <SectionLabel center>Processing Journey</SectionLabel>
+          <h2 className="font-serif text-4xl lg:text-5xl font-bold text-charcoal mb-3">
             From Pulse to Pack
           </h2>
+          <p className="text-charcoal/65 max-w-xl mx-auto text-sm sm:text-base leading-relaxed">
+            Hover over the stacked process cards to bring any stage to the front with our interactive uneven wave ripple effect.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* ─── DESKTOP VIEW: Closely Overlapping Uneven Height Wave Card Stack ──── */}
+        <div className="hidden lg:block relative py-12 px-2 mb-10 overflow-visible">
+          <div
+            className="flex items-center justify-center -space-x-16 xl:-space-x-12 relative z-10 py-6 max-w-full mx-auto"
+            onMouseLeave={() => setHoveredStepIndex(null)}
+          >
+            {qualitySteps.map((step, idx) => {
+              // Uneven height stagger & sine wave vertical offset in resting state
+              const normalizedIndex = idx / 8
+              const baseSinOffset = Math.sin(normalizedIndex * Math.PI * 2) * 26 + (idx % 2 === 1 ? -16 : 10)
+
+              // Calculate distance, z-index, and hover wave elevation from hovered card
+              let hoverWaveY = 0
+              let hoverScale = 1
+              let hoverRotate = 0
+              let zIndex = 10 + idx
+
+              if (hoveredStepIndex !== null) {
+                const distance = Math.abs(idx - hoveredStepIndex)
+                if (distance === 0) {
+                  hoverWaveY = -30 // Hovered card pops out to front highest
+                  hoverScale = 1.12
+                  hoverRotate = 0
+                  zIndex = 50 // Bring card to absolute front!
+                } else if (distance === 1) {
+                  hoverWaveY = -16 // 1st adjacent neighbors wave up
+                  hoverScale = 1.05
+                  hoverRotate = idx < hoveredStepIndex ? -3 : 3
+                  zIndex = 40
+                } else if (distance === 2) {
+                  hoverWaveY = -8 // 2nd adjacent neighbors wave up slightly
+                  hoverScale = 1.02
+                  hoverRotate = idx < hoveredStepIndex ? -1.5 : 1.5
+                  zIndex = 30
+                }
+              }
+
+              const isHovered = idx === hoveredStepIndex
+
+              return (
+                <div
+                  key={step.step}
+                  onMouseEnter={() => setHoveredStepIndex(idx)}
+                  style={{
+                    transform: `translateY(${baseSinOffset + hoverWaveY}px) scale(${hoverScale}) rotate(${hoverRotate}deg)`,
+                    zIndex: zIndex,
+                  }}
+                  className={`group relative w-48 sm:w-52 xl:w-56 shrink-0 bg-white/95 backdrop-blur-md border rounded-3xl p-4 text-left cursor-pointer transition-all duration-300 ease-out shadow-lg flex flex-col justify-between origin-bottom ${
+                    isHovered
+                      ? 'border-gold ring-4 ring-gold/40 shadow-2xl bg-white'
+                      : 'border-sand/80 hover:border-gold/60'
+                  }`}
+                >
+                  <div>
+                    {/* Header Pill */}
+                    <div className="flex items-center justify-between mb-2.5">
+                      <span className="font-serif text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
+                        Stage {step.step}
+                      </span>
+                      <span className="text-[11px] font-serif font-bold text-gold">
+                        0{idx + 1}
+                      </span>
+                    </div>
+
+                    {/* Process Image */}
+                    <div className="w-full h-28 sm:h-32 rounded-2xl overflow-hidden mb-2.5 border border-sand/70 shadow-xs relative bg-cream">
+                      <img
+                        src={step.image}
+                        alt={step.title}
+                        className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-50 group-hover:opacity-20 transition-opacity" />
+                    </div>
+
+                    {/* Stage Title */}
+                    <h3 className="font-serif text-sm font-bold text-charcoal mb-1 group-hover:text-primary transition-colors line-clamp-1">
+                      {step.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="text-[11px] text-charcoal/70 leading-snug line-clamp-3">
+                      {step.description}
+                    </p>
+                  </div>
+
+                  {/* Bottom Accent */}
+                  <div className="mt-3 pt-2 border-t border-sand/60 flex items-center justify-between text-[10px] font-bold text-charcoal/50 group-hover:text-gold transition-colors">
+                    <span>Laxmi Process</span>
+                    <span>→</span>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* ─── MOBILE & TABLET VIEW: Responsive Card Grid ────────────────────────── */}
+        <div className="block lg:hidden grid grid-cols-1 sm:grid-cols-2 gap-6">
           {qualitySteps.map((step, idx) => (
             <div
               key={step.step}
-              className={`group relative bg-white/90 backdrop-blur-md border border-sand/80 rounded-2xl p-7 shadow-xs hover:shadow-lg hover:border-gold/50 transition-all duration-300 hover:-translate-y-1 animate-fade-in-up-delay-${(idx % 3) + 1}`}
+              className="group bg-white/95 backdrop-blur-md border border-sand/80 hover:border-gold rounded-3xl p-5 shadow-md flex flex-col justify-between transition-all duration-300"
             >
-              <div className="flex items-start gap-4">
-                <span className="font-serif text-3xl font-bold text-charcoal bg-gold/20 text-gold px-3.5 py-1.5 rounded-xl border border-gold/30 shrink-0 group-hover:bg-gold group-hover:text-charcoal transition-colors">
-                  {step.step}
-                </span>
-                <div>
-                  <h3 className="font-semibold text-charcoal text-base mb-2 group-hover:text-primary transition-colors">{step.title}</h3>
-                  <p className="text-xs sm:text-sm text-charcoal/60 leading-relaxed">{step.description}</p>
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-serif text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+                    Stage {step.step}
+                  </span>
+                  <span className="text-xs font-serif font-bold text-gold">
+                    0{idx + 1} / 09
+                  </span>
                 </div>
+
+                <div className="w-full h-40 rounded-2xl overflow-hidden mb-4 border border-sand/70 shadow-xs relative bg-cream">
+                  <img
+                    src={step.image}
+                    alt={step.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <h3 className="font-serif text-lg font-bold text-charcoal mb-2">
+                  {step.title}
+                </h3>
+                <p className="text-xs text-charcoal/70 leading-relaxed">
+                  {step.description}
+                </p>
               </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   )
@@ -1003,6 +1054,22 @@ function ArrowRight({ className }: { className?: string }) {
   return (
     <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+    </svg>
+  )
+}
+
+function ChevronLeft({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+    </svg>
+  )
+}
+
+function ChevronRight({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
     </svg>
   )
 }

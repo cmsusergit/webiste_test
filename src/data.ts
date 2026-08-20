@@ -29,6 +29,7 @@ export interface QualityStep {
   step: string
   title: string
   description: string
+  image: string
 }
 
 // ─── Brand & Media Assets (toordal.com) ───────────────────────────────────────
@@ -754,46 +755,55 @@ export const qualitySteps: QualityStep[] = [
     step: '01',
     title: 'Planting',
     description: 'Pulses are grown by trusted farmers using quality seed varieties, with agricultural practices that support consistent raw-material quality.',
+    image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80',
   },
   {
     step: '02',
     title: 'Harvesting',
     description: 'Harvested at the right stage of maturity to ensure optimal size, colour and nutritional profile before delivery to our facility.',
+    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80',
   },
   {
     step: '03',
     title: 'Pre-Cleaning',
     description: 'Multi-stage pre-cleaning removes stones, dust, pods, plastic and all foreign material using modern de-stoners and aspirators.',
+    image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80',
   },
   {
     step: '04',
     title: 'Drying & Cooling',
     description: 'Controlled drying reduces moisture to safe storage levels, followed by a cooling stage to preserve the integrity of the grain.',
+    image: 'https://images.unsplash.com/photo-1530587191325-3db32d826c18?auto=format&fit=crop&w=600&q=80',
   },
   {
     step: '05',
     title: 'De-husking',
     description: 'The outer husk is removed using modern milling machinery, minimising grain breakage and preserving the nutritional core.',
+    image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=600&q=80',
   },
   {
     step: '06',
     title: 'Splitting & Grading',
     description: 'Grains are split into two uniform halves and electronically graded by size and density for visual and cooking consistency.',
+    image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80',
   },
   {
     step: '07',
     title: 'Sorting',
     description: 'Sortex colour-sorting technology with 2048 sensor cameras removes discoloured grains, green grains and any remaining foreign matter.',
+    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80',
   },
   {
     step: '08',
     title: 'Polishing',
     description: 'Finished dals are polished to varying levels depending on the product variant and customer requirements — from unpolished to oily finish.',
+    image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80',
   },
   {
     step: '09',
     title: 'Hygienic Packaging',
     description: 'Packed using automatic weighing and filling equipment into food-grade BOPP bags in a hygienic environment, ready for dispatch.',
+    image: 'https://images.unsplash.com/photo-1586528116493-a029325540fa?auto=format&fit=crop&w=600&q=80',
   },
 ]
 
