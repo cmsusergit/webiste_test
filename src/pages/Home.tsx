@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import type { NavigateFn } from '../types'
 import { products, testimonials, stats, qualitySteps, brandAssets, processingStages, certifications } from '../data'
 import ScrollReveal from '../components/ScrollReveal'
+import DiagonalSvgBackground from '../components/DiagonalSvgBackground'
 
 interface HomeProps {
   navigate: NavigateFn
@@ -12,6 +13,7 @@ export default function Home({ navigate }: HomeProps) {
     <>
       <HeroSection navigate={navigate} />
       <ScrollReveal><TrustBar /></ScrollReveal>
+      <ScrollReveal><PillarsSection navigate={navigate} /></ScrollReveal>
       <ScrollReveal><FeaturedProducts navigate={navigate} /></ScrollReveal>
       <ScrollReveal><AboutSection navigate={navigate} /></ScrollReveal>
       <ScrollReveal><ProcessingStagesSection /></ScrollReveal>
@@ -66,7 +68,7 @@ const heroSlides = [
   },
 ]
 
-// ─── Hero Component ──────────────────────────────────────────────────────────
+// ─── Hero Component with omproduce.com Curved Bottom & SVG Geometric Accents ───
 
 function HeroSection({ navigate }: { navigate: NavigateFn }) {
   const SLIDE_DURATION = 5000
@@ -109,10 +111,14 @@ function HeroSection({ navigate }: { navigate: NavigateFn }) {
 
   return (
     <section
-      className="relative min-h-[85vh] lg:min-h-[600px] lg:max-h-[800px] py-16 lg:py-24 flex items-center overflow-hidden bg-primary-dark"
+      className="relative min-h-[85vh] lg:min-h-[620px] lg:max-h-[820px] py-16 lg:py-24 flex items-center overflow-hidden bg-primary-dark rounded-b-[40px] lg:rounded-b-[56px] shadow-2xl z-20"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
     >
+      {/* Dynamic Geometric SVG Background Overlay from User Spec */}
+      <div className="absolute inset-0 z-10 pointer-events-none opacity-30">
+        <DiagonalSvgBackground accentColor="rgba(251, 192, 45, 0.25)" />
+      </div>
       {/* Animated Background Slideshow */}
       {heroSlides.map((item, idx) => (
         <div
@@ -341,6 +347,87 @@ function TrustBar() {
                 <h3 className="text-sm font-semibold text-white group-hover:text-gold transition-colors">{title}</h3>
                 <p className="text-xs text-white/70 mt-0.5 leading-relaxed">{desc}</p>
               </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// ─── 3 Key Pillars (omproduce.com Style 3-Card Trust Layout) ─────────────────────
+
+const brandPillars = [
+  {
+    badge: '🌿 100% Unpolished',
+    title: 'Pure & Natural Processing',
+    desc: 'Daily Feast Unpolished Toor Dal is processed without added oil or water, keeping natural dietary fiber, authentic taste, and wholesome nutrition intact.',
+    icon: <LeafIcon />,
+    linkText: 'Explore Unpolished Dal',
+  },
+  {
+    badge: '⭐ Vasad Signature',
+    title: 'Naturally Oil Polished',
+    desc: 'Laxmi Super Premium Toor Dal is cured with pure edible sesame oil using Vasad\'s time-honoured technique for rich aroma, golden shine, and extended shelf life.',
+    icon: <CleanIcon />,
+    linkText: 'Explore Oily Toor Dal',
+  },
+  {
+    badge: '⚡ Sortex Technology',
+    title: 'Automated 2048-Camera Sortex',
+    desc: 'Every batch undergoes optical color sorting and automated weighing in hygienic BOPP packaging at our Vasad milling plant to guarantee 100% grain purity.',
+    icon: <FactoryIcon />,
+    linkText: 'Learn About Process',
+  },
+]
+
+function PillarsSection({ navigate }: { navigate: NavigateFn }) {
+  return (
+    <section className="relative py-12 lg:py-16 bg-cream overflow-hidden">
+      {/* Background SVG Pattern */}
+      <div className="absolute inset-0 opacity-15 pointer-events-none">
+        <DiagonalSvgBackground accentColor="rgba(198, 40, 40, 0.15)" />
+      </div>
+
+      <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
+        <div className="text-center mb-12 animate-fade-in-up">
+          <SectionLabel center>Our Core Promises</SectionLabel>
+          <h2 className="font-serif text-3xl lg:text-5xl font-semibold text-charcoal">
+            Why India Trusts Laxmi Toor Dal
+          </h2>
+          <p className="text-charcoal/65 max-w-xl mx-auto text-sm mt-3 leading-relaxed">
+            Delivering authentic taste, uncompromised purity, and 65+ years of Vasad milling heritage to every kitchen.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          {brandPillars.map((pillar, idx) => (
+            <div
+              key={pillar.title}
+              className={`group relative bg-white/95 backdrop-blur-md rounded-3xl p-7 lg:p-8 border border-sand/80 shadow-md hover:shadow-2xl hover:border-gold/60 transition-all duration-300 hover:-translate-y-2 flex flex-col justify-between animate-fade-in-up-delay-${idx + 1}`}
+            >
+              <div>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/15 text-charcoal font-bold text-xs mb-5 border border-gold/30">
+                  {pillar.badge}
+                </div>
+                <div className="w-14 h-14 rounded-2xl bg-primary/10 border border-primary/20 text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-all duration-300 shadow-sm">
+                  {pillar.icon}
+                </div>
+                <h3 className="font-serif text-xl font-bold text-charcoal mb-3 group-hover:text-primary transition-colors">
+                  {pillar.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-charcoal/65 leading-relaxed mb-6">
+                  {pillar.desc}
+                </p>
+              </div>
+
+              <button
+                onClick={() => navigate('products')}
+                className="w-full py-3 bg-cream hover:bg-gold text-charcoal font-semibold text-xs rounded-xl border border-sand transition-all duration-200 flex items-center justify-center gap-2 shadow-xs group-hover:border-gold"
+              >
+                <span>{pillar.linkText}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           ))}
         </div>
@@ -691,40 +778,41 @@ function WhyChooseUs() {
 
 function BulkCTA({ navigate }: { navigate: NavigateFn }) {
   return (
-    <section className="relative py-10 lg:py-12 bg-gradient-to-r from-primary-dark via-primary to-primary-dark overflow-hidden border-t border-gold/30 shadow-2xl">
-      <div
-        className="absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 80% 50%, rgba(215,169,61,0.6) 0%, transparent 60%)',
-        }}
-      />
-      <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 animate-fade-in-up">
-          <div>
-            <h2 className="font-serif text-3xl lg:text-4xl font-semibold text-white mb-3">
-              Looking for Pulses in Bulk?
-            </h2>
-            <p className="text-white/70 max-w-lg leading-relaxed text-sm">
-              Talk to our team about wholesale, distributor and bulk supply requirements. Competitive pricing, reliable delivery, consistent quality.
-            </p>
+    <section className="relative py-12 lg:py-16 bg-cream overflow-hidden">
+      <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
+        <div className="relative rounded-3xl bg-gradient-to-r from-primary-dark via-primary to-primary-dark overflow-hidden border border-gold/30 shadow-2xl p-8 lg:p-14 text-white">
+          {/* Dynamic SVG Diagonal Overlay Accent */}
+          <div className="absolute inset-0 pointer-events-none opacity-20 z-0">
+            <DiagonalSvgBackground accentColor="rgba(251, 192, 45, 0.3)" />
           </div>
-          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <button
-              onClick={() => navigate('contact')}
-              className="px-7 py-4 bg-gold text-charcoal font-semibold rounded-xl hover:bg-turmeric transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shadow-lg"
-            >
-              Send an Enquiry
-            </button>
-            <a
-              href="https://wa.me/919825045598"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-7 py-4 bg-[#25D366] text-white font-semibold rounded-xl hover:opacity-90 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap flex items-center gap-2 justify-center shadow-lg"
-            >
-              <WhatsAppSmall />
-              WhatsApp Us
-            </a>
+
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 animate-fade-in-up">
+            <div>
+              <span className="inline-block text-gold text-xs font-bold uppercase tracking-wider mb-2">Wholesale & Distributor Supply</span>
+              <h2 className="font-serif text-3xl lg:text-5xl font-bold text-white mb-3 leading-tight">
+                Looking for Laxmi Toor Dal in Bulk?
+              </h2>
+              <p className="text-white/80 max-w-xl leading-relaxed text-sm lg:text-base">
+                Talk to our Vasad sales team about wholesale, distributor partnerships, export quotes, and bulk supply. Guaranteed quality, competitive pricing, and reliable delivery.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full sm:w-auto">
+              <button
+                onClick={() => navigate('contact')}
+                className="px-8 py-4 bg-gold text-charcoal font-bold rounded-2xl hover:bg-turmeric transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shadow-xl text-sm"
+              >
+                Send Wholesale Enquiry
+              </button>
+              <a
+                href="https://wa.me/919825045598"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-4 bg-[#25D366] text-white font-bold rounded-2xl hover:opacity-95 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap flex items-center gap-2 justify-center shadow-xl text-sm"
+              >
+                <WhatsAppSmall />
+                WhatsApp Direct Us
+              </a>
+            </div>
           </div>
         </div>
       </div>
