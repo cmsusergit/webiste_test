@@ -1,5 +1,6 @@
 import type { Page, NavigateFn } from '../types'
 import { brandAssets } from '../data'
+import MandalaSvgBackground from './MandalaSvgBackground'
 
 interface FooterProps {
   navigate: NavigateFn
@@ -31,8 +32,21 @@ export default function Footer({ navigate }: FooterProps) {
   }
 
   return (
-    <footer className="bg-primary-dark text-white/80 border-t border-gold/30">
-      <div className="max-w-[1280px] mx-auto px-5 lg:px-10 py-16">
+    <footer className="relative bg-primary-dark text-white/80 border-t border-gold/30 overflow-hidden">
+      {/* Light Graphic Background Artwork */}
+      <div className="absolute inset-0 pointer-events-none opacity-15 overflow-hidden">
+        <img
+          src="/laxmi-prefooter-bg.jpg"
+          alt="Laxmi Brand Graphic Background"
+          className="w-full h-full object-cover mix-blend-overlay"
+        />
+      </div>
+      {/* SVG Graphic Background for Sitemap */}
+      <div className="absolute inset-0 pointer-events-none opacity-20 z-0">
+        <MandalaSvgBackground accentColor="rgba(251, 192, 45, 0.2)" />
+      </div>
+
+      <div className="relative z-10 max-w-[1280px] mx-auto px-5 lg:px-10 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
           {/* Brand column */}
           <div className="lg:col-span-1">
@@ -88,6 +102,17 @@ export default function Footer({ navigate }: FooterProps) {
                   </button>
                 </li>
               ))}
+              <li className="pt-1">
+                <a
+                  href="/sample_site/index.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-gold hover:text-white transition-colors font-semibold"
+                >
+                  <span>🌟 Brochure Sample Site</span>
+                  <span className="text-[10px] bg-gold/20 text-gold border border-gold/40 px-1.5 py-0.5 rounded font-bold uppercase">New</span>
+                </a>
+              </li>
             </ul>
           </div>
 

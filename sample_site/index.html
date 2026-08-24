@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laxmi Dals & Daily Feast — Premium White Label Solutions Since 1959</title>
+  <meta name="description" content="Laxmi Protein Products Pvt. Ltd. — Vasad's premier pulse milling heritage since 1959. 60,000 MT annual capacity, 6 processing plants, 2048-camera optical Sortex purity, and global export solutions." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS v4 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#C62828',
+            'primary-dark': '#8E0000',
+            'primary-light': '#E53935',
+            secondary: '#FF8F00',
+            gold: '#FBC02D',
+            'gold-light': '#FFF59D',
+            turmeric: '#FF8F00',
+            cream: '#F5F5DC',
+            'cream-light': '#FDFBF7',
+            sand: '#EBE5C5',
+            earth: '#795548',
+            charcoal: '#1C1917',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            cinzel: ['Cinzel', 'serif'],
+            sans: ['DM Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Babylon.js 3D WebGL Engine CDN -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+
+  <style>
+    /* Babylon WebGL Overlay Canvas */
+    #babylon-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glows & Lighting */
+    .glow-gold {
+      box-shadow: 0 12px 40px rgba(251, 192, 45, 0.35);
+    }
+    .glow-orange {
+      box-shadow: 0 12px 40px rgba(255, 143, 0, 0.35);
+    }
+    .glow-red {
+      box-shadow: 0 12px 40px rgba(198, 40, 40, 0.35);
+    }
+
+    /* Floating Grains Physics */
+    .floating-grain-item {
+      transition: transform 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      filter: drop-shadow(0 10px 20px rgba(198, 40, 40, 0.3));
+    }
+
+    /* 3D Paper-Cut Popout & Heroic Image Zoom Card Effects */
+    .paper-cut-card {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .paper-cut-image-container {
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .paper-cut-card:hover .paper-cut-image-container {
+      transform: translateZ(90px) translateY(24px);
+    }
+
+    .paper-cut-image {
+      transform: translateZ(0px) scale(1) rotate(0deg);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.5s ease;
+      filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.15));
+    }
+
+    .paper-cut-card:hover .paper-cut-image {
+      transform: translateZ(60px) scale(1.38) rotate(-3.5deg);
+      filter: drop-shadow(0 35px 50px rgba(198, 40, 40, 0.48));
+    }
+
+    .paper-cut-badge {
+      transform: translateZ(0px) scale(1);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .paper-cut-card:hover .paper-cut-badge {
+      transform: translateZ(110px) scale(1.15) rotate(2deg);
+    }
+
+    /* Product Info Description Hiding on Hover */
+    .product-info-box {
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 1;
+      transform: translateY(0px);
+    }
+
+    .paper-cut-card:hover .product-info-box {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+
+    @keyframes shimmerWave {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-text {
+      background: linear-gradient(90deg, #FF8F00 0%, #FBC02D 50%, #FF8F00 100%);
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      animation: shimmerWave 3.5s linear infinite;
+    }
+
+    .graphic-card {
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    .graphic-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 45px rgba(255, 143, 0, 0.3);
+    }
+
+    /* Seamless 6-Face 3D Cube Styles */
+    .cube-stage {
+      perspective: 1200px;
+    }
+    .cube-object {
+      width: 320px;
+      height: 320px;
+      margin: 0 auto;
+      transform-style: preserve-3d;
+      transition: transform 0.1s cubic-bezier(0.1, 0.9, 0.2, 1);
+    }
+    .cube-face {
+      width: 320px;
+      height: 320px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      backface-visibility: hidden;
+      box-sizing: border-box;
+    }
+    .cube-face-front  { transform: rotateY(  0deg) translateZ(160px); }
+    .cube-face-right  { transform: rotateY( 90deg) translateZ(160px); }
+    .cube-face-back   { transform: rotateY(180deg) translateZ(160px); }
+    .cube-face-left   { transform: rotateY(-90deg) translateZ(160px); }
+    .cube-face-top    { transform: rotateX( 90deg) translateZ(160px); }
+    .cube-face-bottom { transform: rotateX(-90deg) translateZ(160px); }
+
+    /* SVG Map Pulse Pins */
+    @keyframes mapPulse {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.85; }
+    }
+    .map-pulse-ring {
+      animation: mapPulse 2.5s infinite ease-in-out;
+      transform-origin: center;
+    }
+
+    /* Parallax BG Base */
+    .js-parallax-bg {
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    /* Codrops-Style Horizontal Infinite Parallax Hero Slider */
+    .hero-parallax-slider-container {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      min-height: 86vh;
+    }
+
+    .hero-parallax-track {
+      display: flex;
+      width: 600%;
+      height: 100%;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .hero-parallax-slide {
+      width: 16.666667%;
+      height: 100%;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      box-sizing: border-box;
+    }
+
+    .hero-parallax-img-mask {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .hero-parallax-inner-img {
+      position: absolute;
+      inset: -15%;
+      width: 130%;
+      height: 130%;
+      object-fit: cover;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      filter: brightness(0.42);
+    }
+
+    .hero-parallax-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+    }
+
+    .hero-parallax-num {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      font-weight: 900;
+      line-height: 1;
+      opacity: 0.15;
+      color: #FBC02D;
+      position: absolute;
+      top: -2rem;
+      right: 2rem;
+      pointer-events: none;
+      user-select: none;
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-progress-bar-fill {
+      transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="bg-cream-light text-charcoal font-sans antialiased overflow-x-hidden selection:bg-turmeric selection:text-white">
+
+  <!-- Interactive 3D Babylon Canvas -->
+  <canvas id="babylon-canvas"></canvas>
+
+  <!-- Interactive Floating SVG Pulse Grains Overlay -->
+  <div id="global-floating-pulse-grains" class="fixed inset-0 pointer-events-none z-30 overflow-hidden">
+    <div class="absolute top-[10%] left-[3%] w-16 h-16 floating-grain-item opacity-85">
+      <svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="16" ry="11" fill="#FBC02D" transform="rotate(-20 20 20)"/><path d="M12 20 Q 20 12, 28 20" stroke="#FF8F00" stroke-width="2.5"/></svg>
+    </div>
+    <div class="absolute top-[16%] right-[5%] w-18 h-18 floating-grain-item opacity-90">
+      <svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="17" ry="12" fill="#C62828" transform="rotate(30 20 20)"/><path d="M10 20 Q 20 14, 30 20" stroke="#FBC02D" stroke-width="2.5"/></svg>
+    </div>
+    <div class="absolute top-[35%] left-[5%] w-14 h-14 floating-grain-item opacity-80">
+      <svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="15" ry="10" fill="#2E7D32" transform="rotate(45 20 20)"/><ellipse cx="18" cy="18" rx="4" ry="2" fill="#A5D6A7"/></svg>
+    </div>
+    <div class="absolute top-[45%] right-[4%] w-16 h-16 floating-grain-item opacity-90">
+      <svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="17" ry="12" fill="#FF8F00" transform="rotate(-15 20 20)"/><path d="M12 20 Q 20 15, 28 20" stroke="#FBC02D" stroke-width="2.5"/></svg>
+    </div>
+    <div class="absolute top-[62%] left-[4%] w-14 h-14 floating-grain-item opacity-85">
+      <svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="15" ry="11" fill="#1C1917" transform="rotate(10 20 20)"/><ellipse cx="19" cy="19" rx="3.5" ry="2" fill="#EBE5C5"/></svg>
+    </div>
+    <div class="absolute top-[75%] right-[6%] w-16 h-16 floating-grain-item opacity-90">
+      <svg viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="16" ry="11" fill="#FBC02D" transform="rotate(-40 20 20)"/><path d="M10 20 Q 20 12, 30 20" stroke="#C62828" stroke-width="2.5"/></svg>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar (Simplified Sectionwise Navigation) -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-primary-dark/95 backdrop-blur-xl border-b border-gold/40 shadow-2xl transition-all duration-300">
+    <div class="max-w-[1380px] mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-3.5 group">
+        <div class="w-12 h-12 rounded-2xl bg-gold/20 border-2 border-gold/60 flex items-center justify-center text-gold group-hover:scale-108 group-hover:bg-gold group-hover:text-charcoal transition-all shadow-md">
+          <span class="font-cinzel text-2xl font-black">L</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-2xl font-bold text-white tracking-wide leading-none">LAXMI</span>
+            <span class="bg-turmeric text-white font-sans font-bold text-[10px] px-2 py-0.5 rounded-full">Daily Feast</span>
+          </div>
+          <span class="text-[10px] font-bold tracking-[0.2em] text-gold uppercase block mt-1">Dana Dana Swaad Ka Khazana • Since 1959</span>
+        </div>
+      </a>
+
+      <!-- Simplified Sectionwise Navbar Links (4 Core Hubs) -->
+      <div class="hidden lg:flex items-center gap-8 text-xs font-bold text-white/90 uppercase tracking-wider">
+        <a href="#legacy" class="hover:text-gold transition-colors py-1 border-b-2 border-transparent hover:border-gold">🏛️ 1959 Legacy</a>
+        <a href="#products" class="hover:text-gold transition-colors py-1 border-b-2 border-transparent hover:border-gold">🌱 Products Showcase</a>
+        <a href="#white-label" class="hover:text-gold transition-colors py-1 border-b-2 border-transparent hover:border-gold">📦 White Label & Milling</a>
+        <a href="#certifications" class="hover:text-gold transition-colors py-1 border-b-2 border-transparent hover:border-gold">🏆 Quality & Global Reach</a>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <button onclick="openBrochureViewer()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold to-turmeric text-charcoal font-black text-xs hover:shadow-lg hover:shadow-gold/40 transition-all border border-gold">
+          📖 View Brochure
+        </button>
+        <a href="/" class="px-4 py-2 rounded-xl bg-primary text-white font-bold text-xs hover:bg-white hover:text-charcoal transition-all border border-white/30">
+          ← Main Site
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section: Codrops Horizontal Parallax Slideshow -->
+  <section id="hero" class="relative min-h-[92vh] pt-20 flex flex-col justify-between overflow-hidden bg-charcoal text-white z-10">
+    
+    <!-- Looping HD Background Video Overlay -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      <video autoplay loop muted playsinline class="w-full h-full object-cover opacity-25 scale-105 js-parallax-bg" data-speed="0.15">
+        <source src="/hero-video-new.mp4" type="video/mp4" />
+      </video>
+      <div class="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/30 to-cream-light"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-black/80"></div>
+    </div>
+
+    <!-- Horizontal Parallax Slider Stage -->
+    <div class="hero-parallax-slider-container relative z-20 flex-1 flex items-center" id="hero-slider-container">
+      
+      <!-- Parallax Slides Track (6 Slides for Seamless Infinite Rotation) -->
+      <div class="hero-parallax-track flex" id="hero-slider-track" style="transform: translateX(-16.666667%);">
+        
+        <!-- Slide 0: CLONE OF SLIDE 04 (For Seamless Backward Loop) -->
+        <div class="hero-parallax-slide" data-slide-index="0">
+          <div class="hero-parallax-img-mask">
+            <img src="assets/brochure-moong-sack.jpg" alt="Moong Harvest Parallax" class="hero-parallax-inner-img" />
+          </div>
+          <div class="hero-parallax-content text-center px-4">
+            <span class="hero-parallax-num">04</span>
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/20 border border-gold/60 text-gold text-xs font-extrabold uppercase tracking-widest mb-4 glow-gold">
+              <span>🌍 Supplying Across 7 Continents</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span class="text-white">USA • UK • Canada • Middle East • Japan</span>
+            </div>
+            <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4 leading-tight">
+              WORLDWIDE <span class="shimmer-text italic font-serif">Logistics</span> & REACH
+            </h1>
+            <p class="font-serif text-lg sm:text-2xl text-gold font-bold max-w-3xl mx-auto mb-8 leading-relaxed drop-shadow-md">
+              Over 50+ Pulse Varieties in Custom Pack Sizes from 500g to 50kg / 1 lb to 55 lbs
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a href="#global-reach" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-turmeric to-gold text-charcoal font-black text-xs uppercase tracking-wider hover:scale-105 transition-all shadow-xl glow-gold">
+                View Global Export Map →
+              </a>
+              <a href="#estimator" class="px-8 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-gold/60 text-white font-bold text-xs uppercase tracking-wider hover:bg-gold hover:text-charcoal transition-all">
+                Wholesale Volume Estimator →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 1: REAL SLIDE 01 (Vasad Purity & White Label Solutions) -->
+        <div class="hero-parallax-slide" data-slide-index="1">
+          <div class="hero-parallax-img-mask">
+            <img src="assets/brochure-radial-platter.jpg" alt="Radial Platter Parallax" class="hero-parallax-inner-img" />
+          </div>
+          <div class="hero-parallax-content text-center px-4">
+            <span class="hero-parallax-num">01</span>
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/20 border border-gold/60 text-gold text-xs font-extrabold uppercase tracking-widest mb-4 glow-gold">
+              <span>✨ Premium White Label Solutions</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span class="text-white">Trust Packed in Every Pack</span>
+            </div>
+            <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4 leading-tight">
+              VASAD <span class="shimmer-text italic font-serif">Purity</span> & TASTE
+            </h1>
+            <p class="font-serif text-lg sm:text-2xl text-gold font-bold max-w-3xl mx-auto mb-8 leading-relaxed drop-shadow-md">
+              Authentic Laxmi Toor Dal & Premium Daily Feast Pulses Since 1959
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a href="#products" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-turmeric to-gold text-charcoal font-black text-xs uppercase tracking-wider hover:scale-105 transition-all shadow-xl glow-gold">
+                Explore Products Portfolio ↓
+              </a>
+              <a href="#white-label" class="px-8 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-gold/60 text-white font-bold text-xs uppercase tracking-wider hover:bg-gold hover:text-charcoal transition-all">
+                White Label Solutions →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: REAL SLIDE 02 (1959 Founder Legacy & Vasad Milling) -->
+        <div class="hero-parallax-slide" data-slide-index="2">
+          <div class="hero-parallax-img-mask">
+            <img src="assets/brochure-chickpea-field.jpg" alt="Chickpea Field Parallax" class="hero-parallax-inner-img" />
+          </div>
+          <div class="hero-parallax-content text-center px-4">
+            <span class="hero-parallax-num">02</span>
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary/30 border border-gold/60 text-gold text-xs font-extrabold uppercase tracking-widest mb-4 glow-red">
+              <span>🏛️ 1959 Vasad Milling Pioneer</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span class="text-white">6 Processing Plants</span>
+            </div>
+            <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4 leading-tight">
+              60,000 MT <span class="text-gold italic font-serif">Annual</span> CAPACITY
+            </h1>
+            <p class="font-serif text-lg sm:text-2xl text-gold font-bold max-w-3xl mx-auto mb-8 leading-relaxed drop-shadow-md">
+              Founded by Late Shri Shanabhai Darubhai Patel • Serving 1500+ Distributors
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a href="#legacy" class="px-8 py-3.5 rounded-2xl bg-primary text-white font-black text-xs uppercase tracking-wider hover:bg-gold hover:text-charcoal transition-all shadow-xl">
+                Discover Founder Story →
+              </a>
+              <button onclick="openBrochureViewer()" class="px-8 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-gold/60 text-white font-bold text-xs uppercase tracking-wider hover:bg-gold hover:text-charcoal transition-all">
+                📖 View Official Brochure
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: REAL SLIDE 03 (2048-Camera Sortex & Rooftop Solar Clean Power) -->
+        <div class="hero-parallax-slide" data-slide-index="3">
+          <div class="hero-parallax-img-mask">
+            <img src="assets/brochure-solar-aerial.jpg" alt="Solar Factory Parallax" class="hero-parallax-inner-img" />
+          </div>
+          <div class="hero-parallax-content text-center px-4">
+            <span class="hero-parallax-num">03</span>
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[#2E7D32]/30 border border-[#81C784] text-[#A5D6A7] text-xs font-extrabold uppercase tracking-widest mb-4">
+              <span>☀️ 100% In-House Solar Power</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#A5D6A7]"></span>
+              <span class="text-white">Clean Green Milling</span>
+            </div>
+            <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4 leading-tight">
+              2048-CAMERA <span class="text-gold italic font-serif">Optical</span> SORTEX
+            </h1>
+            <p class="font-serif text-lg sm:text-2xl text-gold font-bold max-w-3xl mx-auto mb-8 leading-relaxed drop-shadow-md">
+              High-Speed Optical Ejection & Hygienic Airtight Moisture-Lock BOPP Packing
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a href="#milling-solar" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-turmeric to-gold text-charcoal font-black text-xs uppercase tracking-wider hover:scale-105 transition-all shadow-xl">
+                Explore Milling Technology →
+              </a>
+              <a href="#certifications" class="px-8 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-gold/60 text-white font-bold text-xs uppercase tracking-wider hover:bg-gold hover:text-charcoal transition-all">
+                3D Quality Cube →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: REAL SLIDE 04 (Worldwide Export Footprint) -->
+        <div class="hero-parallax-slide" data-slide-index="4">
+          <div class="hero-parallax-img-mask">
+            <img src="assets/brochure-moong-sack.jpg" alt="Moong Harvest Parallax" class="hero-parallax-inner-img" />
+          </div>
+          <div class="hero-parallax-content text-center px-4">
+            <span class="hero-parallax-num">04</span>
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/20 border border-gold/60 text-gold text-xs font-extrabold uppercase tracking-widest mb-4 glow-gold">
+              <span>🌍 Supplying Across 7 Continents</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span class="text-white">USA • UK • Canada • Middle East • Japan</span>
+            </div>
+            <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4 leading-tight">
+              WORLDWIDE <span class="shimmer-text italic font-serif">Logistics</span> & REACH
+            </h1>
+            <p class="font-serif text-lg sm:text-2xl text-gold font-bold max-w-3xl mx-auto mb-8 leading-relaxed drop-shadow-md">
+              Over 50+ Pulse Varieties in Custom Pack Sizes from 500g to 50kg / 1 lb to 55 lbs
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a href="#global-reach" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-turmeric to-gold text-charcoal font-black text-xs uppercase tracking-wider hover:scale-105 transition-all shadow-xl glow-gold">
+                View Global Export Map →
+              </a>
+              <a href="#estimator" class="px-8 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-gold/60 text-white font-bold text-xs uppercase tracking-wider hover:bg-gold hover:text-charcoal transition-all">
+                Wholesale Volume Estimator →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5: CLONE OF SLIDE 01 (For Seamless Forward Loop) -->
+        <div class="hero-parallax-slide" data-slide-index="5">
+          <div class="hero-parallax-img-mask">
+            <img src="assets/brochure-radial-platter.jpg" alt="Radial Platter Parallax" class="hero-parallax-inner-img" />
+          </div>
+          <div class="hero-parallax-content text-center px-4">
+            <span class="hero-parallax-num">01</span>
+            <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/20 border border-gold/60 text-gold text-xs font-extrabold uppercase tracking-widest mb-4 glow-gold">
+              <span>✨ Premium White Label Solutions</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span class="text-white">Trust Packed in Every Pack</span>
+            </div>
+            <h1 class="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-4 leading-tight">
+              VASAD <span class="shimmer-text italic font-serif">Purity</span> & TASTE
+            </h1>
+            <p class="font-serif text-lg sm:text-2xl text-gold font-bold max-w-3xl mx-auto mb-8 leading-relaxed drop-shadow-md">
+              Authentic Laxmi Toor Dal & Premium Daily Feast Pulses Since 1959
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <a href="#products" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-turmeric to-gold text-charcoal font-black text-xs uppercase tracking-wider hover:scale-105 transition-all shadow-xl glow-gold">
+                Explore Products Portfolio ↓
+              </a>
+              <a href="#white-label" class="px-8 py-3.5 rounded-2xl bg-white/10 backdrop-blur-md border border-gold/60 text-white font-bold text-xs uppercase tracking-wider hover:bg-gold hover:text-charcoal transition-all">
+                White Label Solutions →
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Floating Nav Navigation Arrows (Codrops Style) -->
+      <button onclick="prevHeroSlide()" aria-label="Previous Slide" class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-charcoal/80 backdrop-blur-md border-2 border-gold/60 text-gold hover:bg-gold hover:text-charcoal flex items-center justify-center text-xl font-bold shadow-2xl transition-all hover:scale-110 z-30 group">
+        <span class="group-hover:-translate-x-1 transition-transform">←</span>
+      </button>
+      <button onclick="nextHeroSlide()" aria-label="Next Slide" class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-charcoal/80 backdrop-blur-md border-2 border-gold/60 text-gold hover:bg-gold hover:text-charcoal flex items-center justify-center text-xl font-bold shadow-2xl transition-all hover:scale-110 z-30 group">
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
+      </button>
+
+    </div>
+
+    <!-- Bottom Interactive Slider Control Bar -->
+    <div class="relative z-30 max-w-[1340px] mx-auto px-6 w-full pb-8">
+      
+      <!-- Progress Bar Indicator -->
+      <div class="w-full h-1 bg-white/20 rounded-full mb-4 overflow-hidden">
+        <div id="hero-progress-fill" class="hero-progress-bar-fill h-full bg-gradient-to-r from-turmeric to-gold w-1/4"></div>
+      </div>
+
+      <!-- Slide Selector Numbers & Info -->
+      <div class="flex items-center justify-between text-xs font-bold text-white/80">
+        <div class="flex items-center gap-6 font-cinzel">
+          <button onclick="goToHeroSlide(0)" id="hero-dot-0" class="text-gold border-b-2 border-gold pb-0.5 tracking-wider transition-all">01. Vasad Purity</button>
+          <button onclick="goToHeroSlide(1)" id="hero-dot-1" class="hover:text-gold tracking-wider transition-all">02. 1959 Legacy</button>
+          <button onclick="goToHeroSlide(2)" id="hero-dot-2" class="hover:text-gold tracking-wider transition-all">03. Sortex & Solar</button>
+          <button onclick="goToHeroSlide(3)" id="hero-dot-3" class="hover:text-gold tracking-wider transition-all">04. Global Reach</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="hero-slide-num-indicator" class="font-mono text-gold text-sm font-black">01 / 04</span>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- 2. 1959 Founder Legacy & Vasad Milling Heritage (Scroll Parallax Background) -->
+  <section id="legacy" class="py-24 bg-cream relative z-10 overflow-hidden border-t border-sand/80">
+    
+    <!-- Parallax Chickpea Field Image Background -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-25">
+      <img src="assets/brochure-chickpea-field.jpg" alt="Agricultural Fields Parallax" class="w-full h-full object-cover js-parallax-bg" data-speed="0.28" />
+    </div>
+
+    <div class="relative z-10 max-w-[1340px] mx-auto px-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Founder Legacy Content -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-bold uppercase tracking-widest mb-4">
+            <span>🏛️ Vasad Pulse Milling Heritage</span>
+          </div>
+
+          <h2 class="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-black text-charcoal leading-tight mb-6">
+            OUR <span class="text-primary italic font-serif">LEGACY</span> SINCE 1959
+          </h2>
+
+          <p class="text-charcoal/80 text-base sm:text-lg leading-relaxed mb-6">
+            <strong>Laxmi Toor Dal</strong> prides itself on its unwavering commitment to providing superior quality pulses to homes across India and the globe.
+          </p>
+
+          <div class="bg-white/90 backdrop-blur-md p-6 rounded-3xl border-2 border-turmeric/40 shadow-xl mb-6 glow-orange">
+            <h4 class="font-serif font-bold text-xl text-primary mb-2">The Vision of Shri Shanabhai Darubhai Patel</h4>
+            <p class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+              Established by the late <strong>SHRI SHANABHAI DARUBHAI PATEL in 1959</strong>, Laxmi Toor Dal's journey began modestly with the founding of Mahalaxmi Pulse Mills. Shri Patel's tireless dedication led to Saraswati Pulse Mills a decade later, where his five sons joined him, reinforcing the family's dedication to milling excellence.
+            </p>
+          </div>
+
+          <!-- Mission Quote Box from Brochure -->
+          <div class="p-5 rounded-2xl bg-gradient-to-r from-primary-dark to-primary text-white border-2 border-gold/40 shadow-lg">
+            <span class="text-gold text-xs font-black uppercase tracking-widest block mb-1">🎯 Our Mission</span>
+            <p class="font-serif italic text-sm sm:text-base leading-relaxed">
+              "To satisfy the food chain with wholesome dried pulse products, produced to a high quality with a specific focus on market and customer demand."
+            </p>
+            <span class="text-[11px] text-white/80 font-bold block mt-2">— 4th Generation Family Leadership</span>
+          </div>
+        </div>
+
+        <!-- Right: Founder Portrait & Plant Visuals -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Founder Card -->
+          <div class="graphic-card bg-white rounded-3xl p-6 border-2 border-gold shadow-2xl glow-gold text-center relative overflow-hidden">
+            <div class="w-36 h-36 rounded-full overflow-hidden mx-auto border-4 border-gold shadow-xl mb-4">
+              <img src="assets/brochure-founder-patel.jpg" alt="Shri Shanabhai Darubhai Patel" class="w-full h-full object-cover" />
+            </div>
+            <span class="text-xs font-bold text-primary uppercase tracking-widest block">Founder & Pioneer</span>
+            <h3 class="font-serif text-2xl font-bold text-charcoal">Shri Shanabhai Darubhai Patel</h3>
+            <p class="text-xs text-charcoal/70 mt-1">Pioneered authentic Vasad natural sesame curing & split pulse milling in 1959.</p>
+            <div class="mt-4 pt-3 border-t border-sand flex items-center justify-center gap-2 text-xs font-black text-gold-700">
+              <span class="text-turmeric text-base">“</span>
+              <span class="italic font-serif">Dana Dana Swaad Ka Khazana</span>
+              <span class="text-turmeric text-base">”</span>
+            </div>
+          </div>
+
+          <!-- 6 Plants Highlight -->
+          <div class="bg-charcoal text-white p-6 rounded-3xl border border-gold/40 shadow-xl flex items-center gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-gold/20 text-gold flex items-center justify-center text-3xl shrink-0 font-bold border border-gold/50">
+              🏭
+            </div>
+            <div>
+              <h4 class="font-serif text-lg font-bold text-white">6 Cutting-Edge Plants</h4>
+              <p class="text-xs text-white/70 mt-0.5">Operating one of the world's largest processing capacities in Vasad, Anand, Gujarat.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. Official Product Portfolio (3D Paper-Cut Popout Cards with Zoom) -->
+  <section id="products" class="py-24 bg-cream-light relative z-10 overflow-hidden border-t border-sand/80">
+    
+    <!-- Parallax Radial Platter Texture Backdrop -->
+    <div class="absolute -left-20 top-1/3 w-[450px] h-[450px] rounded-full opacity-20 pointer-events-none overflow-hidden js-parallax-bg" data-speed="0.25">
+      <img src="assets/brochure-radial-platter.jpg" alt="Pulses Texture" class="w-full h-full object-cover" />
+    </div>
+
+    <div class="max-w-[1340px] mx-auto px-6">
+      
+      <div class="text-center mb-16">
+        <span class="text-primary text-xs font-bold tracking-[0.25em] uppercase block mb-3">🌱 Official Product Showcase</span>
+        <h2 class="font-serif text-4xl sm:text-6xl font-bold text-charcoal">Pure Vasad Pulse Collection</h2>
+        <p class="text-charcoal/70 text-base max-w-2xl mx-auto mt-3">
+          Naturally sesame-cured and optical Sortex cleaned pulses, available in custom consumer and wholesale packaging.
+        </p>
+      </div>
+
+      <!-- 4 Paper-Cut 3D Popout Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 mb-14">
+
+        <!-- Product 1: Laxmi Super Premium Toor Dal -->
+        <div class="paper-cut-card graphic-card bg-white rounded-3xl border-2 border-turmeric/40 p-5 shadow-xl relative cursor-pointer group flex flex-col justify-between" data-mesh-id="product1">
+          <div>
+            <div class="paper-cut-image-container relative h-64 rounded-2xl overflow-visible bg-gradient-to-b from-cream-light to-sand/40 border border-sand/60 mb-4 flex items-center justify-center p-2">
+              <img src="assets/nobg-product-01.png" alt="Laxmi Super Premium Toor Dal" class="paper-cut-image w-full h-full object-contain filter drop-shadow-xl" />
+              <span class="paper-cut-badge absolute top-2 right-2 bg-turmeric text-white font-bold text-[11px] px-3 py-1 rounded-full shadow-lg">⭐ #1 Vasad Toor Dal</span>
+            </div>
+            
+            <!-- Description Box (Smoothly Hides on Hover as Image Zooms) -->
+            <div class="product-info-box">
+              <h3 class="paper-cut-title font-serif text-xl font-bold text-charcoal mb-1">Laxmi Super Premium Toor Dal</h3>
+              <p class="text-xs text-charcoal/70 leading-relaxed mb-2">
+                Naturally sesame oil cured signature Vasad Toor Dal with rich golden aroma.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-primary pt-3 border-t border-sand">
+            <span>Natural Sesame Cured</span>
+            <a href="https://wa.me/919825045598" target="_blank" class="hover:text-turmeric">Enquire →</a>
+          </div>
+        </div>
+
+        <!-- Product 2: Daily Feast Unpolished Toor Dal -->
+        <div class="paper-cut-card graphic-card bg-white rounded-3xl border-2 border-primary/40 p-5 shadow-xl relative cursor-pointer group flex flex-col justify-between" data-mesh-id="product2">
+          <div>
+            <div class="paper-cut-image-container relative h-64 rounded-2xl overflow-visible bg-gradient-to-b from-cream-light to-sand/40 border border-sand/60 mb-4 flex items-center justify-center p-2">
+              <img src="assets/nobg-product-02.png" alt="Daily Feast Unpolished Toor Dal" class="paper-cut-image w-full h-full object-contain filter drop-shadow-xl" />
+              <span class="paper-cut-badge absolute top-2 right-2 bg-primary text-white font-bold text-[11px] px-3 py-1 rounded-full shadow-lg">🌿 100% Unpolished</span>
+            </div>
+            
+            <!-- Description Box (Smoothly Hides on Hover as Image Zooms) -->
+            <div class="product-info-box">
+              <h3 class="paper-cut-title font-serif text-xl font-bold text-charcoal mb-1">Daily Feast Unpolished Dal</h3>
+              <p class="text-xs text-charcoal/70 leading-relaxed mb-2">
+                Zero added oil or water unpolished dal with natural dietary fibre intact.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-primary pt-3 border-t border-sand">
+            <span>100% Pure Purity</span>
+            <a href="https://wa.me/919825045598" target="_blank" class="hover:text-turmeric">Enquire →</a>
+          </div>
+        </div>
+
+        <!-- Product 3: Laxmi Split Moong & Chana Dal -->
+        <div class="paper-cut-card graphic-card bg-white rounded-3xl border-2 border-gold/60 p-5 shadow-xl relative cursor-pointer group flex flex-col justify-between" data-mesh-id="product3">
+          <div>
+            <div class="paper-cut-image-container relative h-64 rounded-2xl overflow-visible bg-gradient-to-b from-cream-light to-sand/40 border border-sand/60 mb-4 flex items-center justify-center p-2">
+              <img src="assets/nobg-product-03.png" alt="Laxmi Split Moong & Chana Dal" class="paper-cut-image w-full h-full object-contain filter drop-shadow-xl" />
+              <span class="paper-cut-badge absolute top-2 right-2 bg-gold text-charcoal font-bold text-[11px] px-3 py-1 rounded-full shadow-lg">🌱 High Protein Moong</span>
+            </div>
+            
+            <!-- Description Box (Smoothly Hides on Hover as Image Zooms) -->
+            <div class="product-info-box">
+              <h3 class="paper-cut-title font-serif text-xl font-bold text-charcoal mb-1">Laxmi Split Moong & Chana</h3>
+              <p class="text-xs text-charcoal/70 leading-relaxed mb-2">
+                Farm-fresh split yellow moong and chana dal cleaned with optical Sortex precision.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-primary pt-3 border-t border-sand">
+            <span>Sortex Machine Cleaned</span>
+            <a href="https://wa.me/919825045598" target="_blank" class="hover:text-turmeric">Enquire →</a>
+          </div>
+        </div>
+
+        <!-- Product 4: Laxmi Premium Urad & Specialty Pulses -->
+        <div class="paper-cut-card graphic-card bg-white rounded-3xl border-2 border-turmeric/50 p-5 shadow-xl relative cursor-pointer group flex flex-col justify-between" data-mesh-id="product4">
+          <div>
+            <div class="paper-cut-image-container relative h-64 rounded-2xl overflow-visible bg-gradient-to-b from-cream-light to-sand/40 border border-sand/60 mb-4 flex items-center justify-center p-2">
+              <img src="assets/nobg-product-04.png" alt="Laxmi Premium Urad & Specialty Pulses" class="paper-cut-image w-full h-full object-contain filter drop-shadow-xl" />
+              <span class="paper-cut-badge absolute top-2 right-2 bg-turmeric text-white font-bold text-[11px] px-3 py-1 rounded-full shadow-lg">🏆 Premium Urad Range</span>
+            </div>
+            
+            <!-- Description Box (Smoothly Hides on Hover as Image Zooms) -->
+            <div class="product-info-box">
+              <h3 class="paper-cut-title font-serif text-xl font-bold text-charcoal mb-1">Laxmi Urad & Whole Pulses</h3>
+              <p class="text-xs text-charcoal/70 leading-relaxed mb-2">
+                Premium bold-grain Urad Gota, Whole Moong, Masoor, and Brown Chana pulses.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-primary pt-3 border-t border-sand">
+            <span>AGMARK Certified</span>
+            <a href="https://wa.me/919825045598" target="_blank" class="hover:text-turmeric">Enquire →</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Brochure 6-Pack Grid Highlight -->
+      <div class="bg-white rounded-3xl border-2 border-sand p-8 shadow-xl">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <span class="text-xs font-bold text-primary uppercase tracking-wider block mb-1">📦 Complete Brochure Lineup</span>
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Available in 6 Core Pack Varieties</h3>
+            <p class="text-xs text-charcoal/70 mt-2 leading-relaxed">
+              Available in both <strong>Laxmi</strong> and <strong>Daily Feast</strong> retail packs: Toor Dal, Masoor Dal, Moong Dal, Chana Dal, Moong Whole, and Brown Chana. Custom screen printing available for export and private labels.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <button onclick="openBrochureViewer()" class="px-6 py-3 rounded-2xl bg-charcoal text-gold font-bold text-xs uppercase tracking-wider hover:bg-primary hover:text-white transition-all shadow-md">
+              📖 Browse Full Brochure Pages →
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. "How We Do It" — 5 Pillars of White Label Solutions (Scroll Parallax Background) -->
+  <section id="white-label" class="py-24 bg-gradient-to-b from-primary-dark via-primary to-primary-dark text-white relative z-10 overflow-hidden shadow-2xl border-y border-gold/40">
+    
+    <!-- Parallax Moong Sack Harvest Image Background -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-20">
+      <img src="assets/brochure-moong-sack.jpg" alt="Moong Sack Harvest Parallax" class="w-full h-full object-cover js-parallax-bg" data-speed="0.3" />
+    </div>
+
+    <div class="relative z-10 max-w-[1340px] mx-auto px-6">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-gold text-xs font-bold tracking-[0.25em] uppercase block mb-3">🌐 White Label Packaging</span>
+        <h2 class="font-cinzel text-4xl sm:text-6xl font-bold leading-tight mb-4">
+          HOW WE <span class="text-gold">DO IT</span>
+        </h2>
+        <p class="text-white/85 text-base sm:text-lg leading-relaxed">
+          We understand the importance of branding and packaging in today's competitive global market. Here is how our 5-pillar white label partnership operates:
+        </p>
+      </div>
+
+      <!-- 5 Pillars Grid from Brochure Page 3 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+
+        <!-- Pillar 1: Customization -->
+        <div class="graphic-card bg-white/10 backdrop-blur-xl border border-white/20 hover:border-gold p-6 rounded-3xl shadow-xl flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gold text-charcoal font-black text-2xl flex items-center justify-center mb-5 shadow-lg">
+              ⚙️
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white mb-2">1. Customization</h3>
+            <p class="text-xs text-white/80 leading-relaxed">
+              We delve deep into your brand vision and audience, crafting tailored packaging solutions that encapsulate brand essence and functionality.
+            </p>
+          </div>
+          <span class="text-[10px] font-bold text-gold uppercase tracking-widest mt-4 block pt-3 border-t border-white/10">Bespoke Branding</span>
+        </div>
+
+        <!-- Pillar 2: Quality Assurance -->
+        <div class="graphic-card bg-white/10 backdrop-blur-xl border border-white/20 hover:border-gold p-6 rounded-3xl shadow-xl flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gold text-charcoal font-black text-2xl flex items-center justify-center mb-5 shadow-lg">
+              🛡️
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white mb-2">2. Quality Assurance</h3>
+            <p class="text-xs text-white/80 leading-relaxed">
+              Source only the finest pulses, state-of-the-art facilities, and rigorous multi-stage quality control ensuring unmatched consistency in every batch.
+            </p>
+          </div>
+          <span class="text-[10px] font-bold text-gold uppercase tracking-widest mt-4 block pt-3 border-t border-white/10">Zero Polish Guarantee</span>
+        </div>
+
+        <!-- Pillar 3: Pack Size -->
+        <div class="graphic-card bg-white/10 backdrop-blur-xl border border-white/20 hover:border-gold p-6 rounded-3xl shadow-xl flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gold text-charcoal font-black text-2xl flex items-center justify-center mb-5 shadow-lg">
+              📦
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white mb-2">3. Pack Size Range</h3>
+            <p class="text-xs text-white/80 leading-relaxed">
+              From <strong>1 lb to 55 lbs</strong> (US/UK) and <strong>500g to 50 kgs</strong> (Global). Generic and custom screen printing tailored to partner specifications.
+            </p>
+          </div>
+          <span class="text-[10px] font-bold text-gold uppercase tracking-widest mt-4 block pt-3 border-t border-white/10">500g to 50kg Sacks</span>
+        </div>
+
+        <!-- Pillar 4: Flexibility -->
+        <div class="graphic-card bg-white/10 backdrop-blur-xl border border-white/20 hover:border-gold p-6 rounded-3xl shadow-xl flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gold text-charcoal font-black text-2xl flex items-center justify-center mb-5 shadow-lg">
+              🌿
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white mb-2">4. Flexibility</h3>
+            <p class="text-xs text-white/80 leading-relaxed">
+              Accommodating custom quantities, expedited delivery schedules, and flexible order batches that adapt to unique seasonal client requirements.
+            </p>
+          </div>
+          <span class="text-[10px] font-bold text-gold uppercase tracking-widest mt-4 block pt-3 border-t border-white/10">Agile Turnaround</span>
+        </div>
+
+        <!-- Pillar 5: Global Reach -->
+        <div class="graphic-card bg-white/10 backdrop-blur-xl border border-white/20 hover:border-gold p-6 rounded-3xl shadow-xl flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-gold text-charcoal font-black text-2xl flex items-center justify-center mb-5 shadow-lg">
+              🌍
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white mb-2">5. Global Reach</h3>
+            <p class="text-xs text-white/80 leading-relaxed">
+              Robust international logistics spanning North America, Europe, Middle East, Africa, Australia, and Asia for timely and reliable container shipments.
+            </p>
+          </div>
+          <span class="text-[10px] font-bold text-gold uppercase tracking-widest mt-4 block pt-3 border-t border-white/10">7+ Export Hubs</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. Milling Technology, Sortex & Solar Sustainability (Scroll Parallax Background) -->
+  <section id="milling-solar" class="py-24 bg-cream relative z-10 overflow-hidden border-t border-sand/80">
+    
+    <!-- Parallax Factory Aerial Solar Background -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-15">
+      <img src="assets/brochure-solar-aerial.jpg" alt="Solar Aerial Factory Parallax" class="w-full h-full object-cover js-parallax-bg" data-speed="0.25" />
+    </div>
+
+    <div class="relative z-10 max-w-[1340px] mx-auto px-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Milling Process Details from Page 4 -->
+        <div class="lg:col-span-7">
+          <span class="text-primary text-xs font-bold tracking-[0.25em] uppercase block mb-3">⚙️ Advanced Vasad Milling</span>
+          <h2 class="font-cinzel text-4xl sm:text-6xl font-bold text-charcoal leading-tight mb-6">
+            Commitment Towards <span class="text-primary">Quality</span> & Sustainability
+          </h2>
+          <p class="text-charcoal/80 text-base leading-relaxed mb-8">
+            At Laxmi, quality is not just a promise; it is our commitment to excellence. For over 60 years in Vasad, our specialized milling preserves natural protein, vitamins, and authentic taste.
+          </p>
+
+          <!-- 4 Milling Pipeline Steps -->
+          <div class="space-y-4">
+            
+            <div class="graphic-card p-5 rounded-2xl bg-white border border-sand shadow-md flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-primary text-white font-bold flex items-center justify-center shrink-0 shadow-md">01</div>
+              <div>
+                <h4 class="font-bold text-charcoal text-base">Handpicked Farm Sourcing</h4>
+                <p class="text-xs text-charcoal/70 mt-0.5">Selection and handpicking from reputable farmers adhering to sustainable crop standards.</p>
+              </div>
+            </div>
+
+            <div class="graphic-card p-5 rounded-2xl bg-white border border-sand shadow-md flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-turmeric text-white font-bold flex items-center justify-center shrink-0 shadow-md">02</div>
+              <div>
+                <h4 class="font-bold text-charcoal text-base">2048-Camera Optical Sortex Cleaning</h4>
+                <p class="text-xs text-charcoal/70 mt-0.5">High-speed optical rejection eliminates discoloured grains, delivering uniform colour and texture.</p>
+              </div>
+            </div>
+
+            <div class="graphic-card p-5 rounded-2xl bg-white border border-sand shadow-md flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-gold text-charcoal font-bold flex items-center justify-center shrink-0 shadow-md">03</div>
+              <div>
+                <h4 class="font-bold text-charcoal text-base">Airtight & Tamper-Evident Packaging</h4>
+                <p class="text-xs text-charcoal/70 mt-0.5">Food-grade multi-head automatic packaging locks in freshness and prevents moisture ingress.</p>
+              </div>
+            </div>
+
+            <div class="graphic-card p-5 rounded-2xl bg-white border border-sand shadow-md flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-charcoal text-gold font-bold flex items-center justify-center shrink-0 shadow-md">04</div>
+              <div>
+                <h4 class="font-bold text-charcoal text-base">Continuous Laboratory Quality Control</h4>
+                <p class="text-xs text-charcoal/70 mt-0.5">Dedicated QA experts test each production stage to meet stringent international food standards.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Solar Sustainability Box from Brochure Page 4 -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <div class="graphic-card bg-white rounded-3xl p-6 border-2 border-[#2E7D32] shadow-2xl overflow-hidden relative">
+            <div class="h-48 rounded-2xl overflow-hidden mb-5 border border-sand shadow-inner">
+              <img src="assets/brochure-solar-aerial.jpg" alt="Solar Rooftop Plant" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+            </div>
+            
+            <div class="flex items-center gap-2 text-[#2E7D32] text-xs font-bold uppercase tracking-wider mb-2">
+              <span>☀️ Greener Future Initiative</span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Embracing Sustainability</h3>
+            <p class="text-xs text-charcoal/80 leading-relaxed mb-4">
+              Dedicated to minimizing carbon footprint, we implemented an in-house rooftop <strong>Solar Power Plant</strong> to meet the factory's energy needs, harnessing renewable solar energy for clean milling.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-sand text-center">
+              <div class="bg-cream-light p-3 rounded-xl border border-sand">
+                <span class="text-[10px] text-charcoal/60 uppercase font-bold block">Solar Energy</span>
+                <span class="text-sm font-extrabold text-[#2E7D32]">100% Clean Power</span>
+              </div>
+              <div class="bg-cream-light p-3 rounded-xl border border-sand">
+                <span class="text-[10px] text-charcoal/60 uppercase font-bold block">Carbon Impact</span>
+                <span class="text-sm font-extrabold text-primary">Eco-Responsible</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. Interactive 6-Sided Seamless 3D Quality Cube & Global Certifications -->
+  <section id="certifications" class="py-24 bg-cream-light relative z-10 overflow-hidden border-t border-sand/80">
+    
+    <!-- Parallax Factory Interior Backdrop -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-15">
+      <img src="assets/brochure-factory-interior.jpg" alt="Sortex Facility Background" class="w-full h-full object-cover js-parallax-bg" data-speed="0.25" />
+    </div>
+
+    <div class="relative z-10 max-w-[1340px] mx-auto px-6">
+      
+      <div class="text-center mb-12">
+        <span class="text-primary text-xs font-bold tracking-[0.25em] uppercase block mb-2">📜 Interactive 3D Quality Cube</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-charcoal">Certified Trust & Standards</h2>
+        <p class="text-charcoal/70 text-sm max-w-lg mx-auto mt-2">Click, drag mouse or swipe to freely rotate and inspect all 6 sides of the 3D Quality Seal Cube.</p>
+      </div>
+
+      <!-- Seamless 6-Face 3D Cube Stage -->
+      <div class="cube-stage w-full max-w-sm mx-auto h-[350px] relative cursor-grab active:cursor-grabbing select-none my-6 flex items-center justify-center" id="cube-stage">
+        <div id="quality-cube" class="cube-object relative" style="transform: translateZ(-160px) rotateY(0deg) rotateX(-5deg);">
+          
+          <!-- Face 1: AGMARK Certified (Front) -->
+          <div class="cube-face cube-face-front overflow-hidden shadow-2xl border-2 border-gold/70">
+            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=800" alt="AGMARK Quality Field" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.35]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/80 to-transparent p-6 flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 rounded-full bg-gold/20 text-gold flex items-center justify-center mb-3 text-3xl font-bold shadow-lg border border-gold/50">🥇</div>
+              <h4 class="font-serif font-bold text-gold text-xl mb-1.5 drop-shadow-md">AGMARK Certified</h4>
+              <p class="text-xs text-white font-semibold leading-relaxed drop-shadow">Grade-1 Pure Vasad Quality certified by Govt of India.</p>
+              <span class="mt-4 text-[10px] font-bold text-gold uppercase tracking-widest bg-black/80 border border-gold/40 px-3 py-1 rounded-full">Front Face 1</span>
+            </div>
+          </div>
+
+          <!-- Face 2: ISO 22000 (Right) -->
+          <div class="cube-face cube-face-right overflow-hidden shadow-2xl border-2 border-gold/70">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800" alt="ISO Food Safety Facility" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.35]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary-dark/95 via-primary-dark/80 to-transparent p-6 flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 rounded-full bg-white/20 text-white flex items-center justify-center mb-3 text-3xl font-bold shadow-lg border border-white/40">🔬</div>
+              <h4 class="font-serif font-bold text-white text-xl mb-1.5 drop-shadow-md">ISO 22000:2018</h4>
+              <p class="text-xs text-white/95 font-semibold leading-relaxed drop-shadow">Food Safety Management System & Hygiene Certification.</p>
+              <span class="mt-4 text-[10px] font-bold text-gold uppercase tracking-widest bg-black/80 border border-gold/40 px-3 py-1 rounded-full">Right Face 2</span>
+            </div>
+          </div>
+
+          <!-- Face 3: 100% Unpolished (Back) -->
+          <div class="cube-face cube-face-back overflow-hidden shadow-2xl border-2 border-gold/70">
+            <img src="https://images.unsplash.com/photo-1590517136325-5ddc364fc36f?auto=format&fit=crop&q=80&w=800" alt="Unpolished Organic Grains" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.35]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/80 to-transparent p-6 flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 rounded-full bg-gold/20 text-gold flex items-center justify-center mb-3 text-3xl font-bold shadow-lg border border-gold/50">🌿</div>
+              <h4 class="font-serif font-bold text-gold text-xl mb-1.5 drop-shadow-md">100% Unpolished</h4>
+              <p class="text-xs text-white font-semibold leading-relaxed drop-shadow">Zero added oil, water, or polish. Natural dietary fibre intact.</p>
+              <span class="mt-4 text-[10px] font-bold text-gold uppercase tracking-widest bg-black/80 border border-gold/40 px-3 py-1 rounded-full">Back Face 3</span>
+            </div>
+          </div>
+
+          <!-- Face 4: Export Packaging (Left) -->
+          <div class="cube-face cube-face-left overflow-hidden shadow-2xl border-2 border-gold/70">
+            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800" alt="Global Export Shipping" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.35]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary-dark/95 via-primary-dark/80 to-transparent p-6 flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 rounded-full bg-white/20 text-white flex items-center justify-center mb-3 text-3xl font-bold shadow-lg border border-white/40">📦</div>
+              <h4 class="font-serif font-bold text-white text-xl mb-1.5 drop-shadow-md">Export Packaging</h4>
+              <p class="text-xs text-white/95 font-semibold leading-relaxed drop-shadow">Multi-head automatic BOPP pouches from 500g to 50kg sacks.</p>
+              <span class="mt-4 text-[10px] font-bold text-gold uppercase tracking-widest bg-black/80 border border-gold/40 px-3 py-1 rounded-full">Left Face 4</span>
+            </div>
+          </div>
+
+          <!-- Face 5: Natural Sourcing (Top) -->
+          <div class="cube-face cube-face-top overflow-hidden shadow-2xl border-2 border-gold/70">
+            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=800" alt="Natural Farm Sourcing" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.35]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/80 to-transparent p-6 flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 rounded-full bg-gold/20 text-gold flex items-center justify-center mb-3 text-3xl font-bold shadow-lg border border-gold/50">🌾</div>
+              <h4 class="font-serif font-bold text-gold text-xl mb-1.5 drop-shadow-md">Natural Farm Sourcing</h4>
+              <p class="text-xs text-white font-semibold leading-relaxed drop-shadow">Directly sourced from trusted Anand & Gujarat pulse growers.</p>
+              <span class="mt-4 text-[10px] font-bold text-gold uppercase tracking-widest bg-black/80 border border-gold/40 px-3 py-1 rounded-full">Top Face 5</span>
+            </div>
+          </div>
+
+          <!-- Face 6: Optical Sortex Purity (Bottom) -->
+          <div class="cube-face cube-face-bottom overflow-hidden shadow-2xl border-2 border-gold/70">
+            <img src="https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format&fit=crop&q=80&w=800" alt="Sortex Camera Inspection" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.35]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-primary-dark/95 via-primary-dark/80 to-transparent p-6 flex flex-col items-center justify-center text-center">
+              <div class="w-16 h-16 rounded-full bg-white/20 text-white flex items-center justify-center mb-3 text-3xl font-bold shadow-lg border border-white/40">⚙️</div>
+              <h4 class="font-serif font-bold text-white text-xl mb-1.5 drop-shadow-md">Sortex Camera Purity</h4>
+              <p class="text-xs text-white/95 font-semibold leading-relaxed drop-shadow">2048-camera optical grain rejection for 100% pure dal.</p>
+              <span class="mt-4 text-[10px] font-bold text-gold uppercase tracking-widest bg-black/80 border border-gold/40 px-3 py-1 rounded-full">Bottom Face 6</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-charcoal/60 font-semibold mt-4 mb-12">
+        <span>↔ Drag left / right / up / down to rotate 3D Cube</span>
+      </div>
+
+      <!-- Certifications Logo Badges Row from Brochure Page 2 -->
+      <div class="bg-white rounded-3xl p-8 border-2 border-sand shadow-xl">
+        <span class="text-xs font-bold text-primary uppercase tracking-widest text-center block mb-6">🏆 Internationally Recognized Certifications</span>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
+          <div class="p-4 rounded-2xl bg-cream-light border border-sand">
+            <span class="text-xl font-black text-primary block">FDA</span>
+            <span class="text-[11px] font-bold text-charcoal/70 uppercase">U.S. Registered</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream-light border border-sand">
+            <span class="text-xl font-black text-primary block">HACCP</span>
+            <span class="text-[11px] font-bold text-charcoal/70 uppercase">Food Safety Certified</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream-light border border-sand">
+            <span class="text-xl font-black text-primary block">ISO 9001:2015</span>
+            <span class="text-[11px] font-bold text-charcoal/70 uppercase">Quality Management</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream-light border border-sand">
+            <span class="text-xl font-black text-primary block">ISO 22000:2018</span>
+            <span class="text-[11px] font-bold text-charcoal/70 uppercase">Food Safety System</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-cream-light border border-sand">
+            <span class="text-xl font-black text-primary block">FSSAI & AGMARK</span>
+            <span class="text-[11px] font-bold text-charcoal/70 uppercase">Govt of India Grade-1</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. Interactive Global Export Presence & World Map -->
+  <section id="global-reach" class="py-24 bg-charcoal text-white relative z-10 overflow-hidden border-t border-gold/40">
+    
+    <div class="max-w-[1340px] mx-auto px-6">
+      
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-gold text-xs font-bold tracking-[0.25em] uppercase block mb-3">🌍 Worldwide Footprint</span>
+        <h2 class="font-cinzel text-4xl sm:text-6xl font-black text-white leading-tight mb-4">
+          GLOBAL <span class="text-gold font-serif italic">EXPORT</span> REACH
+        </h2>
+        <p class="text-white/80 text-base">
+          Active market presence of <strong>50+ pulse products</strong> across 7 key international corridors:
+        </p>
+      </div>
+
+      <!-- 7 Regional Destinations Grid from Brochure Page 2 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 mb-12">
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-gold/40 text-center hover:bg-gold hover:text-charcoal transition-all cursor-pointer">
+          <span class="text-2xl block mb-1">🇺🇸</span>
+          <span class="font-bold text-sm block">U.S.A</span>
+          <span class="text-[10px] opacity-80 font-semibold">1 lb to 55 lbs</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-gold/40 text-center hover:bg-gold hover:text-charcoal transition-all cursor-pointer">
+          <span class="text-2xl block mb-1">🇨🇦</span>
+          <span class="font-bold text-sm block">Canada</span>
+          <span class="text-[10px] opacity-80 font-semibold">Custom Pouch</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-gold/40 text-center hover:bg-gold hover:text-charcoal transition-all cursor-pointer">
+          <span class="text-2xl block mb-1">🇬🇧</span>
+          <span class="font-bold text-sm block">U.K.</span>
+          <span class="text-[10px] opacity-80 font-semibold">Retail & Bulk</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-gold/40 text-center hover:bg-gold hover:text-charcoal transition-all cursor-pointer">
+          <span class="text-2xl block mb-1">🇦🇪</span>
+          <span class="font-bold text-sm block">Middle East</span>
+          <span class="text-[10px] opacity-80 font-semibold">50kg Sacks</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-gold/40 text-center hover:bg-gold hover:text-charcoal transition-all cursor-pointer">
+          <span class="text-2xl block mb-1">🇰🇪</span>
+          <span class="font-bold text-sm block">East Africa</span>
+          <span class="text-[10px] opacity-80 font-semibold">Container Bulk</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-gold/40 text-center hover:bg-gold hover:text-charcoal transition-all cursor-pointer">
+          <span class="text-2xl block mb-1">🇦🇺</span>
+          <span class="font-bold text-sm block">Australia</span>
+          <span class="text-[10px] opacity-80 font-semibold">BOPP Pouches</span>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-gold/40 text-center hover:bg-gold hover:text-charcoal transition-all cursor-pointer">
+          <span class="text-2xl block mb-1">🇯🇵</span>
+          <span class="font-bold text-sm block">Japan</span>
+          <span class="text-[10px] opacity-80 font-semibold">High-Purity Sortex</span>
+        </div>
+      </div>
+
+      <!-- Interactive SVG World Map Graphic with Pulsing Hubs -->
+      <div class="bg-black/60 rounded-3xl p-8 border-2 border-gold/40 shadow-2xl relative overflow-hidden">
+        <svg viewBox="0 0 1000 480" class="w-full h-auto opacity-80" fill="none">
+          <!-- Continents Shapes -->
+          <path d="M150 120 Q 220 90, 290 140 T 260 260 T 170 240 Z" fill="#374151" />
+          <path d="M220 280 Q 290 320, 270 420 T 200 390 Z" fill="#374151" />
+          <path d="M470 100 Q 550 80, 580 150 T 490 200 Z" fill="#374151" />
+          <path d="M480 210 Q 560 220, 570 340 T 480 320 Z" fill="#374151" />
+          <path d="M590 110 Q 750 90, 850 160 T 780 290 T 630 240 Z" fill="#374151" />
+          <path d="M780 330 Q 860 330, 860 410 T 780 410 Z" fill="#374151" />
+
+          <!-- Export Route Curved Flow Lines from Vasad India (approx 660, 210) -->
+          <path d="M 660 210 Q 420 80, 230 160" stroke="#FBC02D" stroke-width="2" stroke-dasharray="6,4" opacity="0.75" />
+          <path d="M 660 210 Q 550 110, 520 120" stroke="#FBC02D" stroke-width="2" stroke-dasharray="6,4" opacity="0.75" />
+          <path d="M 660 210 Q 610 200, 580 200" stroke="#FBC02D" stroke-width="2" stroke-dasharray="6,4" opacity="0.75" />
+          <path d="M 660 210 Q 600 280, 550 280" stroke="#FBC02D" stroke-width="2" stroke-dasharray="6,4" opacity="0.75" />
+          <path d="M 660 210 Q 750 290, 820 360" stroke="#FBC02D" stroke-width="2" stroke-dasharray="6,4" opacity="0.75" />
+          <path d="M 660 210 Q 780 160, 840 160" stroke="#FBC02D" stroke-width="2" stroke-dasharray="6,4" opacity="0.75" />
+
+          <!-- Vasad Headquarters Main Hub Pin -->
+          <circle cx="660" cy="210" r="14" fill="#C62828" class="map-pulse-ring" />
+          <circle cx="660" cy="210" r="6" fill="#FBC02D" stroke="#FFF" stroke-width="2" />
+          <text x="675" y="215" fill="#FBC02D" font-size="12" font-weight="bold" font-family="sans-serif">📍 VASAD HQ (INDIA)</text>
+
+          <!-- USA Pin -->
+          <circle cx="230" cy="160" r="5" fill="#FF8F00" />
+          <text x="180" y="150" fill="#FFF" font-size="10" font-weight="bold">USA / Canada</text>
+
+          <!-- UK Pin -->
+          <circle cx="520" cy="120" r="5" fill="#FF8F00" />
+          <text x="500" y="110" fill="#FFF" font-size="10" font-weight="bold">UK / Europe</text>
+
+          <!-- Middle East Pin -->
+          <circle cx="580" cy="200" r="5" fill="#FF8F00" />
+          <text x="520" y="215" fill="#FFF" font-size="10" font-weight="bold">Middle East</text>
+
+          <!-- East Africa Pin -->
+          <circle cx="550" cy="280" r="5" fill="#FF8F00" />
+          <text x="490" y="295" fill="#FFF" font-size="10" font-weight="bold">East Africa</text>
+
+          <!-- Australia Pin -->
+          <circle cx="820" cy="360" r="5" fill="#FF8F00" />
+          <text x="830" y="365" fill="#FFF" font-size="10" font-weight="bold">Australia</text>
+
+          <!-- Japan Pin -->
+          <circle cx="840" cy="160" r="5" fill="#FF8F00" />
+          <text x="845" y="155" fill="#FFF" font-size="10" font-weight="bold">Japan</text>
+        </svg>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 8. Interactive Wholesale & Pack Size Estimator (Scroll Parallax Background) -->
+  <section id="estimator" class="py-24 bg-cream relative z-10 overflow-hidden border-t border-sand/80">
+    
+    <!-- Parallax Flatlay Pulses Backdrop -->
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-20">
+      <img src="assets/brochure-flatlay-pulses.jpg" alt="Flatlay Pulses Parallax" class="w-full h-full object-cover js-parallax-bg" data-speed="0.25" />
+    </div>
+
+    <div class="relative z-10 max-w-[1340px] mx-auto px-6">
+      
+      <div class="bg-white rounded-3xl border-2 border-primary/40 shadow-2xl p-8 sm:p-14 glow-red">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-7">
+            <span class="text-primary text-xs font-bold tracking-[0.25em] uppercase block mb-2">⚡ Interactive Volume Estimator</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-charcoal mb-4">Bulk Order & Pack Calculator</h2>
+            <p class="text-charcoal/75 text-sm leading-relaxed mb-8">
+              Select your required batch volume to estimate sack counts for domestic retail, wholesale distributors, and overseas export container batches.
+            </p>
+
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between items-center text-sm font-bold mb-3">
+                  <span class="text-charcoal">Batch Volume:</span>
+                  <span id="qty-val" class="text-primary text-2xl font-mono font-black">10 Metric Tonnes</span>
+                </div>
+                <input id="qty-slider" type="range" min="1" max="100" value="10" class="w-full h-3 bg-sand rounded-lg appearance-none cursor-pointer accent-primary" />
+                <div class="flex justify-between text-[11px] text-charcoal/50 font-bold mt-1">
+                  <span>1 MT</span>
+                  <span>50 MT</span>
+                  <span>100 MT (Container Fleet)</span>
+                </div>
+              </div>
+
+              <!-- Calculated Output Metrics -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center pt-4">
+                <div class="bg-cream-light p-4 rounded-2xl border border-sand">
+                  <span class="text-[11px] text-charcoal/60 font-bold block">50kg Sacks</span>
+                  <span id="sack-50" class="text-xl font-bold text-primary font-mono block mt-1">200</span>
+                </div>
+                <div class="bg-cream-light p-4 rounded-2xl border border-sand">
+                  <span class="text-[11px] text-charcoal/60 font-bold block">55 lb Bags (US)</span>
+                  <span id="sack-55lb" class="text-xl font-bold text-primary font-mono block mt-1">400</span>
+                </div>
+                <div class="bg-cream-light p-4 rounded-2xl border border-sand">
+                  <span class="text-[11px] text-charcoal/60 font-bold block">1kg Pack Pouches</span>
+                  <span id="pouch-1" class="text-xl font-bold text-primary font-mono block mt-1">10,000</span>
+                </div>
+                <div class="bg-cream-light p-4 rounded-2xl border border-sand">
+                  <span class="text-[11px] text-charcoal/60 font-bold block">500g Pouches</span>
+                  <span id="pouch-500g" class="text-xl font-bold text-primary font-mono block mt-1">20,000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Instant Direct Dispatch Inquiry -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-primary-dark via-primary to-primary-dark p-8 rounded-3xl border-2 border-gold text-center text-white shadow-2xl">
+            <span class="text-gold text-xs font-bold uppercase tracking-widest block mb-2">Direct Vasad Dispatch</span>
+            <h3 class="font-serif text-2xl font-bold text-white mb-3">Request Wholesale Quote</h3>
+            <p class="text-xs text-white/80 mb-6 leading-relaxed">
+              Connect directly with our executive sales directors in Vasad for FOB/CIF pricing, private label timelines, and sample dispatches.
+            </p>
+            
+            <a href="https://wa.me/919825045898?text=Hello%20Laxmi%20Dals,%20I%20am%20interested%20in%20wholesale%20white%20label%20procurement." target="_blank" class="w-full py-4 bg-[#25D366] text-white font-black text-xs uppercase tracking-wider rounded-2xl hover:opacity-90 transition-all flex items-center justify-center gap-2 mb-3 shadow-lg">
+              <span>💬 Instant WhatsApp Inquiry</span>
+            </a>
+            
+            <a href="tel:18005724546" class="w-full py-4 bg-gold text-charcoal font-black text-xs uppercase tracking-wider rounded-2xl hover:bg-white transition-all block shadow-md">
+              📞 Toll-Free: 1800 572 4546
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 9. Interactive Brochure PDF Flipbook / Viewer Section -->
+  <section id="brochure-modal-section" class="py-24 bg-cream-light relative z-10 overflow-hidden border-t border-sand/80">
+    <div class="max-w-[1340px] mx-auto px-6">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-primary text-xs font-bold tracking-[0.25em] uppercase block mb-3">📖 Official Catalog</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-charcoal">Interactive Brochure Reader</h2>
+        <p class="text-charcoal/70 text-sm mt-2">Browse the 5 complete high-resolution pages of the official Laxmi White Label Solutions brochure.</p>
+      </div>
+
+      <!-- Page Preview Tabs / Selector -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+        <button onclick="switchBrochurePage(1)" id="btn-page-1" class="px-5 py-2.5 rounded-xl bg-primary text-white font-bold text-xs shadow-md transition-all">Page 1: Cover</button>
+        <button onclick="switchBrochurePage(2)" id="btn-page-2" class="px-5 py-2.5 rounded-xl bg-white border border-sand text-charcoal font-bold text-xs hover:bg-sand transition-all">Page 2: Legacy & Global</button>
+        <button onclick="switchBrochurePage(3)" id="btn-page-3" class="px-5 py-2.5 rounded-xl bg-white border border-sand text-charcoal font-bold text-xs hover:bg-sand transition-all">Page 3: How We Do It</button>
+        <button onclick="switchBrochurePage(4)" id="btn-page-4" class="px-5 py-2.5 rounded-xl bg-white border border-sand text-charcoal font-bold text-xs hover:bg-sand transition-all">Page 4: Quality & Solar</button>
+        <button onclick="switchBrochurePage(5)" id="btn-page-5" class="px-5 py-2.5 rounded-xl bg-white border border-sand text-charcoal font-bold text-xs hover:bg-sand transition-all">Page 5: Contact</button>
+      </div>
+
+      <!-- Main Brochure Page Display Frame -->
+      <div class="bg-white rounded-3xl border-4 border-gold shadow-2xl p-4 max-w-4xl mx-auto glow-gold">
+        <div class="relative rounded-2xl overflow-hidden shadow-inner bg-sand/30 flex items-center justify-center min-h-[500px]">
+          <img id="brochure-active-img" src="assets/brochure-page-1.jpg" alt="Laxmi Brochure Page" class="w-full h-auto object-contain max-h-[750px] transition-all duration-300" />
+        </div>
+        <div class="flex items-center justify-between mt-4 px-4">
+          <span id="brochure-page-label" class="font-serif font-bold text-sm text-charcoal">Page 1 of 5: Presenting Premium White Label Solutions</span>
+          <div class="flex items-center gap-3">
+            <button onclick="prevBrochurePage()" class="px-4 py-2 rounded-xl bg-cream-light border border-sand text-xs font-bold hover:bg-gold">← Prev</button>
+            <button onclick="nextBrochurePage()" class="px-4 py-2 rounded-xl bg-cream-light border border-sand text-xs font-bold hover:bg-gold">Next →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 10. Vasad Headquarters & Direct Executive Contacts (Brochure Page 5) -->
+  <footer id="contact" class="bg-primary-dark text-white pt-20 pb-12 border-t-2 border-gold relative z-10">
+    <div class="max-w-[1340px] mx-auto px-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-white/15">
+        
+        <!-- Company Info -->
+        <div>
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gold text-charcoal flex items-center justify-center font-cinzel text-xl font-bold">L</div>
+            <div>
+              <span class="font-serif text-xl font-bold text-white block leading-none">LAXMI</span>
+              <span class="text-[10px] text-gold font-bold tracking-widest uppercase">Toor Dal Since 1959</span>
+            </div>
+          </div>
+          <p class="font-bold text-sm text-gold mb-1">LAXMI PROTEIN PRODUCTS PVT. LTD.</p>
+          <p class="text-xs text-white/80 leading-relaxed">
+            Approach Road, Vasad — 388 306,<br />
+            Dist. - Anand (Gujarat), India
+          </p>
+          <p class="text-xs text-gold mt-3">
+            🌐 <a href="http://www.toordal.com" target="_blank" class="hover:underline">www.toordal.com</a><br />
+            ✉️ <a href="mailto:dev@toordal.com" class="hover:underline">dev@toordal.com</a>
+          </p>
+        </div>
+
+        <!-- Direct Executive Contacts from Brochure Page 5 -->
+        <div>
+          <h4 class="font-serif text-lg font-bold text-gold mb-4">Executive Contacts</h4>
+          <ul class="space-y-2.5 text-xs text-white/90">
+            <li class="p-2 rounded-xl bg-white/5 border border-white/10">
+              <span class="font-bold text-gold block">Krunal Patel</span>
+              <a href="tel:+919825045898" class="hover:text-gold">+91 98250 45898</a>
+            </li>
+            <li class="p-2 rounded-xl bg-white/5 border border-white/10">
+              <span class="font-bold text-gold block">Vrushil Patel</span>
+              <a href="tel:+918000809898" class="hover:text-gold">+91 80008 09898</a>
+            </li>
+            <li class="p-2 rounded-xl bg-white/5 border border-white/10">
+              <span class="font-bold text-gold block">Nishit Patel</span>
+              <a href="tel:+919978918298" class="hover:text-gold">+91 99789 18298</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div>
+          <h4 class="font-serif text-lg font-bold text-gold mb-4">Quick Navigation</h4>
+          <ul class="space-y-2 text-xs text-white/80 font-semibold">
+            <li><a href="#hero" class="hover:text-gold transition-colors">Overview</a></li>
+            <li><a href="#legacy" class="hover:text-gold transition-colors">1959 Legacy & Founder</a></li>
+            <li><a href="#products" class="hover:text-gold transition-colors">Product Portfolio</a></li>
+            <li><a href="#white-label" class="hover:text-gold transition-colors">5 White Label Pillars</a></li>
+            <li><a href="#milling-solar" class="hover:text-gold transition-colors">Milling & Solar Clean Power</a></li>
+            <li><a href="#certifications" class="hover:text-gold transition-colors">3D Quality Seal Cube</a></li>
+            <li><a href="#global-reach" class="hover:text-gold transition-colors">Global Export Destinations</a></li>
+          </ul>
+        </div>
+
+        <!-- Quality Guarantee -->
+        <div>
+          <h4 class="font-serif text-lg font-bold text-gold mb-4">Purity Assurance</h4>
+          <p class="text-xs text-white/80 leading-relaxed mb-4">
+            Certified by <strong>FDA, HACCP, ISO 9001:2015, ISO 22000:2018, FSSAI & AGMARK</strong>. Vasad's purest unpolished pulses exported to over 7 continents.
+          </p>
+          <div class="p-3 rounded-xl bg-gold/10 border border-gold/40 text-[11px] text-gold font-bold">
+            🌱 100% Unpolished • Zero Chemical Coating
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <p>© 2026 Laxmi Protein Products Pvt. Ltd. All rights reserved.</p>
+        <div class="flex items-center gap-6 font-semibold">
+          <a href="/" class="hover:text-gold transition-colors">← Main Website</a>
+          <a href="#hero" class="hover:text-gold transition-colors">Back to Top ↑</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript Engine -->
+  <script>
+    // 0. Horizontal Infinite Parallax Hero Slider State & Controller
+    let currentTrackIndex = 1; // Starts at Real Slide 1 (index 1)
+    const totalTrackSlides = 6;
+    const realSlideCount = 4;
+    let isTransitioning = false;
+    let heroAutoSlideInterval = null;
+
+    function moveToTrackIndex(targetIndex, animate = true) {
+      const track = document.getElementById('hero-slider-track');
+      const innerImages = document.querySelectorAll('.hero-parallax-inner-img');
+      const slideContents = document.querySelectorAll('.hero-parallax-content');
+      const progressFill = document.getElementById('hero-progress-fill');
+      const numIndicator = document.getElementById('hero-slide-num-indicator');
+
+      if (!track) return;
+
+      currentTrackIndex = targetIndex;
+
+      if (animate) {
+        track.style.transition = 'transform 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
+        isTransitioning = true;
+      } else {
+        track.style.transition = 'none';
+      }
+
+      track.style.transform = `translateX(-${(currentTrackIndex * 100) / totalTrackSlides}%)`;
+
+      // Calculate real active slide number (0 to 3) for indicators
+      let realIndex = 0;
+      if (currentTrackIndex === 0) realIndex = 3;
+      else if (currentTrackIndex === 5) realIndex = 0;
+      else realIndex = currentTrackIndex - 1;
+
+      // 2. Parallax Shift on Inner Background Images (Codrops 2D Parallax)
+      innerImages.forEach((img, i) => {
+        const diff = i - currentTrackIndex;
+        if (animate) {
+          img.style.transition = 'transform 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
+        } else {
+          img.style.transition = 'none';
+        }
+        img.style.transform = `translateX(${diff * 18}%) scale(1.15)`;
+      });
+
+      // 3. Staggered Shift on Slide Content
+      slideContents.forEach((content, i) => {
+        const diff = i - currentTrackIndex;
+        if (animate) {
+          content.style.transition = 'transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease';
+        } else {
+          content.style.transition = 'none';
+        }
+        if (i === currentTrackIndex) {
+          content.style.transform = 'translateX(0px)';
+          content.style.opacity = '1';
+        } else {
+          content.style.transform = `translateX(${diff * 35}px)`;
+          content.style.opacity = '0.15';
+        }
+      });
+
+      // 4. Update Progress Bar & Numbers
+      if (progressFill) {
+        progressFill.style.width = `${((realIndex + 1) / realSlideCount) * 100}%`;
+      }
+      if (numIndicator) {
+        numIndicator.textContent = `0${realIndex + 1} / 04`;
+      }
+
+      // 5. Update Nav Dots
+      for (let i = 0; i < realSlideCount; i++) {
+        const dot = document.getElementById(`hero-dot-${i}`);
+        if (dot) {
+          if (i === realIndex) {
+            dot.className = 'text-gold border-b-2 border-gold pb-0.5 tracking-wider transition-all';
+          } else {
+            dot.className = 'text-white/70 hover:text-gold tracking-wider transition-all border-b-2 border-transparent pb-0.5';
+          }
+        }
+      }
+    }
+
+    function prevHeroSlide() {
+      if (isTransitioning) return;
+      moveToTrackIndex(currentTrackIndex - 1, true);
+      resetHeroAutoTimer();
+    }
+
+    function nextHeroSlide() {
+      if (isTransitioning) return;
+      moveToTrackIndex(currentTrackIndex + 1, true);
+      resetHeroAutoTimer();
+    }
+
+    function goToHeroSlide(realIndex) {
+      if (isTransitioning) return;
+      moveToTrackIndex(realIndex + 1, true);
+      resetHeroAutoTimer();
+    }
+
+    function startHeroAutoTimer() {
+      if (heroAutoSlideInterval) clearInterval(heroAutoSlideInterval);
+      heroAutoSlideInterval = setInterval(() => {
+        if (!isTransitioning) {
+          moveToTrackIndex(currentTrackIndex + 1, true);
+        }
+      }, 6500);
+    }
+
+    function resetHeroAutoTimer() {
+      if (heroAutoSlideInterval) clearInterval(heroAutoSlideInterval);
+      startHeroAutoTimer();
+    }
+
+    // Attach seamless jump when transition ends on clones
+    const heroTrackElem = document.getElementById('hero-slider-track');
+    if (heroTrackElem) {
+      heroTrackElem.addEventListener('transitionend', (e) => {
+        if (e.target !== heroTrackElem) return;
+        isTransitioning = false;
+
+        // If arrived at Clone of Slide 1 (index 5) -> jump to real Slide 1 (index 1) without animation
+        if (currentTrackIndex === 5) {
+          moveToTrackIndex(1, false);
+        }
+        // If arrived at Clone of Slide 4 (index 0) -> jump to real Slide 4 (index 4) without animation
+        else if (currentTrackIndex === 0) {
+          moveToTrackIndex(4, false);
+        }
+      });
+    }
+
+    // Touch & Mouse Drag on Hero Slider
+    let heroTouchStartX = 0;
+    let heroTouchEndX = 0;
+    const heroSliderContainer = document.getElementById('hero-slider-container');
+    if (heroSliderContainer) {
+      heroSliderContainer.addEventListener('touchstart', (e) => {
+        heroTouchStartX = e.touches[0].clientX;
+      }, { passive: true });
+
+      heroSliderContainer.addEventListener('touchend', (e) => {
+        heroTouchEndX = e.changedTouches[0].clientX;
+        if (heroTouchStartX - heroTouchEndX > 50) nextHeroSlide();
+        if (heroTouchEndX - heroTouchStartX > 50) prevHeroSlide();
+      }, { passive: true });
+
+      heroSliderContainer.addEventListener('mouseenter', () => {
+        if (heroAutoSlideInterval) clearInterval(heroAutoSlideInterval);
+      });
+      heroSliderContainer.addEventListener('mouseleave', () => {
+        startHeroAutoTimer();
+      });
+    }
+
+    // Initialize to Slide 1
+    moveToTrackIndex(1, false);
+    startHeroAutoTimer();
+
+    // A. Brochure Viewer Interactive State
+    let currentBrochurePage = 1;
+    const brochurePageData = [
+      { img: 'assets/brochure-page-1.jpg', title: 'Page 1 of 5: Presenting Premium White Label Solutions — Trust packed in every pack' },
+      { img: 'assets/brochure-page-2.jpg', title: 'Page 2 of 5: Welcome to Laxmi / Daily Feast — 1959 Legacy & Global Export Presence' },
+      { img: 'assets/brochure-page-3.jpg', title: 'Page 3 of 5: How We Do It — 5 Pillars of White Label & Core Products Lineup' },
+      { img: 'assets/brochure-page-4.jpg', title: 'Page 4 of 5: Commitment Towards Quality & Solar Sustainability Factory' },
+      { img: 'assets/brochure-page-5.jpg', title: 'Page 5 of 5: Laxmi Protein Products Pvt. Ltd. — Vasad Anand Contacts' }
+    ];
+
+    function switchBrochurePage(page) {
+      currentBrochurePage = page;
+      const imgElem = document.getElementById('brochure-active-img');
+      const labelElem = document.getElementById('brochure-page-label');
+      
+      if (imgElem && labelElem) {
+        imgElem.style.opacity = '0.3';
+        setTimeout(() => {
+          imgElem.src = brochurePageData[page - 1].img;
+          labelElem.textContent = brochurePageData[page - 1].title;
+          imgElem.style.opacity = '1';
+        }, 150);
+      }
+
+      // Update button active styles
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`btn-page-${i}`);
+        if (btn) {
+          if (i === page) {
+            btn.className = 'px-5 py-2.5 rounded-xl bg-primary text-white font-bold text-xs shadow-md transition-all';
+          } else {
+            btn.className = 'px-5 py-2.5 rounded-xl bg-white border border-sand text-charcoal font-bold text-xs hover:bg-sand transition-all';
+          }
+        }
+      }
+    }
+
+    function prevBrochurePage() {
+      if (currentBrochurePage > 1) switchBrochurePage(currentBrochurePage - 1);
+      else switchBrochurePage(5);
+    }
+
+    function nextBrochurePage() {
+      if (currentBrochurePage < 5) switchBrochurePage(currentBrochurePage + 1);
+      else switchBrochurePage(1);
+    }
+
+    function openBrochureViewer() {
+      const target = document.getElementById('brochure-modal-section');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+
+      // B. Smooth Scroll-Based Image Parallax Movement Across All Sections
+      window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const parallaxBgs = document.querySelectorAll('.js-parallax-bg');
+        parallaxBgs.forEach((bg) => {
+          const speed = parseFloat(bg.dataset.speed) || 0.25;
+          bg.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+      });
+
+      // C. Floating SVG Pulse Grains Mouse Attraction & Repulsion Physics
+      const floatingGrains = document.querySelectorAll('.floating-grain-item');
+      window.addEventListener('mousemove', (e) => {
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+
+        floatingGrains.forEach((grain) => {
+          const rect = grain.getBoundingClientRect();
+          const grainX = rect.left + rect.width / 2;
+          const grainY = rect.top + rect.height / 2;
+
+          const diffX = mouseX - grainX;
+          const diffY = mouseY - grainY;
+          const dist = Math.sqrt(diffX * diffX + diffY * diffY);
+
+          if (dist < 280 && dist > 0) {
+            const force = (280 - dist) / 280;
+            const moveX = (diffX / dist) * force * -60;
+            const moveY = (diffY / dist) * force * -60;
+            grain.style.transform = `translate(${moveX}px, ${moveY}px) scale(${1 + force * 0.45}) rotate(${force * 50}deg)`;
+          } else {
+            grain.style.transform = 'translate(0px, 0px) scale(1) rotate(0deg)';
+          }
+        });
+      });
+
+      // D. Interactive 6-Face Mouse & Touch Draggable 3D Quality Cube
+      const cubeStage = document.getElementById('cube-stage');
+      const cube = document.getElementById('quality-cube');
+
+      if (cubeStage && cube) {
+        let isDragging = false;
+        let previousMouseX = 0;
+        let previousMouseY = 0;
+        let rotY = 0;
+        let rotX = -5;
+
+        // Subtle Auto Idle Spin
+        setInterval(() => {
+          if (!isDragging) {
+            rotY += 0.4;
+            cube.style.transform = `translateZ(-160px) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+          }
+        }, 30);
+
+        cubeStage.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          previousMouseX = e.clientX;
+          previousMouseY = e.clientY;
+        });
+
+        window.addEventListener('mouseup', () => {
+          isDragging = false;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (isDragging) {
+            const deltaX = e.clientX - previousMouseX;
+            const deltaY = e.clientY - previousMouseY;
+
+            rotY += deltaX * 0.55;
+            rotX -= deltaY * 0.35;
+
+            rotX = Math.max(-45, Math.min(45, rotX));
+            cube.style.transform = `translateZ(-160px) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+
+            previousMouseX = e.clientX;
+            previousMouseY = e.clientY;
+          }
+        });
+
+        // Touch Support
+        cubeStage.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 0) {
+            isDragging = true;
+            previousMouseX = e.touches[0].clientX;
+            previousMouseY = e.touches[0].clientY;
+          }
+        });
+
+        window.addEventListener('touchend', () => {
+          isDragging = false;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+          if (isDragging && e.touches.length > 0) {
+            const deltaX = e.touches[0].clientX - previousMouseX;
+            const deltaY = e.touches[0].clientY - previousMouseY;
+
+            rotY += deltaX * 0.55;
+            rotX -= deltaY * 0.35;
+
+            rotX = Math.max(-45, Math.min(45, rotX));
+            cube.style.transform = `translateZ(-160px) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+
+            previousMouseX = e.touches[0].clientX;
+            previousMouseY = e.touches[0].clientY;
+          }
+        });
+      }
+
+      // E. Bulk Wholesale Quantity Calculator Slider
+      const slider = document.getElementById('qty-slider');
+      const valDisplay = document.getElementById('qty-val');
+      const sack50 = document.getElementById('sack-50');
+      const sack55lb = document.getElementById('sack-55lb');
+      const pouch1 = document.getElementById('pouch-1');
+      const pouch500g = document.getElementById('pouch-500g');
+
+      if (slider) {
+        slider.addEventListener('input', (e) => {
+          const mt = parseInt(e.target.value);
+          valDisplay.textContent = `${mt} Metric Tonnes`;
+          const kg = mt * 1000;
+          const lbs = kg * 2.20462;
+          sack50.textContent = (kg / 50).toLocaleString();
+          sack55lb.textContent = Math.round(lbs / 55).toLocaleString();
+          pouch1.textContent = kg.toLocaleString();
+          pouch500g.textContent = (kg * 2).toLocaleString();
+        });
+      }
+
+      // F. Babylon.js 3D WebGL Particle VFX Scene & Shaders
+      const canvas = document.getElementById('babylon-canvas');
+      if (!canvas || !window.BABYLON) return;
+
+      const engine = new BABYLON.Engine(canvas, true, { preserveDrawingBuffer: true, stencil: true });
+      const scene = new BABYLON.Scene(engine);
+      scene.clearColor = new BABYLON.Color4(0, 0, 0, 0);
+
+      const camera = new BABYLON.ArcRotateCamera('Camera', Math.PI / 2, Math.PI / 3, 24, BABYLON.Vector3.Zero(), scene);
+      camera.attachControl(canvas, false);
+
+      BABYLON.Effect.ShadersStore["customVertexShader"] = `
+        precision highp float;
+        attribute vec3 position;
+        attribute vec2 uv;
+        uniform mat4 worldViewProjection;
+        uniform float time;
+        varying vec2 vUv;
+        varying float vDisplacement;
+        
+        void main() {
+          vUv = uv;
+          vec3 p = position;
+          float wave = sin(p.x * 1.4 + time * 1.1) * cos(p.z * 1.4 + time * 1.1) * 0.45;
+          p.y += wave;
+          vDisplacement = wave;
+          gl_Position = worldViewProjection * vec4(p, 1.0);
+        }
+      `;
+
+      BABYLON.Effect.ShadersStore["customFragmentShader"] = `
+        precision highp float;
+        uniform float time;
+        varying vec2 vUv;
+        varying float vDisplacement;
+        
+        void main() {
+          vec3 colorCream = vec3(0.98, 0.96, 0.92);
+          vec3 colorOrange = vec3(1.0, 0.56, 0.0);
+          vec3 colorGold = vec3(0.98, 0.75, 0.17);
+
+          float factor = sin(vUv.x * 3.5 + time * 0.9) * 0.5 + 0.5;
+          vec3 color = mix(colorCream, colorOrange, factor + vDisplacement * 0.4);
+          color = mix(color, colorGold, clamp(vDisplacement * 1.3, 0.0, 0.4));
+
+          gl_FragColor = vec4(color, 0.22);
+        }
+      `;
+
+      const shaderPlane = BABYLON.MeshBuilder.CreatePlane("shaderPlane", { width: 38, height: 26, subdivisions: 40 }, scene);
+      shaderPlane.position.z = -2;
+      shaderPlane.rotation.x = Math.PI / 6;
+
+      const shaderMaterial = new BABYLON.ShaderMaterial("shaderMat", scene, {
+        vertex: "custom",
+        fragment: "custom",
+      }, {
+        attributes: ["position", "normal", "uv"],
+        uniforms: ["world", "worldView", "worldViewProjection", "view", "projection", "time"]
+      });
+
+      shaderMaterial.backFaceCulling = false;
+      shaderPlane.material = shaderMaterial;
+
+      // 45 Floating Golden & Amber 3D Pulse Meshes
+      const grainCount = 45;
+      const grains = [];
+
+      const grainMatGold = new BABYLON.StandardMaterial("grainMatGold", scene);
+      grainMatGold.diffuseColor = new BABYLON.Color3(1.0, 0.72, 0.0);
+      grainMatGold.specularColor = new BABYLON.Color3(1.0, 0.85, 0.3);
+      grainMatGold.emissiveColor = new BABYLON.Color3(0.25, 0.12, 0.0);
+      grainMatGold.alpha = 0.85;
+
+      const grainMatGreen = new BABYLON.StandardMaterial("grainMatGreen", scene);
+      grainMatGreen.diffuseColor = new BABYLON.Color3(0.2, 0.6, 0.2);
+      grainMatGreen.specularColor = new BABYLON.Color3(0.4, 0.8, 0.4);
+      grainMatGreen.emissiveColor = new BABYLON.Color3(0.05, 0.15, 0.05);
+      grainMatGreen.alpha = 0.8;
+
+      for (let i = 0; i < grainCount; i++) {
+        const grain = BABYLON.MeshBuilder.CreateSphere("grain_" + i, { diameterX: 0.6, diameterY: 0.38, diameterZ: 0.6, segments: 12 }, scene);
+        grain.position = new BABYLON.Vector3(
+          (Math.random() - 0.5) * 32,
+          (Math.random() - 0.5) * 20,
+          (Math.random() - 0.5) * 16
+        );
+        grain.rotation = new BABYLON.Vector3(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+        grain.material = (i % 4 === 0) ? grainMatGreen : grainMatGold;
+        grains.push({
+          mesh: grain,
+          rotSpeedX: (Math.random() - 0.5) * 0.02,
+          rotSpeedY: (Math.random() - 0.5) * 0.02,
+          floatSpeed: 0.005 + Math.random() * 0.012,
+          offset: Math.random() * Math.PI * 2,
+          origX: grain.position.x,
+          origY: grain.position.y
+        });
+      }
+
+      const light = new BABYLON.HemisphericLight("light1", new BABYLON.Vector3(0, 1, 0), scene);
+      light.intensity = 0.95;
+      const dirLight = new BABYLON.DirectionalLight("dirLight", new BABYLON.Vector3(-1, -2, -1), scene);
+      dirLight.intensity = 0.65;
+
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      let time = 0;
+      engine.runRenderLoop(() => {
+        time += 0.015;
+        shaderMaterial.setFloat("time", time);
+
+        camera.alpha += (Math.PI / 2 + mouseX * 0.18 - camera.alpha) * 0.05;
+        camera.beta += (Math.PI / 3 + mouseY * 0.12 - camera.beta) * 0.05;
+
+        const target3DX = mouseX * 11;
+        const target3DY = -mouseY * 7;
+
+        grains.forEach((g) => {
+          g.mesh.rotation.x += g.rotSpeedX;
+          g.mesh.rotation.y += g.rotSpeedY;
+
+          const dx = target3DX - g.mesh.position.x;
+          const dy = target3DY - g.mesh.position.y;
+          const dist3D = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist3D < 14) {
+            g.mesh.position.x += dx * 0.018;
+            g.mesh.position.y += dy * 0.018;
+          } else {
+            g.mesh.position.x += (g.origX - g.mesh.position.x) * 0.01;
+            g.mesh.position.y += Math.sin(time * 2 + g.offset) * g.floatSpeed;
+          }
+        });
+
+        scene.render();
+      });
+
+      window.addEventListener('resize', () => {
+        engine.resize();
+      });
+    });
+  </script>
+</body>
+</html>

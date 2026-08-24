@@ -41,15 +41,16 @@ export default function Contact({ navigate }: ContactProps) {
   }
 
   return (
-    <div className="min-h-screen bg-cream pt-24">
-      {/* Hero */}
-      <div className="relative bg-primary-dark py-20 lg:py-24 overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
+    <div className="min-h-screen bg-cream">
+      {/* Hero with Pure High-Definition Photo Background */}
+      <div className="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-charcoal">
+        <div className="absolute inset-0">
           <img
-            src="https://toordal.com/wp-content/uploads/2015/05/hero_inner_pages-min-min.jpg"
-            alt="Laxmi Dals Contact Facility"
-            className="w-full h-full object-cover"
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2000"
+            alt="Laxmi Dals Vasad Corporate Facility"
+            className="w-full h-full object-cover opacity-75"
           />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-transparent" />
         </div>
         <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
           <nav className="flex items-center gap-2 text-xs text-white/40 mb-6">

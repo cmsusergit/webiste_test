@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laxmi Protein Products — Vasad Pulse Milling Heritage</title>
+  <meta name="description" content="Laxmi Protein Products Pvt. Ltd. — Vasad's premier pulse milling heritage since 1959. 60,000 MT annual capacity, 6 processing plants, 2048-camera optical Sortex purity." />
+
+  <!-- Google Fonts (Fira Sans & Fira Code Modern Typography) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger + ScrollTo -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <style>
+    /* ─── Main Website Color Scheme Tokens (from src/index.css) ─── */
+    :root {
+      --color-primary: #C62828;
+      --color-primary-dark: #8E0000;
+      --color-primary-deep: #5A0505;
+      --color-primary-light: #E53935;
+      --color-secondary: #FF8F00;
+      --color-gold: #FBC02D;
+      --color-gold-dark: #C49000;
+      --color-turmeric: #FF8F00;
+      --color-cream: #F5F5DC;
+      --color-cream-light: #FCFAF2;
+      --color-sand: #EBE5C5;
+      --color-earth: #795548;
+      --color-text-dark: #2B1810;
+      --color-text-muted: #5C4A42;
+      --padding-main: clamp(20px, 3.5vw, 48px);
+      --font-body: 'Fira Sans', system-ui, sans-serif;
+      --font-heading: 'Fira Sans', sans-serif;
+      --font-display: 'Fira Sans', sans-serif;
+      --font-traditional: 'Fira Sans', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+    html { background: var(--color-cream); scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--color-text-dark); overflow-x: hidden; }
+
+    /* ─── Bottom Edge Horizontal Scrollbar ─── */
+    ::-webkit-scrollbar { width: 0px; height: 10px; }
+    ::-webkit-scrollbar-track { background: rgba(245,245,220,0.9); border-top: 1.5px solid rgba(251,192,45,0.4); }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #C62828 0%, #8E0000 50%, #FF8F00 100%); border-radius: 9999px; border: 1.5px solid white; }
+    ::-webkit-scrollbar-thumb:hover { background: #8E0000; }
+
+    /* ─── Loader ─── */
+    .page-loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at center, #8E0000 0%, #4E0404 100%);
+      display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    .page-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-brand { font-family: var(--font-display); color: var(--color-gold); font-size: 19px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,0.4); }
+    .loader-dots { display: flex; gap: 6px; }
+    .loader-dot { width: 8px; height: 8px; background: var(--color-gold); border-radius: 50%; animation: dotPulse 0.45s alternate infinite; }
+    .loader-dot:nth-child(2) { animation-delay: 0.15s; }
+    .loader-dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes dotPulse { to { opacity: 0.2; transform: scale(0.85); } }
+
+    /* ─── Fixed Navbar (Vibrant Orangy Gradient matching Hero Tags) ─── */
+    .main-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: linear-gradient(135deg, rgba(229, 83, 37, 0.96) 0%, rgba(198, 40, 40, 0.98) 100%);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 2px solid #FBC02D;
+      padding: 14px var(--padding-main);
+      display: flex; justify-content: space-between; align-items: center;
+      color: #FFFFFF;
+      box-shadow: 0 10px 32px rgba(229, 83, 37, 0.35);
+    }
+    .nav-brand-group {
+      display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit;
+      transition: opacity 0.3s;
+    }
+    .nav-brand-group:hover { opacity: 0.92; }
+    .nav-logo-img-wrap {
+      height: 52px; padding: 5px 12px;
+      background: #FFFFFF; border-radius: 14px;
+      border: 2px solid #FBC02D;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    }
+    .nav-logo-img { height: 100%; width: auto; object-fit: contain; }
+    .nav-brand-text { display: flex; flex-direction: column; gap: 2px; }
+    .nav-brand-title { display: flex; align-items: center; gap: 8px; }
+    .nav-brand-name {
+      font-family: 'Fira Sans', sans-serif; font-size: clamp(20px, 2.5vw, 28px);
+      font-weight: 800; letter-spacing: 0.04em; color: #FFFFFF; line-height: 1;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .nav-brand-badge {
+      padding: 4px 10px; border-radius: 8px;
+      background: #FBC02D; color: #2B1810;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; line-height: 1.3;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .nav-brand-slogan {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 12px; font-weight: 600; color: #FFF8E1;
+      letter-spacing: 0.06em; line-height: 1;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .nav-logo-center {
+      font-family: 'Fira Sans', sans-serif; font-size: clamp(14px, 1.6vw, 18px); font-weight: 700;
+      letter-spacing: 0.06em; font-style: italic; color: #FFF8E1; text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .nav-menu-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid #FBC02D; color: #FFFFFF; cursor: pointer;
+      display: flex; align-items: center; gap: 12px;
+      padding: 8px 16px; border-radius: 12px;
+      font-family: 'Fira Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.05em;
+      transition: all 0.3s; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .nav-menu-btn:hover {
+      background: #FFFFFF; color: #C62828; border-color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .nav-menu-btn:hover .hamburger-lines span { background: #C62828; }
+    .hamburger-lines { display: flex; flex-direction: column; gap: 5px; width: 24px; }
+    .hamburger-lines span { display: block; height: 2.5px; background: #FFFFFF; border-radius: 2px; transition: all 0.3s; }
+
+    /* ─── Slide-In Menu Panel ─── */
+    .nav-panel-overlay {
+      position: fixed; inset: 0; z-index: 190;
+      background: rgba(43,10,10,0.65); backdrop-filter: blur(5px); opacity: 0; visibility: hidden;
+      transition: all 0.35s ease;
+    }
+    .nav-panel-overlay.open { opacity: 1; visibility: visible; }
+    .nav-panel {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 200;
+      min-width: min(540px, 85vw);
+      background: linear-gradient(180deg, #7A0A0A 0%, #4D0505 100%);
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 70px var(--padding-main) 36px;
+      overflow-y: auto;
+      border-left: 2px solid var(--color-gold);
+      box-shadow: -15px 0 45px rgba(0,0,0,0.5);
+    }
+    .nav-panel.open { transform: translateX(0); }
+    .nav-panel-close {
+      position: absolute; top: 22px; right: var(--padding-main);
+      background: none; border: none; color: white; cursor: pointer;
+      font-family: var(--font-body); font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .nav-panel-close:hover { color: var(--color-gold); }
+    .nav-item-link {
+      display: flex; align-items: center; gap: 16px;
+      padding: 12px 0; border-bottom: 1px solid rgba(251,192,45,0.15);
+      text-decoration: none; color: white; transition: all 0.3s;
+    }
+    .nav-item-link:hover { padding-left: 8px; color: var(--color-gold); }
+    .nav-item-index { font-size: 13px; opacity: 0.6; min-width: 28px; font-weight: 700; color: var(--color-gold); }
+    .nav-item-name {
+      font-family: var(--font-heading); font-size: clamp(20px, 3.5vmin, 34px);
+      font-weight: 600; transition: letter-spacing 0.3s;
+    }
+    .nav-item-link:hover .nav-item-name { letter-spacing: 1.5px; }
+    .nav-item-arrow {
+      opacity: 0; transform: translateX(-12px);
+      transition: all 0.3s; font-size: clamp(18px, 3vmin, 32px); line-height: 1; color: var(--color-gold);
+    }
+    .nav-item-link:hover .nav-item-arrow { opacity: 1; transform: translateX(0); }
+    .nav-panel-contact { margin-top: 36px; font-size: 12.5px; color: rgba(255,255,255,0.7); line-height: 1.75; border-top: 1px solid rgba(251,192,45,0.2); padding-top: 20px; }
+    .nav-panel-contact strong { color: var(--color-gold); }
+
+    /* ─── Horizontal Scroll Framework ─── */
+    .horizontal-wrapper {
+      position: relative; width: 100%; overflow: hidden;
+    }
+    .horizontal-frame {
+      width: 100%; height: 100vh; overflow: hidden;
+    }
+    .horizontal-film {
+      display: flex; flex-direction: row; flex-wrap: nowrap;
+      height: 100vh; will-change: transform;
+    }
+    .horizontal-section {
+      flex-shrink: 0; height: 100vh;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding-top: 105px; padding-bottom: 20px; box-sizing: border-box;
+      position: relative; overflow: hidden;
+    }
+
+    /* ─── Tight Content Container ─── */
+    .h-container {
+      padding: 0 var(--padding-main);
+      position: relative; z-index: 2;
+    }
+
+    /* ─── Parallax Image Backgrounds (Crisp Visible Photos & 72% Soft Overlay) ─── */
+    .sec-hero        { width: 100vw; min-width: 100vw; max-width: 100vw; background: var(--color-cream); position: relative; }
+    .sec-kicker      { width: auto; background: linear-gradient(135deg, rgba(255,237,213,0.76) 0%, rgba(254,215,170,0.76) 100%), url('https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=1920&q=80') 0% 50% / cover no-repeat; }
+    .sec-heritage    { width: auto; background: linear-gradient(135deg, rgba(253,248,238,0.74) 0%, rgba(243,233,215,0.74) 100%), url('https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=1920&q=80') 0% 50% / cover no-repeat; }
+    .sec-products    { width: auto; background: linear-gradient(135deg, rgba(253,248,238,0.70) 0%, rgba(243,233,215,0.70) 100%), url('https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1920&q=80') 0% 50% / cover no-repeat; }
+    .sec-legacy      { width: auto; min-width: clamp(750px, 85vw, 1150px); background: linear-gradient(135deg, rgba(253,248,238,0.74) 0%, rgba(243,233,215,0.74) 100%), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1920&q=80') 0% 50% / cover no-repeat; }
+    .sec-facility    { width: auto; background: linear-gradient(135deg, rgba(253,248,238,0.74) 0%, rgba(243,233,215,0.74) 100%), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80') 0% 50% / cover no-repeat; }
+    .sec-quality     { width: auto; background: linear-gradient(135deg, rgba(255,237,213,0.78) 0%, rgba(244,211,160,0.78) 100%), url('https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1920&q=80') 0% 50% / cover no-repeat; }
+    .sec-map         { width: auto; min-width: clamp(820px, 90vw, 1340px); background: linear-gradient(135deg, rgba(253,248,238,0.72) 0%, rgba(243,233,215,0.72) 100%), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1920&q=80') 0% 50% / cover no-repeat; }
+    .sec-cta         { width: auto; min-width: clamp(680px, 78vw, 1050px); background: linear-gradient(135deg, rgba(253,248,238,0.72) 0%, rgba(243,233,215,0.72) 100%), url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1920&q=80') 0% 50% / cover no-repeat; }
+    .sec-footer      { width: auto; min-width: clamp(580px, 68vw, 920px); background: linear-gradient(180deg, #420404 0%, #2A0202 100%); }
+
+    /* ─── Hero Video Background ─── */
+    .hero-video-container {
+      position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+    }
+    .hero-video {
+      width: 100%; height: 100%; object-fit: cover; filter: brightness(0.85) saturate(1.1) sepia(0.15);
+    }
+    .hero-video-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(245,245,220,0.88) 0%, rgba(255,243,224,0.72) 45%, rgba(245,245,220,0.82) 100%);
+    }
+
+    /* ─── Hero Typography (Rozha One Modern Big Font Look) ─── */
+    .hero-layout {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: clamp(30px, 4vw, 60px);
+      align-items: center; width: 100%; max-width: 1380px; margin: 0 auto;
+      position: relative; z-index: 2;
+    }
+    .hero-heading {
+      font-family: 'Rozha One', 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(48px, 8.5vmin, 102px);
+      line-height: 1.0; font-weight: 400; color: var(--color-primary-deep);
+      letter-spacing: -0.015em;
+    }
+    .hero-heading .italic { font-family: var(--font-heading); font-style: italic; font-weight: 500; }
+    .hero-heading .gold { color: var(--color-primary); }
+    .hero-heading .alt { font-family: 'Rozha One', serif; letter-spacing: 0.01em; }
+    .hero-subheading {
+      max-width: 580px; color: var(--color-text-dark);
+      font-size: clamp(16px, 1.8vmin, 20px); line-height: 1.7; font-weight: 500;
+      margin-top: 24px;
+    }
+    .hero-quote-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 22px; border-radius: 9999px;
+      background: rgba(198,40,40,0.1); border: 1.5px solid rgba(198,40,40,0.35);
+      color: var(--color-primary); font-family: var(--font-heading);
+      font-size: 16px; font-style: italic; margin-top: 22px; font-weight: 600;
+    }
+
+    /* ─── Hero Animated 3D Effect Cards (Vibrant Orangy UI & High Contrast) ─── */
+    @keyframes heroCardFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(0.8deg); }
+    }
+    @keyframes heroGlowPulse {
+      0%, 100% { box-shadow: 0 12px 36px rgba(229, 83, 37, 0.4); }
+      50% { box-shadow: 0 20px 52px rgba(229, 83, 37, 0.7); }
+    }
+    .hero-effect-cards-grid {
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+      max-width: 480px; justify-self: end;
+    }
+    .hero-effect-card {
+      background: linear-gradient(135deg, rgba(229,83,37,0.94) 0%, rgba(198,40,40,0.96) 100%);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 2px solid #FBC02D;
+      border-radius: 22px; padding: 16px 22px;
+      display: flex; align-items: center; gap: 18px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      animation: heroCardFloat 4.2s ease-in-out infinite, heroGlowPulse 3.5s ease-in-out infinite;
+      box-shadow: 0 14px 42px rgba(229, 83, 37, 0.45);
+      cursor: pointer; position: relative; overflow: hidden;
+    }
+    .hero-effect-card:nth-child(2) { animation-delay: 1.1s, 0.8s; }
+    .hero-effect-card:nth-child(3) { animation-delay: 2.2s, 1.6s; }
+    .hero-effect-card:nth-child(4) { animation-delay: 3.3s, 2.4s; }
+
+    .hero-effect-card:hover {
+      background: linear-gradient(135deg, rgba(255,107,53,0.98) 0%, rgba(211,47,47,0.98) 100%);
+      border-color: #FFFFFF;
+      transform: translateY(-10px) scale(1.04);
+      box-shadow: 0 24px 58px rgba(229, 83, 37, 0.65);
+    }
+    .hero-card-icon {
+      width: 52px; height: 52px; border-radius: 16px;
+      background: #FFFFFF;
+      color: #C62828; font-size: 25px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .hero-card-title {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 16.5px; font-weight: 800; color: #FFFFFF; margin-bottom: 3px;
+      letter-spacing: 0.015em; text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .hero-card-sub {
+      font-family: 'Fira Sans', sans-serif;
+      font-size: 13px; font-weight: 500; color: #FFF8E1; line-height: 1.4;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+
+    /* ─── Arrow Link Component ─── */
+    .arrow-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; margin-top: 22px; cursor: pointer;
+    }
+    .arrow-link-text {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; transition: letter-spacing 0.3s;
+    }
+    .arrow-link-circle {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--color-gold); color: var(--color-primary-deep);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 800;
+      transition: transform 0.3s;
+    }
+    .arrow-link:hover .arrow-link-text { letter-spacing: 1.5px; }
+    .arrow-link:hover .arrow-link-circle { transform: scale(1.15); }
+
+    /* ─── Image Kicker Layout ─── */
+    .kicker-layout {
+      display: flex; align-items: center; gap: clamp(20px, 3vw, 40px);
+      height: 100%; padding: 0 var(--padding-main);
+    }
+    .kicker-primary {
+      position: relative; flex-shrink: 0;
+      width: clamp(380px, 36vw, 560px); height: 74vh;
+    }
+    .kicker-primary-bg {
+      position: absolute; inset: 0; display: flex;
+    }
+    .kicker-bg-color { flex: 1; background: var(--color-gold); }
+    .kicker-bg-pattern { flex: 1; overflow: hidden; }
+    .kicker-bg-pattern img { width: 100%; height: 100%; object-fit: cover; }
+    .kicker-primary-img-wrap {
+      position: absolute; inset: clamp(10px, 1.6vw, 20px);
+      overflow: hidden; z-index: 2;
+    }
+    .kicker-primary-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      will-change: transform;
+    }
+    .kicker-secondary {
+      flex-shrink: 0; width: clamp(260px, 24vw, 380px); height: 52vh;
+      overflow: hidden; border-radius: 6px; box-shadow: 0 15px 35px rgba(142,0,0,0.12);
+      border: 2px solid var(--color-sand);
+    }
+    .kicker-secondary img {
+      width: 100%; height: 100%; object-fit: cover;
+      will-change: transform;
+    }
+    .kicker-decoration {
+      position: absolute; z-index: 3;
+      width: clamp(160px, 16vw, 300px); opacity: 0.35;
+      pointer-events: none; will-change: transform;
+    }
+
+    /* ─── Centered Heading Block (Balanced Section Scale) ─── */
+    .centered-block { max-width: 540px; }
+    .eyebrow {
+      font-size: 12.5px; font-weight: 800; letter-spacing: 0.28em;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(34px, 4.2vw, 58px); line-height: 1.06;
+      font-weight: 800; color: var(--color-primary-dark);
+      margin-bottom: 14px; letter-spacing: -0.015em;
+    }
+    .section-heading em { font-style: italic; text-transform: none; font-weight: 500; color: var(--color-primary); }
+    .section-body {
+      font-size: clamp(14px, 1.4vmin, 16.5px); line-height: 1.6;
+      color: var(--color-text-dark); max-width: 500px; font-weight: 500;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════ */
+    /* 3D PAPERCUT POPOUT 2x2 PRODUCT CARDS (Desktop Grid)                 */
+    /* ═══════════════════════════════════════════════════════════════════ */
+    /* ═══════════════════════════════════════════════════════════════════ */
+    /* 3D PAPERCUT POPOUT PRODUCT SHOWCASE & THUMBNAIL SLIDER             */
+    /* ═══════════════════════════════════════════════════════════════════ */
+    /* ═══════════════════════════════════════════════════════════════════ */
+    /* 3D PAPERCUT SINGLE FEATURED PRODUCT SHOWCASE & EXPANDED SLIDER       */
+    /* ═══════════════════════════════════════════════════════════════════ */
+    .sec-products {
+      width: 100vw; min-width: 100vw; max-width: 100vw; height: 100vh;
+      background: linear-gradient(135deg, rgba(253,248,238,0.72) 0%, rgba(243,233,215,0.72) 100%), url('https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1920&q=80') 0% 50% / cover no-repeat;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding-top: 100px; padding-bottom: 24px; box-sizing: border-box;
+      position: relative; overflow: hidden;
+    }
+    .products-section-container {
+      display: flex; flex-direction: column; justify-content: space-between;
+      width: 100%; max-width: 1240px; margin: 0 auto; height: 100%;
+      padding: 0 var(--padding-main); position: relative; z-index: 5;
+    }
+    .products-top-stage {
+      flex: 1; display: flex; align-items: center; justify-content: space-between;
+      gap: clamp(30px, 4vw, 60px); width: 100%; min-height: 0;
+    }
+    .products-intro-col {
+      flex: 1; max-width: 440px;
+      align-self: center; display: flex; flex-direction: column; justify-content: center;
+    }
+    
+    /* Featured Single Product Card Stage - Compact Height Fit */
+    .single-product-slider-stage {
+      flex: 1.2; height: 100%; max-height: 360px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      position: relative;
+    }
+    .slider-arrow-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: white; border: 2px solid var(--color-gold);
+      color: var(--color-primary-dark); font-size: 20px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+      box-shadow: 0 6px 18px rgba(142,0,0,0.1); user-select: none;
+      z-index: 10; flex-shrink: 0;
+    }
+    .slider-arrow-btn:hover {
+      background: var(--color-primary); color: white; border-color: var(--color-primary);
+      transform: scale(1.12); box-shadow: 0 10px 25px rgba(198,40,40,0.3);
+    }
+    
+    /* Single Featured 3D Paper-cut Card */
+    .single-paper-cut-card {
+      perspective: 1200px; transform-style: preserve-3d;
+      position: relative; background: white; border-radius: 22px;
+      border: 2px solid rgba(251,192,45,0.6);
+      padding: 14px; width: clamp(280px, 25vw, 360px); height: 100%; max-height: 340px; min-height: 250px;
+      box-shadow: 0 15px 40px rgba(142,0,0,0.08);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      overflow: visible; z-index: 5; will-change: transform;
+    }
+    .single-paper-cut-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: 0 30px 65px rgba(198, 40, 40, 0.28);
+      transform: translateY(-6px);
+    }
+
+    .single-paper-cut-image-container {
+      flex: 1; border-radius: 16px; min-height: 150px;
+      background: linear-gradient(180deg, #FCFAF2 0%, #EBE5C5 100%);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      overflow: visible; padding: 8px; border: 1.5px solid rgba(251,192,45,0.4);
+      pointer-events: none; will-change: transform;
+    }
+    .single-paper-cut-card:hover .single-paper-cut-image-container {
+      transform: translateZ(50px) translateY(-5px);
+    }
+
+    .single-paper-cut-image {
+      width: 90%; height: 90%; max-height: 300px; object-fit: contain;
+      transform: translateZ(0px) scale(1) rotate(0deg);
+      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), filter 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.14));
+      position: relative; z-index: 10; pointer-events: none; will-change: transform;
+    }
+    .single-paper-cut-card:hover .single-paper-cut-image {
+      transform: translateZ(80px) scale(1.58) rotate(-3.5deg);
+      filter: drop-shadow(0 28px 38px rgba(198, 40, 40, 0.48));
+    }
+
+    .single-product-badge {
+      display: none !important;
+    }
+
+    .single-product-footer {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding-top: 12px; border-top: 1.5px solid rgba(251,192,45,0.4); margin-top: 12px; flex-shrink: 0;
+    }
+    .single-product-title {
+      font-family: var(--font-heading); font-size: 18px; font-weight: 700;
+      color: var(--color-primary-dark); margin: 0; text-align: center;
+      transition: color 0.3s;
+    }
+    .single-paper-cut-card:hover .single-product-title {
+      color: var(--color-primary);
+    }
+    .single-product-packs {
+      font-size: 11.5px; font-weight: 600; color: var(--color-text-muted);
+      margin-top: 3px; letter-spacing: 0.04em; text-align: center;
+    }
+
+    /* Expanded Width Bottom Thumbnail Selector Bar Across Section */
+    .product-thumbnail-bar-expanded {
+      width: 100%; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 10px 18px; background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px); border-radius: 20px;
+      border: 1.5px solid rgba(251,192,45,0.6);
+      box-shadow: 0 10px 30px rgba(142,0,0,0.08);
+      overflow-x: auto; z-index: 30;
+      opacity: 1 !important; transform: none !important; visibility: visible !important;
+    }
+    .product-thumb-item {
+      flex: 1; min-width: 130px; display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid transparent;
+      background: rgba(245,245,220,0.5); cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1); user-select: none;
+    }
+    .product-thumb-item:hover {
+      background: white; border-color: var(--color-gold); transform: translateY(-2px);
+    }
+    .product-thumb-item.active {
+      background: white; border-color: var(--color-primary);
+      box-shadow: 0 5px 16px rgba(198, 40, 40, 0.22); transform: scale(1.04);
+    }
+    .product-thumb-img {
+      width: 32px; height: 32px; object-fit: contain; flex-shrink: 0;
+    }
+    .product-thumb-title {
+      font-family: var(--font-body); font-size: 11.5px; font-weight: 700;
+      color: var(--color-primary-dark); white-space: nowrap;
+    }
+    .product-thumb-item.active .product-thumb-title {
+      color: var(--color-primary);
+    }
+
+    /* ─── Dark Section (Rich Primary Crimson/Maroon) ─── */
+    .dark-section-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .dark-section-bg img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(0.25) sepia(0.3);
+    }
+    .dark-section-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(122,10,10,0.94), rgba(77,5,5,0.92));
+    }
+
+    /* ─── Facility Dual Images ─── */
+    .facility-layout {
+      display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); height: 100%;
+      padding: 0 var(--padding-main);
+    }
+    .facility-main-img {
+      flex-shrink: 0; width: clamp(400px, 36vw, 600px); height: 74vh;
+      overflow: hidden; position: relative; border-radius: 6px;
+      border: 2px solid var(--color-sand);
+    }
+    .facility-main-img img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+    .facility-deco-stack {
+      display: flex; flex-direction: column; gap: 16px;
+      flex-shrink: 0; width: clamp(220px, 18vw, 300px);
+    }
+    .facility-deco-img {
+      height: 35vh; overflow: hidden; border-radius: 6px; box-shadow: 0 10px 25px rgba(142,0,0,0.1);
+      border: 2px solid var(--color-sand);
+    }
+    .facility-deco-img img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+    .facility-text {
+      flex-shrink: 0; width: clamp(300px, 28vw, 440px);
+    }
+
+    /* ─── Quality Section Light ─── */
+    .quality-inner {
+      display: flex; align-items: center; gap: clamp(30px, 4vw, 60px); height: 100%;
+      padding: 0 var(--padding-main);
+    }
+    .cert-grid-light {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px;
+    }
+    .cert-badge-light {
+      background: white; border: 1.5px solid var(--color-sand);
+      border-radius: 16px; padding: 18px 12px; text-align: center;
+      transition: all 0.3s; box-shadow: 0 4px 12px rgba(142,0,0,0.04);
+    }
+    .cert-badge-light:hover { border-color: var(--color-gold); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(198,40,40,0.12); }
+    .cert-badge-light .cert-name { font-size: 15px; font-weight: 800; color: var(--color-primary); display: block; margin-bottom: 2px; }
+    .cert-badge-light .cert-desc { font-size: 10px; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase; }
+
+    /* ═══════════════════════════════════════════════════════════════════ */
+    /* GLOBAL SVG WORLD MAP & BRANCHES SECTION STYLES                      */
+    /* ═══════════════════════════════════════════════════════════════════ */
+    .sec-map {
+      width: auto;
+      min-width: clamp(820px, 90vw, 1340px);
+    }
+    .map-section-layout {
+      display: flex; align-items: center; gap: clamp(24px, 3.5vw, 48px);
+      height: 100%; padding: 0 var(--padding-main); width: 100%;
+    }
+    .map-intro-col {
+      flex-shrink: 0; width: clamp(270px, 25vw, 360px);
+    }
+    .map-region-card {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.9); border: 1.5px solid rgba(251,192,45,0.5);
+      border-radius: 12px; padding: 8px 12px; transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(142,0,0,0.06);
+    }
+    .map-region-card:hover {
+      background: #FCFAF2; border-color: var(--color-primary);
+      transform: translateY(-2px); box-shadow: 0 8px 20px rgba(198,40,40,0.12);
+    }
+    .world-map-graphic-box {
+      flex: 1; min-width: clamp(450px, 58vw, 880px);
+    }
+    .world-map-svg-wrap {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(251,192,45,0.6);
+      border-radius: 24px; padding: clamp(10px, 1.4vw, 18px);
+      box-shadow: 0 15px 40px rgba(142,0,0,0.1);
+      position: relative;
+    }
+    .world-map-img {
+      width: 100%; height: auto; max-height: 75vh; display: block;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,0.1));
+    }
+
+    /* ─── CTA Section ─── */
+    .cta-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(34px, 5.5vmin, 64px);
+      line-height: 1.05; font-weight: 400; color: var(--color-primary-dark);
+      margin-bottom: 22px;
+    }
+    .cta-heading span { color: var(--color-primary); font-style: italic; }
+    .contact-card {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 16px; border-radius: 16px;
+      background: white; border: 1.5px solid rgba(251,192,45,0.5);
+      margin-bottom: 8px; transition: all 0.3s; box-shadow: 0 4px 15px rgba(142,0,0,0.06);
+    }
+    .contact-card:hover { border-color: var(--color-primary); background: #FCFAF2; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(198,40,40,0.12); }
+    .contact-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(198,40,40,0.1); border: 1px solid rgba(198,40,40,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0; color: var(--color-primary-dark);
+    }
+    .contact-label { font-size: 9.5px; font-weight: 800; color: var(--color-primary); text-transform: uppercase; letter-spacing: 0.1em; }
+    .contact-value { font-size: 14px; font-weight: 700; color: var(--color-primary-dark); margin-top: 2px; }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px;
+      font-size: 12px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.05em; cursor: pointer; border: none;
+      transition: all 0.3s; text-decoration: none;
+    }
+    .cta-btn:hover { transform: translateY(-2px); }
+    .cta-btn-gold { background: var(--color-gold); color: var(--color-primary-deep); box-shadow: 0 4px 15px rgba(251,192,45,0.35); font-weight: 800; }
+    .cta-btn-green { background: #25D366; color: white; box-shadow: 0 4px 15px rgba(37,211,102,0.3); }
+
+    /* ─── Footer List ─── */
+    .list-view { display: table; border-collapse: collapse; width: 100%; }
+    .list-row {
+      display: table-row; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .list-row:hover { background: rgba(255,255,255,0.06); }
+    .list-cell {
+      display: table-cell; vertical-align: middle;
+      padding: 10px 0; border-bottom: 1px solid rgba(251,192,45,0.15);
+    }
+    .list-cell.first { border-top: 1px solid rgba(251,192,45,0.15); }
+    .list-index { font-size: 12px; opacity: 0.6; padding-right: 24px; font-weight: 700; color: var(--color-gold); }
+    .footer-list-name {
+      font-family: var(--font-heading);
+      font-size: clamp(18px, 3.5vmin, 32px); font-weight: 600;
+      color: white; transition: letter-spacing 0.3s, color 0.3s;
+    }
+    .list-row:hover .footer-list-name { letter-spacing: 2px; color: var(--color-gold); }
+    .list-arrow {
+      font-size: clamp(16px, 2.5vmin, 26px); opacity: 0; line-height: 1;
+      transform: translateX(-8px); transition: all 0.3s;
+      padding-right: 8px; color: var(--color-gold);
+    }
+    .list-row:hover .list-arrow { opacity: 1; transform: translateX(0); }
+    .footer-bottom {
+      margin-top: 28px; padding-top: 20px;
+      border-top: 1px solid rgba(251,192,45,0.2);
+      font-size: 11.5px; color: rgba(255,255,255,0.7); line-height: 1.7;
+    }
+    .footer-bottom strong { color: var(--color-gold); }
+
+    /* ═══════════════════════════════════════════════════════════════════ */
+    /* RIGHT-SIDE FLOATING WIDGETS (Palette, Social, Go-To-Start)          */
+    /* ═══════════════════════════════════════════════════════════════════ */
+    .floating-control-dock {
+      position: fixed; bottom: 28px; right: 24px; z-index: 150;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+
+    .dock-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--color-primary-dark); color: var(--color-gold);
+      border: 1.5px solid var(--color-gold);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      font-size: 18px; text-decoration: none;
+    }
+    .dock-btn:hover {
+      background: var(--color-gold); color: var(--color-primary-deep);
+      transform: scale(1.1) translateY(-2px);
+      box-shadow: 0 10px 25px rgba(251,192,45,0.45);
+    }
+
+    /* ─── Social Media Popup Stack ─── */
+    .social-stack-panel {
+      display: flex; flex-direction: column; gap: 8px;
+      background: var(--color-primary-deep);
+      border: 1.5px solid var(--color-gold);
+      border-radius: 24px; padding: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      transform-origin: bottom center;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0; transform: scale(0.85) translateY(10px); pointer-events: none; max-height: 0; overflow: hidden; padding: 0; border: 0;
+    }
+    .social-stack-panel.open {
+      opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; max-height: 300px; padding: 10px; border: 1.5px solid var(--color-gold);
+    }
+    .social-icon-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,0.18); color: #FFFFFF;
+      border: 1px solid rgba(251,192,45,0.4);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .social-icon-btn svg { width: 18px; height: 18px; fill: currentColor; transition: transform 0.3s; }
+    .social-icon-btn:hover { transform: scale(1.15); color: #FFFFFF; }
+    .social-icon-btn.social-wa:hover { background: #25D366; border-color: #25D366; box-shadow: 0 6px 18px rgba(37,211,102,0.5); }
+    .social-icon-btn.social-ig:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: #dc2743; box-shadow: 0 6px 18px rgba(220,39,67,0.5); }
+    .social-icon-btn.social-fb:hover { background: #1877F2; border-color: #1877F2; box-shadow: 0 6px 18px rgba(24,119,242,0.5); }
+    .social-icon-btn.social-yt:hover { background: #FF0000; border-color: #FF0000; box-shadow: 0 6px 18px rgba(255,0,0,0.5); }
+    .social-icon-btn.social-li:hover { background: #0A66C2; border-color: #0A66C2; box-shadow: 0 6px 18px rgba(10,102,194,0.5); }
+
+    /* ─── Color Palette Selector Slider / Drawer ─── */
+    .palette-drawer-panel {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 220;
+      width: min(400px, 85vw);
+      background: var(--color-primary-deep);
+      border-left: 2px solid var(--color-gold);
+      box-shadow: -15px 0 45px rgba(0,0,0,0.5);
+      padding: 30px 24px;
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column; justify-content: space-between;
+      overflow-y: auto; color: white;
+    }
+    .palette-drawer-panel.open { transform: translateX(0); }
+    .palette-card-item {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(251,192,45,0.25);
+      border-radius: 16px; padding: 14px 16px; margin-bottom: 12px;
+      cursor: pointer; transition: all 0.25s ease;
+    }
+    .palette-card-item:hover, .palette-card-item.active {
+      border-color: var(--color-gold);
+      background: rgba(255,255,255,0.12);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transform: translateY(-2px);
+    }
+    .palette-swatches-row {
+      display: flex; height: 16px; border-radius: 6px; overflow: hidden; margin-top: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .palette-swatch-box { flex: 1; height: 100%; }
+
+    /* ─── Fade-In Animation Utility ─── */
+    [data-fade-in-element] {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    [data-fade-in-element].revealed {
+      opacity: 1; transform: translateY(0);
+    }
+    .sec-hero [data-fade-in-element] {
+      opacity: 1 !important; transform: translateY(0) !important;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════ */
+    /* MOBILE-ONLY SWIPE INSTRUCTION TOAST                                 */
+    /* ═══════════════════════════════════════════════════════════════════ */
+    .mobile-swipe-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 140;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(122, 10, 10, 0.95);
+      border: 1.5px solid var(--color-gold);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: auto;
+      transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+      animation: pulseMobileToast 2.5s infinite;
+    }
+    @keyframes pulseMobileToast {
+      0%, 100% { box-shadow: 0 8px 25px rgba(0,0,0,0.5); }
+      50% { box-shadow: 0 8px 35px rgba(251,192,45,0.45); }
+    }
+    .mobile-swipe-hand {
+      font-size: 16px;
+      display: inline-block;
+      animation: swipeAnim 1.6s infinite ease-in-out;
+    }
+    @keyframes swipeAnim {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(8px); }
+    }
+    .mobile-swipe-toast.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-50%) translateY(20px);
+      pointer-events: none;
+    }
+    .mobile-swipe-close {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: var(--color-gold);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    @media (min-width: 992px) {
+      .mobile-swipe-toast {
+        display: none !important;
+      }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════ */
+    /* MOBILE / TABLET HORIZONTAL SWIPE & SCROLL LAYOUT                   */
+    /* ═══════════════════════════════════════════════════════════════════ */
+    @media (max-width: 991px) {
+      .horizontal-wrapper {
+        width: 100vw !important;
+        height: 100vh !important;
+        overflow: hidden !important;
+      }
+      .horizontal-frame {
+        width: 100vw !important;
+        height: 100vh !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scroll-snap-type: x mandatory !important;
+        -webkit-overflow-scrolling: touch !important;
+        scroll-behavior: smooth !important;
+      }
+      .horizontal-film {
+        display: flex !important;
+        flex-direction: row !important;
+        height: 100vh !important;
+        width: max-content !important;
+        transform: none !important;
+      }
+      .horizontal-section {
+        width: 100vw !important;
+        min-width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100vh !important;
+        flex-shrink: 0 !important;
+        scroll-snap-align: start !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        padding: 70px 20px 80px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+      }
+      .hero-layout, .kicker-layout, .facility-layout, .quality-inner, .products-section-layout, .map-section-layout {
+        grid-template-columns: 1fr !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 20px !important;
+      }
+      .map-intro-col, .world-map-graphic-box {
+        width: 100% !important;
+        min-width: 100% !important;
+      }
+      .products-grid-2x2 {
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: auto auto !important;
+        width: 100% !important;
+        gap: 12px !important;
+      }
+      .paper-cut-card {
+        padding: 10px 12px !important;
+      }
+      .paper-cut-image-container {
+        height: 95px !important;
+      }
+      .kicker-primary, .kicker-secondary, .facility-main-img, .facility-deco-stack, .facility-text, .products-intro-col {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 200px !important;
+      }
+      .cert-grid-light { grid-template-columns: repeat(2, 1fr) !important; }
+      [data-fade-in-element] {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+      .floating-control-dock {
+        bottom: 80px !important;
+        right: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Page Loader ─── -->
+  <div class="page-loader" id="page-loader">
+    <div class="loader-brand">LAXMI <span style="font-size:0.5em;color:var(--color-gold);font-weight:600;">Toor Dal</span></div>
+    <div class="loader-dots">
+      <div class="loader-dot"></div>
+      <div class="loader-dot"></div>
+      <div class="loader-dot"></div>
+    </div>
+  </div>
+
+  <!-- ─── Fixed Navbar with Laxmi Logo & Slogan ─── -->
+  <nav class="main-nav">
+    <a href="index.html" class="nav-brand-group">
+      <div class="nav-logo-img-wrap">
+        <img src="https://toordal.com/wp-content/themes/laxmi/images/Logo-part-1.png" alt="Laxmi Toor Dal Logo" class="nav-logo-img" />
+      </div>
+      <div class="nav-brand-text">
+        <div class="nav-brand-title">
+          <span class="nav-brand-name">LAXMI</span>
+          <span class="nav-brand-badge">Toor Dal</span>
+        </div>
+        <div class="nav-brand-slogan">Since 1959 · Vasad, Gujarat</div>
+      </div>
+    </a>
+    <div class="nav-logo-center">“दाना दाना स्वाद का खज़ाना”</div>
+    <button class="nav-menu-btn" id="menu-open-btn" aria-label="Open Menu">
+      <div class="hamburger-lines">
+        <span></span><span></span><span></span>
+      </div>
+    </button>
+  </nav>
+
+  <!-- ─── Mobile Swipe / Drag Instruction Toast (Mobile Only) ─── -->
+  <div class="mobile-swipe-toast" id="mobile-swipe-toast">
+    <span class="mobile-swipe-hand">👆</span>
+    <span>Swipe / Drag <strong>Left or Right</strong> ↔️</span>
+    <button class="mobile-swipe-close" id="mobile-swipe-close" aria-label="Dismiss">✕</button>
+  </div>
+
+  <!-- ─── Slide-In Menu Panel ─── -->
+  <div class="nav-panel-overlay" id="nav-overlay"></div>
+  <div class="nav-panel" id="nav-panel">
+    <button class="nav-panel-close" id="menu-close-btn">
+      <span>Close</span>
+      <span style="font-size:18px;">✕</span>
+    </button>
+    <div>
+      <a href="#sec-hero" class="nav-item-link" data-nav-link>
+        <span class="nav-item-index">01</span>
+        <span class="nav-item-arrow">→</span>
+        <span class="nav-item-name">Home</span>
+      </a>
+      <a href="#sec-kicker" class="nav-item-link" data-nav-link>
+        <span class="nav-item-index">02</span>
+        <span class="nav-item-arrow">→</span>
+        <span class="nav-item-name">Factory Milling</span>
+      </a>
+      <a href="#sec-heritage" class="nav-item-link" data-nav-link>
+        <span class="nav-item-index">03</span>
+        <span class="nav-item-arrow">→</span>
+        <span class="nav-item-name">Heritage</span>
+      </a>
+      <a href="#sec-products" class="nav-item-link" data-nav-link>
+        <span class="nav-item-index">04</span>
+        <span class="nav-item-arrow">→</span>
+        <span class="nav-item-name">Products 2x2</span>
+      </a>
+      <a href="#sec-legacy" class="nav-item-link" data-nav-link>
+        <span class="nav-item-index">05</span>
+        <span class="nav-item-arrow">→</span>
+        <span class="nav-item-name">65+ Years Legacy</span>
+      </a>
+      <a href="#sec-facility" class="nav-item-link" data-nav-link>
+        <span class="nav-item-index">06</span>
+        <span class="nav-item-arrow">→</span>
+        <span class="nav-item-name">Facility &amp; Solar</span>
+      </a>
+      <a href="#sec-quality" class="nav-item-link" data-nav-link>
+        <span class="nav-item-index">07</span>
+        <span class="nav-item-arrow">→</span>
+        <span class="nav-item-name">Quality Standards</span>
+      </a>
+      <a href="#sec-map" class="nav-item-link" data-nav-link>
+        <span class="nav-item-index">08</span>
+        <span class="nav-item-arrow">→</span>
+        <span class="nav-item-name">Global Reach (Map)</span>
+      </a>
+      <a href="#sec-cta" class="nav-item-link" data-nav-link>
+        <span class="nav-item-index">09</span>
+        <span class="nav-item-arrow">→</span>
+        <span class="nav-item-name">Contact</span>
+      </a>
+      <a href="#sec-hero" class="nav-item-link btn-go-top" style="color:var(--color-gold);">
+        <span class="nav-item-index">←</span>
+        <span class="nav-item-arrow">→</span>
+        <span class="nav-item-name">Back to Start</span>
+      </a>
+    </div>
+    <div class="nav-panel-contact">
+      <strong>Laxmi Protein Products Pvt. Ltd.</strong><br>
+      Approach Road, Vasad — 388 306,<br>Dist. Anand, Gujarat, India<br><br>
+      <strong>Contact us</strong><br>
+      1800 572 4546 (Toll-Free) · +91 98250 45598<br>
+      info@toordal.com
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- RIGHT-SIDE FLOATING CONTROL DOCK (Palette, Social, Go-To-Start)      -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="floating-control-dock">
+    <!-- Social Icons Stack Popout -->
+    <div class="social-stack-panel" id="social-stack-panel">
+      <a href="https://wa.me/919825045598" target="_blank" rel="noopener" class="social-icon-btn social-wa" title="WhatsApp Direct">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-1.155 4.218 4.298-1.127z"/></svg>
+      </a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="social-icon-btn social-ig" title="Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://facebook.com" target="_blank" rel="noopener" class="social-icon-btn social-fb" title="Facebook">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.592 0 9 1.583 9 4.615V8z"/></svg>
+      </a>
+      <a href="https://youtube.com" target="_blank" rel="noopener" class="social-icon-btn social-yt" title="YouTube">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-icon-btn social-li" title="LinkedIn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+      </a>
+    </div>
+
+    <!-- Social Toggle Button -->
+    <button class="dock-btn" id="social-toggle-btn" title="Social Media Connect" aria-label="Social Media">
+      <span>🔗</span>
+    </button>
+
+    <!-- Color Palette Drawer Toggle -->
+    <button class="dock-btn" id="palette-toggle-btn" title="Change Color Palette" aria-label="Color Palette">
+      <span>🎨</span>
+    </button>
+
+    <!-- Go To Beginning / Left Button -->
+    <button class="dock-btn btn-go-top" title="Scroll to Beginning" aria-label="Scroll to Beginning">
+      <span>←</span>
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- COLOR PALETTE SLIDER DRAWER                                         -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="palette-drawer-panel" id="palette-drawer-panel">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1.5px solid rgba(251,192,45,0.3); padding-bottom:14px;">
+        <div>
+          <h3 style="font-family:var(--font-heading); font-size:20px; font-weight:700; color:var(--color-gold);">Color Themes</h3>
+          <p style="font-size:11px; opacity:0.75; margin-top:2px;">Select an authentic brand palette</p>
+        </div>
+        <button id="palette-close-btn" style="background:none; border:none; color:white; font-size:20px; cursor:pointer;">✕</button>
+      </div>
+
+      <!-- Palettes List -->
+      <div id="palettes-list-container">
+        <!-- Palette 1: Default Reddish Pulse -->
+        <div class="palette-card-item active" data-palette="reddish-pulse">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+            <span style="color:var(--color-gold);">⭐ Reddish Pulse (Default)</span>
+          </div>
+          <p style="font-size:11px; opacity:0.75; margin-top:3px;">Signature Laxmi deep crimson red with saffron gold accents.</p>
+          <div class="palette-swatches-row">
+            <div class="palette-swatch-box" style="background:#C62828;"></div>
+            <div class="palette-swatch-box" style="background:#8E0000;"></div>
+            <div class="palette-swatch-box" style="background:#FBC02D;"></div>
+            <div class="palette-swatch-box" style="background:#F5F5DC;"></div>
+          </div>
+        </div>
+
+        <!-- Palette 2: Vibrant Orange Crop -->
+        <div class="palette-card-item" data-palette="vibrant-orange">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+            <span>🍊 Vibrant Orange Crop</span>
+          </div>
+          <p style="font-size:11px; opacity:0.75; margin-top:3px;">Rich pulse harvest orange with deep roasted red and warm oat cream.</p>
+          <div class="palette-swatches-row">
+            <div class="palette-swatch-box" style="background:#E55325;"></div>
+            <div class="palette-swatch-box" style="background:#9E2A00;"></div>
+            <div class="palette-swatch-box" style="background:#FFA000;"></div>
+            <div class="palette-swatch-box" style="background:#FAF4E8;"></div>
+          </div>
+        </div>
+
+        <!-- Palette 3: Golden Harvest Amber -->
+        <div class="palette-card-item" data-palette="golden-harvest">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+            <span>🌾 Golden Harvest Amber</span>
+          </div>
+          <p style="font-size:11px; opacity:0.75; margin-top:3px;">Golden amber pulse grains with honey gold and wheat cream.</p>
+          <div class="palette-swatches-row">
+            <div class="palette-swatch-box" style="background:#D97706;"></div>
+            <div class="palette-swatch-box" style="background:#92400E;"></div>
+            <div class="palette-swatch-box" style="background:#F59E0B;"></div>
+            <div class="palette-swatch-box" style="background:#FEF3C7;"></div>
+          </div>
+        </div>
+
+        <!-- Palette 4: Spicy Terracotta Red -->
+        <div class="palette-card-item" data-palette="spicy-terracotta">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+            <span>🌶️ Spicy Terracotta</span>
+          </div>
+          <p style="font-size:11px; opacity:0.75; margin-top:3px;">Deep terracotta crimson with fiery accents and oat cream.</p>
+          <div class="palette-swatches-row">
+            <div class="palette-swatch-box" style="background:#B91C1C;"></div>
+            <div class="palette-swatch-box" style="background:#7F1D1D;"></div>
+            <div class="palette-swatch-box" style="background:#F59E0B;"></div>
+            <div class="palette-swatch-box" style="background:#FFF7ED;"></div>
+          </div>
+        </div>
+
+        <!-- Palette 5: Royal Saffron Maroon -->
+        <div class="palette-card-item" data-palette="royal-maroon">
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+            <span>👑 Royal Saffron Maroon</span>
+          </div>
+          <p style="font-size:11px; opacity:0.75; margin-top:3px;">Regal saffron maroon with deep burgundy and bright golden highlights.</p>
+          <div class="palette-swatches-row">
+            <div class="palette-swatch-box" style="background:#9F1239;"></div>
+            <div class="palette-swatch-box" style="background:#4C0519;"></div>
+            <div class="palette-swatch-box" style="background:#FACC15;"></div>
+            <div class="palette-swatch-box" style="background:#FFF1F2;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:11px; opacity:0.7; border-top:1px solid rgba(251,192,45,0.2); padding-top:14px; text-align:center;">
+      Theme is live-applied across all horizontal sections.
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- HORIZONTAL SCROLL WRAPPER                                         -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="horizontal-wrapper" id="smooth-wrapper">
+    <div class="horizontal-frame" id="horizontal-frame">
+      <div class="horizontal-film" id="horizontal-film">
+
+        <!-- ─── SECTION 1: Hero Video & Key Stats (100vw) ─── -->
+        <section class="horizontal-section sec-hero" id="sec-hero">
+          <!-- Background Video -->
+          <div class="hero-video-container">
+            <video autoplay muted loop playsinline class="hero-video" poster="assets/sortex-facility.jpg">
+              <source src="/hero-video-new.mp4" type="video/mp4" />
+              <source src="https://www.laxmidals.com/cdn/shop/videos/c/vp/d2a3ce8117654e61a539eabc3bf898ce/d2a3ce8117654e61a539eabc3bf898ce.HD-720p-4.5Mbps-49262945.mp4?v=0" type="video/mp4" />
+            </video>
+            <div class="hero-video-overlay"></div>
+          </div>
+
+          <div class="h-container" style="width:100%;">
+            <div class="hero-layout">
+              <!-- Left: Editorial Headline -->
+              <div>
+                <h1 class="hero-heading">
+                  Discover<br>
+                  <span class="gold alt">Premium Vasad</span><br>
+                  <span class="italic">Purity</span> <span style="font-size:0.7em; opacity:0.85;">since 1959.</span>
+                </h1>
+                <p class="hero-subheading">
+                  Founded by Late Shri Shanabhai Darubhai Patel as Shri Mahalaxmi Pulse Mills, Laxmi Protein Products delivers authentic taste, uncompromised purity, and 65+ years of Vasad milling heritage.
+                </p>
+                <div class="hero-quote-badge">
+                  <span>“</span>Dana Dana Swaad Ka Khazana<span>”</span>
+                </div>
+                <div>
+                  <a href="#sec-kicker" class="arrow-link" data-nav-link style="color:white;">
+                    <span class="arrow-link-text">Explore our heritage</span>
+                    <span class="arrow-link-circle">→</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right: Interactive 3D Animated Effect Cards (Minimal Text & Floating Effects) -->
+              <div class="hero-effect-cards-grid">
+                <div class="hero-effect-card">
+                  <div class="hero-card-icon">🌾</div>
+                  <div>
+                    <div class="hero-card-title">100% Unpolished Purity</div>
+                    <div class="hero-card-sub">Sesame-cured natural Vasad dal with zero synthetic additives.</div>
+                  </div>
+                </div>
+                <div class="hero-effect-card">
+                  <div class="hero-card-icon">⚡</div>
+                  <div>
+                    <div class="hero-card-title">7-Step Sortex Selection</div>
+                    <div class="hero-card-sub">Laser-guided sensor grading ensuring uniform 100% pure grains.</div>
+                  </div>
+                </div>
+                <div class="hero-effect-card">
+                  <div class="hero-card-icon">🏆</div>
+                  <div>
+                    <div class="hero-card-title">65+ Years Vasad Heritage</div>
+                    <div class="hero-card-sub">Founded in 1959 by Shri Shanabhai Patel as pioneer pulse mill.</div>
+                  </div>
+                </div>
+                <div class="hero-effect-card">
+                  <div class="hero-card-icon">🌍</div>
+                  <div>
+                    <div class="hero-card-title">Global Export Certified</div>
+                    <div class="hero-card-sub">FDA, HACCP &amp; AGMARK Grade-1 certified across 25+ countries.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── SECTION 2: Factory Image Kicker (Dual Parallax) ─── -->
+        <section class="horizontal-section sec-kicker" id="sec-kicker">
+          <!-- Floating Decoration -->
+          <img src="assets/laxmi-graphic-02.png" alt="" class="kicker-decoration"
+               data-parallax-element style="top:8%; right:12%;"
+               data-parallax-speed="0.4" />
+
+          <div class="kicker-layout">
+            <!-- Primary Image with Gold Frame -->
+            <div class="kicker-primary" style="overflow:hidden; border-radius:8px; border:4px solid var(--color-gold); box-shadow:0 20px 50px rgba(142,0,0,0.15);">
+              <img src="assets/sortex-facility.jpg" alt="Vasad Sortex Facility Interior"
+                   style="width:100%; height:100%; object-fit:cover; display:block;"
+                   data-parallax-element data-parallax-speed="0.2" />
+            </div>
+
+            <!-- Secondary Parallax Image -->
+            <div class="kicker-secondary" data-parallax-element data-parallax-speed="0.35">
+              <img src="assets/brochure-factory-interior.jpg" alt="Vasad Factory Processing Lines" />
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── SECTION 3: Heritage Text Block ─── -->
+        <section class="horizontal-section sec-heritage" id="sec-heritage">
+          <div class="h-container" style="display:flex; align-items:center; gap:clamp(30px,4vw,60px);">
+            <div class="centered-block" data-fade-in-wrapper>
+              <div class="eyebrow" data-fade-in-element style="color:var(--color-primary);">Our Heritage</div>
+              <h2 class="section-heading" data-fade-in-element>
+                Timeless<br>Vasad<br><em>Milling</em>
+              </h2>
+              <p class="section-body" data-fade-in-element>
+                Laxmi Protein Products Pvt. Ltd. traces its roots to 1959, when Late Shri Shanabhai Darubhai Patel founded Shri Mahalaxmi Pulse Mills in Vasad, Gujarat. Starting from a humble hand mill, the company has grown steadily over six and a half decades into a modern, fully automated pulse-processing organization.
+              </p>
+              <p class="section-body" data-fade-in-element style="margin-top:12px;">
+                A landmark milestone came in 2011 with the commissioning of a fully automated Toor Dal plant at Vasad, incorporating modern optical Sortex sorting and BOPP packaging technology.
+              </p>
+              <a href="#sec-products" class="arrow-link" data-nav-link data-fade-in-element style="color:var(--color-primary-dark);">
+                <span class="arrow-link-text">Browse products</span>
+                <span class="arrow-link-circle">→</span>
+              </a>
+            </div>
+            <!-- Adjacent Image -->
+            <div style="flex-shrink:0; width:clamp(260px,26vw,400px); height:62vh; overflow:hidden; border-radius:6px; box-shadow:0 15px 35px rgba(142,0,0,0.1); border: 2px solid var(--color-sand);" data-parallax-element data-parallax-speed="0.25">
+              <img src="assets/heritage-milling.jpg" alt="Vasad Heritage Milling Facility"
+                   style="width:100%; height:100%; object-fit:cover;" />
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── SECTION 4: SINGLE FEATURED PRODUCT SHOWCASE & SLIDER WITH EXPANDED THUMBNAIL PANEL ─── -->
+        <section class="horizontal-section sec-products" id="sec-products">
+          <div class="products-section-container">
+            
+            <!-- Top Split Stage: Left Intro Column (Middle Aligned) & Right Featured Product Card with Slider Controls -->
+            <div class="products-top-stage" data-fade-in-wrapper>
+              
+              <!-- Left Column: Vertically Middle-Aligned Title & Intro Text -->
+              <div class="products-intro-col">
+                <div class="eyebrow" data-fade-in-element style="color:var(--color-primary);">🌱 Official Product Showcase</div>
+                <h2 class="section-heading" data-fade-in-element>
+                  Pure Vasad<br>Pulse<br><em>Collection</em>
+                </h2>
+                <p class="section-body" data-fade-in-element>
+                  Naturally sesame-cured and optical Sortex cleaned pulses, available in custom consumer packs (500g, 1kg, 5kg) and wholesale 25kg/50kg sacks.
+                </p>
+                <div data-fade-in-element style="display:flex; flex-direction:column; gap:8px; margin-top:20px;">
+                  <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--color-primary);">
+                    <span>✔</span> AGMARK Grade-1 Govt Certified
+                  </div>
+                  <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--color-primary);">
+                    <span>✔</span> 100% Unpolished &amp; Oily Variants
+                  </div>
+                  <div style="display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:var(--color-primary);">
+                    <span>✔</span> 2048-Sensor Sortex Purity
+                  </div>
+                </div>
+                <div data-fade-in-element style="margin-top:22px;">
+                  <a href="https://wa.me/919825045598" target="_blank" class="arrow-link" style="color:var(--color-primary-dark);">
+                    <span class="arrow-link-text">Order bulk enquiry</span>
+                    <span class="arrow-link-circle">→</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right Column: Single Featured Product Card with Prev/Next Slider Controls -->
+              <div class="single-product-slider-stage">
+                <!-- Slider Prev Arrow -->
+                <button class="slider-arrow-btn prev-btn" id="product-slider-prev" aria-label="Previous Product">‹</button>
+                
+                <!-- Single Featured 3D Paper-cut Card Container -->
+                <div class="single-paper-cut-card" id="featured-product-card">
+                  <div class="single-paper-cut-image-container">
+                    <img src="assets/nobg-product-01.png" alt="Laxmi Super Premium Toor Dal" id="featured-product-img" class="single-paper-cut-image" />
+                  </div>
+                  <div class="single-product-footer">
+                    <h3 class="single-product-title" id="featured-product-title">Laxmi Super Premium Toor Dal</h3>
+                    <div class="single-product-packs" id="featured-product-packs">Natural Sesame Cured · 1kg / 5kg / 30kg</div>
+                  </div>
+                </div>
+
+                <!-- Slider Next Arrow -->
+                <button class="slider-arrow-btn next-btn" id="product-slider-next" aria-label="Next Product">›</button>
+              </div>
+
+            </div>
+
+            <!-- Bottom Panel: Full Section Width Expanded Thumbnail Selector Bar -->
+            <div class="product-thumbnail-bar-expanded" id="product-thumbnail-bar">
+              <div class="product-thumb-item active" data-thumb-index="0">
+                <img src="assets/nobg-product-01.png" alt="Laxmi Toor" class="product-thumb-img" />
+                <span class="product-thumb-title">Laxmi Toor</span>
+              </div>
+              <div class="product-thumb-item" data-thumb-index="1">
+                <img src="assets/nobg-product-02.png" alt="Daily Feast" class="product-thumb-img" />
+                <span class="product-thumb-title">Daily Feast</span>
+              </div>
+              <div class="product-thumb-item" data-thumb-index="2">
+                <img src="assets/nobg-product-03.png" alt="Moong &amp; Chana" class="product-thumb-img" />
+                <span class="product-thumb-title">Moong &amp; Chana</span>
+              </div>
+              <div class="product-thumb-item" data-thumb-index="3">
+                <img src="assets/nobg-product-04.png" alt="Urad Pulses" class="product-thumb-img" />
+                <span class="product-thumb-title">Urad Pulses</span>
+              </div>
+              <div class="product-thumb-item" data-thumb-index="4">
+                <img src="assets/laxmi-product-03.jpg" alt="Chana Dal" class="product-thumb-img" style="border-radius:6px;" />
+                <span class="product-thumb-title">Chana Dal</span>
+              </div>
+              <div class="product-thumb-item" data-thumb-index="5">
+                <img src="assets/laxmi-product-04.jpg" alt="Whole Masoor" class="product-thumb-img" style="border-radius:6px;" />
+                <span class="product-thumb-title">Whole Masoor</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ─── SECTION 5: 65+ Years of Founder Legacy ─── -->
+        <section class="horizontal-section sec-legacy" id="sec-legacy">
+          <div class="h-container" style="display:flex; align-items:center; gap:clamp(30px,4vw,60px); width:100%;">
+            <div class="centered-block" data-fade-in-wrapper style="z-index:2;">
+              <div class="eyebrow" data-fade-in-element style="color:var(--color-primary);">Founder Legacy</div>
+              <h2 class="section-heading" data-fade-in-element style="color:var(--color-primary-dark);">
+                65+ Years <em>of</em><br>Heritage
+              </h2>
+              <p class="section-body" data-fade-in-element style="color:var(--color-text-dark);">
+                Established by the late <strong>Shri Shanabhai Darubhai Patel in 1959</strong>, Laxmi Toor Dal's journey began modestly with the founding of Mahalaxmi Pulse Mills. His five sons joined the enterprise, reinforcing the family's dedication to milling excellence across generations.
+              </p>
+              <p class="section-body" data-fade-in-element style="color:var(--color-text-muted); margin-top:12px;">
+                Today we serve 1,500+ distributors and 35,000+ retailers across India and 7 continents with a clear mission: <em>"To satisfy the food chain with wholesome dried pulse products, produced to a high quality with a specific focus on market and customer demand."</em>
+              </p>
+              <a href="#sec-facility" class="arrow-link" data-nav-link data-fade-in-element style="color:var(--color-primary-dark);">
+                <span class="arrow-link-text">Explore facility</span>
+                <span class="arrow-link-circle">→</span>
+              </a>
+            </div>
+            <div style="flex-shrink:0; z-index:2; display:flex; flex-direction:column; gap:14px;">
+              <div style="width:clamp(200px,20vw,320px); height:38vh; overflow:hidden; border-radius:12px; box-shadow:0 15px 35px rgba(142,0,0,0.15); border:3px solid var(--color-gold);" data-parallax-element data-parallax-speed="0.2">
+                <img src="assets/brochure-founder-patel.jpg" alt="Shri Shanabhai Darubhai Patel — Founder"
+                     style="width:100%; height:100%; object-fit:cover;" />
+              </div>
+              <div style="width:clamp(200px,20vw,320px); height:26vh; overflow:hidden; border-radius:12px; box-shadow:0 15px 35px rgba(142,0,0,0.15); border:3px solid var(--color-gold);" data-parallax-element data-parallax-speed="0.35">
+                <img src="assets/brochure-farmer-harvest.jpg" alt="Vasad Farmer Pulse Harvest"
+                     style="width:100%; height:100%; object-fit:cover;" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── SECTION 6: Milling & Solar Sustainability ─── -->
+        <section class="horizontal-section sec-facility" id="sec-facility">
+          <div class="facility-layout">
+            <!-- Main Facility Image -->
+            <div class="facility-main-img" data-scale-image-wrapper>
+              <img src="assets/sortex-facility.jpg" alt="Vasad Sortex Milling Facility" data-scale-image />
+            </div>
+
+            <!-- Decoration Images Stack -->
+            <div class="facility-deco-stack">
+              <div class="facility-deco-img" data-parallax-element data-parallax-speed="0.3">
+                <img src="assets/brochure-solar-aerial.jpg" alt="Rooftop Solar Power Plant" />
+              </div>
+              <div class="facility-deco-img" data-parallax-element data-parallax-speed="0.45">
+                <img src="assets/brochure-products-grid.jpg" alt="Laxmi Products Lineup" />
+              </div>
+            </div>
+
+            <!-- Text Block -->
+            <div class="facility-text" data-fade-in-wrapper>
+              <div class="eyebrow" data-fade-in-element style="color:var(--color-secondary);">Processing Excellence</div>
+              <h2 class="section-heading" data-fade-in-element>
+                Explore <em>the</em><br>Facility
+              </h2>
+              <p class="section-body" data-fade-in-element>
+                At Laxmi, quality is our commitment to excellence. For over 60 years in Vasad, our specialized milling preserves natural protein, vitamins, and authentic taste.
+              </p>
+              <p class="section-body" data-fade-in-element style="margin-top:10px;">
+                Our facility houses 2048-camera Sortex optical color sorting, automated de-stoners, multi-stage screen separators, and hygienic BOPP packaging lines — all powered by 100% rooftop solar energy for clean, green milling.
+              </p>
+              <div data-fade-in-element style="margin-top:20px; display:flex; gap:16px; flex-wrap:wrap;">
+                <div style="padding:10px 14px; background:rgba(46,125,50,0.08); border:1.5px solid rgba(46,125,50,0.3); border-radius:12px; text-align:center;">
+                  <span style="display:block; font-size:10px; font-weight:800; color:#2E7D32; text-transform:uppercase; letter-spacing:0.1em;">Solar Energy</span>
+                  <span style="font-size:13.5px; font-weight:800; color:#2E7D32;">100% Clean Power</span>
+                </div>
+                <div style="padding:10px 14px; background:rgba(198,40,40,0.08); border:1.5px solid rgba(198,40,40,0.25); border-radius:12px; text-align:center;">
+                  <span style="display:block; font-size:10px; font-weight:800; color:var(--color-primary); text-transform:uppercase; letter-spacing:0.1em;">Sortex</span>
+                  <span style="font-size:13.5px; font-weight:800; color:var(--color-primary);">2048 Sensor Purity</span>
+                </div>
+              </div>
+              <a href="#sec-quality" class="arrow-link" data-nav-link data-fade-in-element style="color:var(--color-primary-dark);">
+                <span class="arrow-link-text">Quality standards</span>
+                <span class="arrow-link-circle">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── SECTION 7: Quality & Certifications ─── -->
+        <section class="horizontal-section sec-quality" id="sec-quality">
+          <div class="quality-inner">
+            <div class="centered-block" data-fade-in-wrapper>
+              <div class="eyebrow" data-fade-in-element style="color:var(--color-primary);">Trust &amp; Purity</div>
+              <h2 class="section-heading" data-fade-in-element>
+                Certified<br><em>Quality</em>
+              </h2>
+              <p class="section-body" data-fade-in-element>
+                Our 7-step quality control process ensures every grain of Laxmi Toor Dal meets international standards for cleanliness, taste, and nutrition. Every batch is tested at our on-site laboratory.
+              </p>
+              <p class="section-body" data-fade-in-element style="margin-top:10px;">
+                We partner with trusted farmers across Gujarat and India, sourcing pulses that meet stringent quality benchmarks.
+              </p>
+              <a href="#sec-map" class="arrow-link" data-nav-link data-fade-in-element style="color:var(--color-primary-dark);">
+                <span class="arrow-link-text">Global distribution</span>
+                <span class="arrow-link-circle">→</span>
+              </a>
+            </div>
+            <div data-fade-in-wrapper style="flex:1; min-width:300px;">
+              <div class="cert-grid-light" data-fade-in-element>
+                <div class="cert-badge-light"><span class="cert-name">FDA</span><span class="cert-desc">U.S. Registered</span></div>
+                <div class="cert-badge-light"><span class="cert-name">HACCP</span><span class="cert-desc">Food Safety</span></div>
+                <div class="cert-badge-light"><span class="cert-name">ISO 9001</span><span class="cert-desc">Quality Mgmt</span></div>
+                <div class="cert-badge-light"><span class="cert-name">ISO 22000</span><span class="cert-desc">Food Safety</span></div>
+                <div class="cert-badge-light"><span class="cert-name">FSSAI</span><span class="cert-desc">Govt License</span></div>
+                <div class="cert-badge-light"><span class="cert-name">AGMARK</span><span class="cert-desc">Grade-1 Purity</span></div>
+              </div>
+              <div style="margin-top:24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap;" data-fade-in-element>
+                <div style="background:white; border:1.5px solid rgba(251,192,45,0.6); border-radius:16px; padding:10px 18px; box-shadow:0 6px 18px rgba(142,0,0,0.06); display:flex; align-items:center; justify-content:center;">
+                  <img src="https://toordal.com/wp-content/uploads/2017/01/Agmark.png" alt="AGMARK Seal" style="height:65px; width:auto; object-fit:contain;" />
+                </div>
+                <div style="background:white; border:1.5px solid rgba(251,192,45,0.6); border-radius:16px; padding:10px 18px; box-shadow:0 6px 18px rgba(142,0,0,0.06); display:flex; align-items:center; justify-content:center;">
+                  <img src="https://toordal.com/wp-content/uploads/2017/01/APEDA.png" alt="APEDA Export Council" style="height:65px; width:auto; object-fit:contain;" />
+                </div>
+                <div style="background:white; border:1.5px solid rgba(251,192,45,0.6); border-radius:16px; padding:10px 18px; box-shadow:0 6px 18px rgba(142,0,0,0.06); display:flex; align-items:center; justify-content:center;">
+                  <img src="https://toordal.com/wp-content/uploads/2017/01/FIEO.png" alt="FIEO Federation" style="height:65px; width:auto; object-fit:contain;" />
+                </div>
+                <div style="background:white; border:1.5px solid rgba(251,192,45,0.6); border-radius:16px; padding:10px 18px; box-shadow:0 6px 18px rgba(142,0,0,0.06); display:flex; align-items:center; justify-content:center;">
+                  <img src="https://toordal.com/wp-content/uploads/2017/01/GCCI.png" alt="GCCI Gujarat Chamber" style="height:65px; width:auto; object-fit:contain;" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── SECTION 8: GLOBAL REACH & BRANCH NETWORK (WORLD SVG MAP) ─── -->
+        <section class="horizontal-section sec-map" id="sec-map">
+          <div class="map-section-layout">
+            <!-- Left Column: Global Presence & Branch Info -->
+            <div class="map-intro-col" data-fade-in-wrapper>
+              <div class="eyebrow" data-fade-in-element style="color:var(--color-primary);">🌍 Worldwide Export &amp; Distribution</div>
+              <h2 class="section-heading" data-fade-in-element style="color:var(--color-primary-dark);">
+                Global<br><em>&amp;</em> Export<br>Network
+              </h2>
+              <p class="section-body" data-fade-in-element style="color:var(--color-text-muted);">
+                From our Vasad processing headquarters, Laxmi Toor Dal reaches consumers, institutional food brands, and supermarket chains across 28 Indian states and over 25 countries worldwide.
+              </p>
+              
+              <!-- Export Region Badges -->
+              <div data-fade-in-element style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin-top:20px;">
+                <div class="map-region-card">
+                  <span style="font-size:18px;">🇺🇸 🇨🇦</span>
+                  <div>
+                    <strong style="display:block; font-size:12px; color:var(--color-primary-dark);">North America</strong>
+                    <span style="font-size:10px; color:var(--color-text-muted); font-weight:600;">FDA Registered</span>
+                  </div>
+                </div>
+                <div class="map-region-card">
+                  <span style="font-size:18px;">🇬🇧 🇪🇺</span>
+                  <div>
+                    <strong style="display:block; font-size:12px; color:var(--color-primary-dark);">UK &amp; Europe</strong>
+                    <span style="font-size:10px; color:var(--color-text-muted); font-weight:600;">ISO 22000 / HACCP</span>
+                  </div>
+                </div>
+                <div class="map-region-card">
+                  <span style="font-size:18px;">🇦🇪 🇸🇦</span>
+                  <div>
+                    <strong style="display:block; font-size:12px; color:var(--color-primary-dark);">Middle East / GCC</strong>
+                    <span style="font-size:10px; color:var(--color-text-muted); font-weight:600;">50kg Bulk &amp; Retail</span>
+                  </div>
+                </div>
+                <div class="map-region-card">
+                  <span style="font-size:18px;">🇦🇺 🇳🇿</span>
+                  <div>
+                    <strong style="display:block; font-size:12px; color:var(--color-primary-dark);">Australia &amp; NZ</strong>
+                    <span style="font-size:10px; color:var(--color-text-muted); font-weight:600;">BOPP Pouches</span>
+                  </div>
+                </div>
+              </div>
+
+              <div data-fade-in-element style="margin-top:22px;">
+                <a href="#sec-cta" class="arrow-link" data-nav-link style="color:var(--color-primary-dark);">
+                  <span class="arrow-link-text">Enquire for export</span>
+                  <span class="arrow-link-circle">→</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Interactive High-Precision World Vector Map Graphic -->
+            <div class="world-map-graphic-box" data-fade-in-wrapper>
+              <div class="world-map-svg-wrap" data-fade-in-element>
+                <object type="image/svg+xml" data="assets/world-network-map.svg" class="world-map-img" style="pointer-events:auto;">Laxmi Worldwide Export &amp; Branch Network Map</object>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── SECTION 9: Contact CTA (Laxmi Crimson Background) ─── -->
+        <section class="horizontal-section sec-cta" id="sec-cta">
+          <div class="h-container" style="display:flex; align-items:center; gap:clamp(30px,4vw,60px); width:100%;">
+            <div data-fade-in-wrapper style="flex:1; min-width:280px;">
+              <h2 class="cta-heading" data-fade-in-element>
+                Let's build<br><span>something</span><br>together
+              </h2>
+              <p data-fade-in-element style="color:var(--color-cream); opacity:0.85; font-size:14.5px; line-height:1.7; max-width:380px; margin-bottom:24px;">
+                Whether you need retail packs, wholesale pricing, distributor partnerships, export quotes, or white label solutions — our Vasad sales team is ready to help.
+              </p>
+              <div data-fade-in-element style="display:flex; gap:12px; flex-wrap:wrap;">
+                <a href="mailto:info@toordal.com" class="cta-btn cta-btn-gold">Send Wholesale Enquiry →</a>
+                <a href="https://wa.me/919825045598" target="_blank" rel="noopener" class="cta-btn cta-btn-green">
+                  WhatsApp Direct →
+                </a>
+              </div>
+            </div>
+            <div data-fade-in-wrapper style="flex:1; min-width:260px; max-width:380px;">
+              <div class="contact-card" data-fade-in-element>
+                <div class="contact-icon">📞</div>
+                <div><div class="contact-label">Domestic (Toll-Free)</div><div class="contact-value">1800 572 4546</div></div>
+              </div>
+              <div class="contact-card" data-fade-in-element>
+                <div class="contact-icon">📞</div>
+                <div><div class="contact-label">Corporate / Export</div><div class="contact-value">+91 98250 45598</div></div>
+              </div>
+              <div class="contact-card" data-fade-in-element>
+                <div class="contact-icon">✉️</div>
+                <div><div class="contact-label">Email</div><div class="contact-value">info@toordal.com</div></div>
+              </div>
+              <div class="contact-card" data-fade-in-element>
+                <div class="contact-icon">📍</div>
+                <div><div class="contact-label">Vasad HQ</div><div class="contact-value" style="font-size:12.5px;">Approach Road, Vasad — 388 306, Gujarat</div></div>
+              </div>
+              <div class="contact-card" data-fade-in-element>
+                <div class="contact-icon">👤</div>
+                <div><div class="contact-label">Direct Contacts</div><div class="contact-value" style="font-size:11.5px;">Krunal: +91 98250 45898 · Vrushil: +91 80008 09898</div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ─── SECTION 10: Horizontal Footer (Deep Maroon Background) ─── -->
+        <section class="horizontal-section sec-footer" id="sec-footer">
+          <div class="h-container" style="width:100%;">
+            <div data-fade-in-wrapper>
+              <div class="list-view">
+                <div class="list-row" data-fade-in-element>
+                  <span class="list-cell first list-index">01</span>
+                  <span class="list-cell first"><a href="#sec-hero" data-nav-link style="text-decoration:none; color:inherit;"><span class="list-arrow">→</span><span class="footer-list-name">Home</span></a></span>
+                </div>
+                <div class="list-row" data-fade-in-element>
+                  <span class="list-cell list-index">02</span>
+                  <span class="list-cell"><a href="#sec-kicker" data-nav-link style="text-decoration:none; color:inherit;"><span class="list-arrow">→</span><span class="footer-list-name">Factory Milling</span></a></span>
+                </div>
+                <div class="list-row" data-fade-in-element>
+                  <span class="list-cell list-index">03</span>
+                  <span class="list-cell"><a href="#sec-heritage" data-nav-link style="text-decoration:none; color:inherit;"><span class="list-arrow">→</span><span class="footer-list-name">Heritage &amp; History</span></a></span>
+                </div>
+                <div class="list-row" data-fade-in-element>
+                  <span class="list-cell list-index">04</span>
+                  <span class="list-cell"><a href="#sec-products" data-nav-link style="text-decoration:none; color:inherit;"><span class="list-arrow">→</span><span class="footer-list-name">Product Showcase 2x2</span></a></span>
+                </div>
+                <div class="list-row" data-fade-in-element>
+                  <span class="list-cell list-index">05</span>
+                  <span class="list-cell"><a href="#sec-legacy" data-nav-link style="text-decoration:none; color:inherit;"><span class="list-arrow">→</span><span class="footer-list-name">65+ Years Legacy</span></a></span>
+                </div>
+                <div class="list-row" data-fade-in-element>
+                  <span class="list-cell list-index">06</span>
+                  <span class="list-cell"><a href="#sec-facility" data-nav-link style="text-decoration:none; color:inherit;"><span class="list-arrow">→</span><span class="footer-list-name">Solar &amp; Sortex Facility</span></a></span>
+                </div>
+                <div class="list-row" data-fade-in-element>
+                  <span class="list-cell list-index">07</span>
+                  <span class="list-cell"><a href="#sec-quality" data-nav-link style="text-decoration:none; color:inherit;"><span class="list-arrow">→</span><span class="footer-list-name">Quality Standards</span></a></span>
+                </div>
+                <div class="list-row" data-fade-in-element>
+                  <span class="list-cell list-index">08</span>
+                  <span class="list-cell"><a href="#sec-map" data-nav-link style="text-decoration:none; color:inherit;"><span class="list-arrow">→</span><span class="footer-list-name">Global Reach (Map)</span></a></span>
+                </div>
+                <div class="list-row" data-fade-in-element>
+                  <span class="list-cell list-index">09</span>
+                  <span class="list-cell"><a href="#sec-cta" data-nav-link style="text-decoration:none; color:inherit;"><span class="list-arrow">→</span><span class="footer-list-name">Contact &amp; Enquiry</span></a></span>
+                </div>
+              </div>
+              <div class="footer-bottom" data-fade-in-element>
+                <div>
+                  <strong>Laxmi Protein Products Pvt. Ltd.</strong><br>
+                  Approach Road, Vasad — 388 306, Dist. Anand, Gujarat, India<br>
+                  Certified: FDA · HACCP · ISO 9001:2015 · ISO 22000:2018 · FSSAI · AGMARK<br><br>
+                  © 2026 Laxmi Protein Products Pvt. Ltd. All rights reserved.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /horizontal-film -->
+    </div><!-- /horizontal-frame -->
+  </div><!-- /horizontal-wrapper -->
+
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- GSAP HORIZONTAL SCROLL & INTERACTION JAVASCRIPT                     -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <script>
+    // ─── 0. Page Loader ───
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('page-loader');
+        if (loader) loader.classList.add('hidden');
+      }, 300);
+    });
+
+    // ─── 1. Slide-In Menu Panel ───
+    const menuOpenBtn = document.getElementById('menu-open-btn');
+    const menuCloseBtn = document.getElementById('menu-close-btn');
+    const navPanel = document.getElementById('nav-panel');
+    const navOverlay = document.getElementById('nav-overlay');
+
+    function openMenu() {
+      navPanel.classList.add('open');
+      navOverlay.classList.add('open');
+    }
+    function closeMenu() {
+      navPanel.classList.remove('open');
+      navOverlay.classList.remove('open');
+    }
+    if (menuOpenBtn) menuOpenBtn.addEventListener('click', openMenu);
+    if (menuCloseBtn) menuCloseBtn.addEventListener('click', closeMenu);
+    if (navOverlay) navOverlay.addEventListener('click', closeMenu);
+
+    // ─── 2. Social Media Stack Popout ───
+    const socialToggleBtn = document.getElementById('social-toggle-btn');
+    const socialStackPanel = document.getElementById('social-stack-panel');
+    if (socialToggleBtn && socialStackPanel) {
+      socialToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        socialStackPanel.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!socialToggleBtn.contains(e.target) && !socialStackPanel.contains(e.target)) {
+          socialStackPanel.classList.remove('open');
+        }
+      });
+    }
+
+    // ─── 2b. Single Featured Product Card Slider Controller ───
+    const productsDataList = [
+      {
+        name: 'Laxmi Super Premium Toor Dal',
+        badge: '⭐ #1 Vasad Toor',
+        badgeBg: 'var(--color-primary)',
+        image: 'assets/nobg-product-01.png',
+        packs: 'Natural Sesame Cured · 1kg / 5kg / 30kg'
+      },
+      {
+        name: 'Daily Feast Unpolished Toor Dal',
+        badge: '🌿 100% Unpolished',
+        badgeBg: 'var(--color-primary-dark)',
+        image: 'assets/nobg-product-02.png',
+        packs: 'Zero Added Oil/Water · 1kg / 5kg / 25kg'
+      },
+      {
+        name: 'Laxmi Split Moong & Chana Dal',
+        badge: '🌱 High Protein Moong',
+        badgeBg: 'var(--color-gold-dark)',
+        image: 'assets/nobg-product-03.png',
+        packs: '2048-Sensor Sortex Cleaned · 500g / 1kg'
+      },
+      {
+        name: 'Laxmi Premium Urad & Specialty Pulses',
+        badge: '🏆 Premium Urad Gota',
+        badgeBg: 'var(--color-turmeric)',
+        image: 'assets/nobg-product-04.png',
+        packs: 'Selected Vasad Belt · 1kg / 5kg / 30kg'
+      },
+      {
+        name: 'Laxmi Premium Chana Dal & Gram',
+        badge: '💛 Golden Chana',
+        badgeBg: 'var(--color-gold-dark)',
+        image: 'assets/laxmi-product-03.jpg',
+        packs: 'Nutritious & High Taste · 1kg / 5kg / 30kg'
+      },
+      {
+        name: 'Laxmi Whole Masoor & Mixed Pulses',
+        badge: '🔴 Whole Masoor',
+        badgeBg: 'var(--color-primary)',
+        image: 'assets/laxmi-product-04.jpg',
+        packs: 'Iron & Fiber Rich · 500g / 1kg / 5kg'
+      }
+    ];
+
+    let currentProductIndex = 0;
+    const featuredCard = document.getElementById('featured-product-card');
+    const featuredImg = document.getElementById('featured-product-img');
+    const featuredTitle = document.getElementById('featured-product-title');
+    const featuredBadge = document.getElementById('featured-product-badge');
+    const featuredPacks = document.getElementById('featured-product-packs');
+    const prevBtn = document.getElementById('product-slider-prev');
+    const nextBtn = document.getElementById('product-slider-next');
+    const thumbItems = document.querySelectorAll('.product-thumb-item');
+
+    function updateFeaturedProduct(index) {
+      if (index < 0) index = productsDataList.length - 1;
+      if (index >= productsDataList.length) index = 0;
+      currentProductIndex = index;
+
+      const p = productsDataList[index];
+
+      if (featuredImg) {
+        featuredImg.src = p.image;
+        featuredImg.alt = p.name;
+      }
+      if (featuredTitle) featuredTitle.textContent = p.name;
+      if (featuredBadge) {
+        featuredBadge.textContent = p.badge;
+        featuredBadge.style.background = p.badgeBg;
+      }
+      if (featuredPacks) featuredPacks.textContent = p.packs;
+
+      thumbItems.forEach((thumb, i) => {
+        if (i === index) thumb.classList.add('active');
+        else thumb.classList.remove('active');
+      });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => updateFeaturedProduct(currentProductIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => updateFeaturedProduct(currentProductIndex + 1));
+
+    thumbItems.forEach((thumb) => {
+      const idx = parseInt(thumb.getAttribute('data-thumb-index'), 10);
+      thumb.addEventListener('mouseenter', () => updateFeaturedProduct(idx));
+      thumb.addEventListener('click', () => updateFeaturedProduct(idx));
+    });
+
+    // ─── 3. Color Palette Drawer & Switcher ───
+    const paletteToggleBtn = document.getElementById('palette-toggle-btn');
+    const paletteCloseBtn = document.getElementById('palette-close-btn');
+    const paletteDrawer = document.getElementById('palette-drawer-panel');
+
+    const palettesData = {
+      'reddish-pulse': {
+        primary: '#C62828', primaryDark: '#8E0000', primaryDeep: '#5A0505',
+        gold: '#FBC02D', goldDark: '#C49000', turmeric: '#FF8F00',
+        cream: '#F5F5DC', creamLight: '#FCFAF2', sand: '#EBE5C5'
+      },
+      'vibrant-orange': {
+        primary: '#E55325', primaryDark: '#9E2A00', primaryDeep: '#5C1800',
+        gold: '#FFA000', goldDark: '#D47E00', turmeric: '#FF6F00',
+        cream: '#FAF4E8', creamLight: '#FFFBF5', sand: '#ECE0CD'
+      },
+      'golden-harvest': {
+        primary: '#D97706', primaryDark: '#92400E', primaryDeep: '#5A2605',
+        gold: '#F59E0B', goldDark: '#B45309', turmeric: '#D97706',
+        cream: '#FEF3C7', creamLight: '#FFFBEB', sand: '#FDE68A'
+      },
+      'spicy-terracotta': {
+        primary: '#B91C1C', primaryDark: '#7F1D1D', primaryDeep: '#4A0D0D',
+        gold: '#F59E0B', goldDark: '#B45309', turmeric: '#EA580C',
+        cream: '#FFF7ED', creamLight: '#FFFAF5', sand: '#FFEDD5'
+      },
+      'royal-maroon': {
+        primary: '#9F1239', primaryDark: '#4C0519', primaryDeep: '#30020E',
+        gold: '#FACC15', goldDark: '#A16207', turmeric: '#D97706',
+        cream: '#FFF1F2', creamLight: '#FFF8F8', sand: '#FFE4E6'
+      }
+    };
+
+    function applyPalette(paletteKey) {
+      const p = palettesData[paletteKey];
+      if (!p) return;
+      const root = document.documentElement;
+      root.style.setProperty('--color-primary', p.primary);
+      root.style.setProperty('--color-primary-dark', p.primaryDark);
+      root.style.setProperty('--color-primary-deep', p.primaryDeep);
+      root.style.setProperty('--color-gold', p.gold);
+      root.style.setProperty('--color-gold-dark', p.goldDark);
+      root.style.setProperty('--color-turmeric', p.turmeric);
+      root.style.setProperty('--color-cream', p.cream);
+      root.style.setProperty('--color-cream-light', p.creamLight);
+      root.style.setProperty('--color-sand', p.sand);
+
+      document.querySelectorAll('.palette-card-item').forEach(card => {
+        card.classList.toggle('active', card.dataset.palette === paletteKey);
+      });
+      localStorage.setItem('laxmi_horizontal_theme', paletteKey);
+    }
+
+    if (paletteToggleBtn && paletteDrawer) {
+      paletteToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        paletteDrawer.classList.toggle('open');
+      });
+      if (paletteCloseBtn) {
+        paletteCloseBtn.addEventListener('click', () => paletteDrawer.classList.remove('open'));
+      }
+      document.addEventListener('click', (e) => {
+        if (!paletteToggleBtn.contains(e.target) && !paletteDrawer.contains(e.target)) {
+          paletteDrawer.classList.remove('open');
+        }
+      });
+      document.querySelectorAll('.palette-card-item').forEach(card => {
+        card.addEventListener('click', () => {
+          applyPalette(card.dataset.palette);
+        });
+      });
+      // Restore saved palette
+      const saved = localStorage.getItem('laxmi_horizontal_theme');
+      if (saved && palettesData[saved]) {
+        applyPalette(saved);
+      }
+    }
+
+    // ─── 4. GSAP Horizontal Scroll Engine ───
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+    let horizontalTween = null;
+
+    ScrollTrigger.matchMedia({
+      // DESKTOP: GSAP Pin & Horizontal Scroll
+      "(min-width: 992px)": function() {
+        const film = document.getElementById('horizontal-film');
+        if (!film) return;
+
+        // Main horizontal scroll tween (Ultra-speedy, crispy scrub)
+        horizontalTween = gsap.to(film, {
+          x: () => -(film.scrollWidth - window.innerWidth),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#smooth-wrapper',
+            pin: true,
+            scrub: 0.4,
+            end: () => `+=${film.scrollWidth * 0.75}`,
+            invalidateOnRefresh: true,
+          }
+        });
+
+        // ─── High-Visibility Horizontal Background Parallax Motion ───
+        document.querySelectorAll('.horizontal-section').forEach((sec) => {
+          if (sec.classList.contains('sec-hero') || sec.classList.contains('sec-footer')) return;
+          gsap.fromTo(sec, 
+            { backgroundPosition: '0% 50%' },
+            {
+              backgroundPosition: '100% 50%',
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sec,
+                containerAnimation: horizontalTween,
+                start: 'left right',
+                end: 'right left',
+                scrub: 0.2
+              }
+            }
+          );
+        });
+
+        // ─── Fade-In-On-Scroll for Horizontal Content ───
+        document.querySelectorAll('[data-fade-in-wrapper]').forEach(wrapper => {
+          const elements = wrapper.querySelectorAll('[data-fade-in-element]');
+          ScrollTrigger.create({
+            trigger: wrapper,
+            start: 'left 92%',
+            containerAnimation: horizontalTween,
+            onEnter: () => {
+              elements.forEach((el, i) => {
+                setTimeout(() => el.classList.add('revealed'), i * 65);
+              });
+            },
+            once: true,
+          });
+        });
+
+        // ─── Image Scale-On-Scroll ───
+        document.querySelectorAll('[data-scale-image]').forEach(img => {
+          gsap.from(img, {
+            scale: 1.18,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.closest('[data-scale-image-wrapper]') || img,
+              scrub: 0.4,
+              containerAnimation: horizontalTween,
+            }
+          });
+        });
+
+        // ─── High-Speed Parallax Elements ───
+        document.querySelectorAll('[data-parallax-element]').forEach(el => {
+          const speed = parseFloat(el.dataset.parallaxSpeed || '0.5');
+          const shiftPx = Math.round(160 * speed);
+
+          gsap.fromTo(el,
+            { x: shiftPx, rotation: -2 },
+            {
+              x: -shiftPx,
+              rotation: 2,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: el.closest('.horizontal-section') || el,
+                scrub: 0.35,
+                start: 'left right',
+                end: 'right left',
+                containerAnimation: horizontalTween,
+              }
+            }
+          );
+        });
+      },
+
+      // MOBILE/TABLET: Horizontal Scroll Snap + Touch Dragging
+      "(max-width: 991px)": function() {
+        // Native horizontal snapping handled by CSS .horizontal-frame
+      }
+    });
+
+    // ─── 5. Mobile Swipe Instruction Toast Dismissal ───
+    const mobileFrame = document.getElementById('horizontal-frame');
+    const mobileToast = document.getElementById('mobile-swipe-toast');
+    const mobileCloseBtn = document.getElementById('mobile-swipe-close');
+
+    if (mobileCloseBtn && mobileToast) {
+      mobileCloseBtn.addEventListener('click', () => {
+        mobileToast.classList.add('hidden');
+      });
+    }
+
+    if (mobileFrame && mobileToast) {
+      mobileFrame.addEventListener('scroll', () => {
+        if (mobileFrame.scrollLeft > 40) {
+          mobileToast.classList.add('hidden');
+        }
+      }, { passive: true });
+
+      // Auto-hide after 6 seconds
+      setTimeout(() => {
+        if (mobileToast) mobileToast.classList.add('hidden');
+      }, 6000);
+    }
+
+    // ─── 6. Smooth Navigation to Horizontal Section (Desktop & Mobile) ───
+    document.querySelectorAll('[data-nav-link]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        e.preventDefault();
+        closeMenu();
+
+        const targetId = href.replace('#', '');
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        if (window.innerWidth >= 992 && horizontalTween && horizontalTween.scrollTrigger) {
+          const film = document.getElementById('horizontal-film');
+          const targetLeft = targetEl.offsetLeft;
+          const maxScroll = film.scrollWidth - window.innerWidth;
+          const scrollProgress = maxScroll > 0 ? (targetLeft / maxScroll) : 0;
+
+          const st = horizontalTween.scrollTrigger;
+          const scrollTarget = st.start + (st.end - st.start) * scrollProgress;
+
+          gsap.to(window, {
+            scrollTo: { y: scrollTarget, autoKill: false },
+            duration: 1.1,
+            ease: 'power2.inOut',
+          });
+        } else {
+          const frame = document.getElementById('horizontal-frame');
+          if (frame) {
+            frame.scrollTo({ left: targetEl.offsetLeft, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    // ─── 7. "Go To Beginning / Left" Handler (Desktop & Mobile) ───
+    document.querySelectorAll('.btn-go-top').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        closeMenu();
+        if (window.innerWidth >= 992 && horizontalTween && horizontalTween.scrollTrigger) {
+          gsap.to(window, {
+            scrollTo: { y: 0, autoKill: false },
+            duration: 1.2,
+            ease: 'power2.inOut',
+          });
+        } else {
+          const frame = document.getElementById('horizontal-frame');
+          if (frame) {
+            frame.scrollTo({ left: 0, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

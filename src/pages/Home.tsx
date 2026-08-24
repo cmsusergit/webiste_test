@@ -28,223 +28,133 @@ export default function Home({ navigate }: { navigate: NavigateFn }) {
   )
 }
 
-// ─── Hero Slides Data ─────────────────────────────────────────────────────────
+// ─── Hero Video Slides Data ──────────────────────────────────────────────────
 
-const heroSlides = [
+const heroVideoSlides = [
   {
-    id: 'oily-toor-dal',
+    id: 'video-1',
+    videoUrl: '/hero-video-new.mp4',
+    cdnFallback: 'https://www.laxmidals.com/cdn/shop/videos/c/vp/d2a3ce8117654e61a539eabc3bf898ce/d2a3ce8117654e61a539eabc3bf898ce.HD-720p-4.5Mbps-49262945.mp4?v=0',
     title: 'Laxmi Super Premium Toor Dal',
     subtitle: 'Vasad Famous — Naturally Oily Polished',
     tag: '⭐ Vasad\'s No.1 Authentic Brand',
     desc: 'Sourced from rich golden harvests of Vasad, Gujarat. Naturally processed with pure sesame oil for authentic aroma, rich taste, and 100% purity.',
-    bgImage: 'https://toordal.com/wp-content/uploads/2017/08/oily-min.jpg',
-    productPhoto: 'https://images.unsplash.com/photo-1612708056732-9e5bc0016178?w=600&h=420&fit=crop&auto=format',
-    badge: '✨ #1 Bestseller',
-    productId: 'ldf-super-premium-toor-dal-oily',
     specs: ['De-husked & Split', 'Natural Oil Polished', '12 Months Shelf Life'],
+    productId: 'ldf-super-premium-toor-dal-oily',
   },
   {
-    id: 'unpolished-toor-dal',
-    title: 'Daily Feast Unpolished Toor Dal',
-    subtitle: 'Pure & Natural — Intact Dietary Fibre',
-    tag: '🌿 Zero Added Oil or Water',
-    desc: 'Processed without added oil or water to keep natural dietary fibre intact. Fast-cooking, wholesome, and nutritious for every Indian home.',
-    bgImage: 'https://toordal.com/wp-content/uploads/2017/08/plain-min.jpg',
-    productPhoto: 'https://images.unsplash.com/photo-1590517136325-5ddc364fc36f?w=600&h=420&fit=crop&auto=format',
-    badge: '🌱 100% Unpolished',
+    id: 'video-2',
+    videoUrl: '/hero-video-2.mp4',
+    cdnFallback: 'https://www.laxmidals.com/cdn/shop/videos/c/vp/a4aa3133e0de46b6b3c47f49cca9b37a/a4aa3133e0de46b6b3c47f49cca9b37a.SD-480p-0.9Mbps-49234720.mp4?v=0',
+    title: 'Vasad Automated Milling & Sortex',
+    subtitle: 'From Golden Harvest to Hygienic BOPP Packaging',
+    tag: '🌿 100% Unpolished & Pure',
+    desc: 'State-of-the-art optical color sorting with 2048-camera precision at our Vasad facility to guarantee zero impurities and maximum nutritional value.',
+    specs: ['High Dietary Fibre', 'Sortex 2048 Camera Sorted', 'AGMARK Quality Assured'],
     productId: 'ldf-unpolished-toor-dal',
-    specs: ['High Fibre Content', 'No Artificial Polish', 'Quick Cooking'],
-  },
-  {
-    id: 'vasad-facility',
-    title: 'Vasad Automated Sortex Facility',
-    subtitle: 'From Harvest to Hygienic BOPP Packaging',
-    tag: '⚡ 65+ Years Milling Heritage',
-    desc: 'Equipped with 2048-camera optical Sortex colour sorting machines and automated weighing to ensure every grain of Laxmi Toor Dal meets stringent purity standards.',
-    bgImage: 'https://toordal.com/wp-content/uploads/2017/03/toor-dal-300x198.jpg',
-    productPhoto: 'https://toordal.com/wp-content/uploads/2017/01/PROCESSING-A.png',
-    badge: '🏭 Vasad Milling Plant',
-    productId: 'prorich-toor-dal-oily',
-    specs: ['Sortex Optical Sorted', 'AGMARK Quality Assured', 'BOPP Airtight Pack'],
   },
 ]
 
-// ─── Hero Component with Rectangular Clean Layout ─────────────────────────────
+// ─── Hero Video Slideshow Component ──────────────────────────────────────────
 
 function HeroSection({ navigate }: { navigate: NavigateFn }) {
-  const SLIDE_DURATION = 5000
+  const SLIDE_DURATION = 8000
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0)
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true)
-  const [progress, setProgress] = useState(0)
-  const slide = heroSlides[currentSlideIndex]
+  const slide = heroVideoSlides[currentSlideIndex]
 
   useEffect(() => {
-    if (!isAutoPlaying) {
-      setProgress(0)
-      return
-    }
-    const startTime = Date.now()
-    const interval = setInterval(() => {
-      const elapsed = Date.now() - startTime
-      const currentProgress = Math.min((elapsed / SLIDE_DURATION) * 100, 100)
-      setProgress(currentProgress)
-      if (elapsed >= SLIDE_DURATION) {
-        setCurrentSlideIndex((prev) => (prev + 1) % heroSlides.length)
-        setProgress(0)
-      }
-    }, 30)
-    return () => clearInterval(interval)
-  }, [isAutoPlaying, currentSlideIndex])
-
-  const nextSlide = () => {
-    setIsAutoPlaying(false)
-    setProgress(0)
-    setCurrentSlideIndex((prev) => (prev + 1) % heroSlides.length)
-  }
-
-  const prevSlide = () => {
-    setIsAutoPlaying(false)
-    setProgress(0)
-    setCurrentSlideIndex((prev) => (prev - 1 + heroSlides.length) % heroSlides.length)
-  }
+    const timer = setInterval(() => {
+      setCurrentSlideIndex((prev) => (prev + 1) % heroVideoSlides.length)
+    }, SLIDE_DURATION)
+    return () => clearInterval(timer)
+  }, [])
 
   return (
-    <section
-      className="relative min-h-[85vh] lg:min-h-[620px] lg:max-h-[820px] py-16 lg:py-24 flex items-center overflow-hidden bg-primary-dark shadow-2xl z-20"
-      onMouseEnter={() => setIsAutoPlaying(false)}
-      onMouseLeave={() => setIsAutoPlaying(true)}
-    >
-      <div className="absolute inset-0 z-10 pointer-events-none opacity-30">
-        <DiagonalSvgBackground accentColor="rgba(251, 192, 45, 0.25)" />
-      </div>
-      {heroSlides.map((item, idx) => (
+    <section className="relative min-h-[680px] lg:max-h-[850px] py-20 lg:py-28 flex items-center overflow-hidden bg-charcoal shadow-2xl z-20">
+      {/* Fullwidth High-Definition Video Background Slideshow */}
+      {heroVideoSlides.map((vSlide, idx) => (
         <div
-          key={item.id}
-          className={`absolute inset-0 transition-all duration-1000 ease-out ${
-            idx === currentSlideIndex
-              ? 'opacity-35 scale-100 z-0'
-              : 'opacity-0 scale-105 z-[-1]'
+          key={vSlide.id}
+          className={`absolute inset-0 z-0 pointer-events-none overflow-hidden transition-opacity duration-1000 ${
+            idx === currentSlideIndex ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <img
-            src={item.bgImage}
-            alt={item.id}
-            className="w-full h-full object-cover"
-          />
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover scale-100"
+            src={vSlide.videoUrl}
+          >
+            <source src={vSlide.cdnFallback} type="video/mp4" />
+          </video>
         </div>
       ))}
 
-      <div className="absolute inset-0 bg-gradient-to-r from-primary-dark/95 via-primary-dark/85 to-primary-dark/50 z-10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-transparent to-primary-dark/60 z-10" />
+      {/* Contrast Overlay Gradient for Legibility */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/30 z-10 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/50 z-10 pointer-events-none" />
 
-      <div className="absolute top-1/4 -left-20 w-80 h-80 bg-gold/20 rounded-full blur-3xl pointer-events-none z-10 animate-pulse-slow" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none z-10 animate-float-delayed" />
-
-      <div className="relative z-20 max-w-[1280px] mx-auto px-5 lg:px-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-7 text-white animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/20 text-gold font-bold text-xs border border-gold/40 mb-6 backdrop-blur-md">
-              <span>{slide.tag}</span>
-            </div>
-
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] mb-4 text-white tracking-tight">
-              {slide.title}
-            </h1>
-
-            <p className="text-gold font-medium text-lg sm:text-xl mb-4">
-              {slide.subtitle}
-            </p>
-
-            <p className="text-white/80 text-sm sm:text-base leading-relaxed max-w-xl mb-8">
-              {slide.desc}
-            </p>
-
-            <div className="flex flex-wrap gap-2.5 mb-8">
-              {slide.specs.map((spec) => (
-                <span
-                  key={spec}
-                  className="px-3.5 py-1.5 rounded-lg bg-white/10 text-white text-xs font-semibold border border-white/20 backdrop-blur-md flex items-center gap-1.5"
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-                  {spec}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                onClick={() => navigate('products', slide.productId)}
-                className="px-8 py-4 bg-gold text-charcoal font-bold text-sm rounded-xl hover:bg-turmeric shadow-xl hover:shadow-gold/30 transition-all duration-300 hover:-translate-y-0.5"
-              >
-                Explore {slide.title.split(' ')[1]}
-              </button>
-              <button
-                onClick={() => navigate('contact')}
-                className="px-7 py-4 bg-white/15 text-white font-semibold text-sm rounded-xl hover:bg-white/25 border border-white/25 backdrop-blur-md transition-all duration-300"
-              >
-                Bulk & Wholesale Quote
-              </button>
-            </div>
+      <div className="relative z-20 max-w-[1280px] mx-auto px-5 lg:px-10 w-full pt-12 lg:pt-14">
+        <div key={slide.id} className="max-w-2xl text-white animate-fade-in-up">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/20 text-gold font-bold text-xs border border-gold/40 mb-6 backdrop-blur-md">
+            <span>{slide.tag}</span>
           </div>
 
-          <div className="lg:col-span-5 relative animate-fade-in-up-delay-1">
-            <div className="relative rounded-3xl overflow-hidden bg-gradient-to-b from-white/15 to-white/5 border border-white/20 backdrop-blur-md p-4 lg:p-6 shadow-2xl group">
-              <div className="relative rounded-2xl overflow-hidden h-[280px] sm:h-[340px] bg-charcoal/40">
-                <img
-                  key={slide.id}
-                  src={slide.productPhoto}
-                  alt={slide.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute top-4 left-4 bg-gold text-charcoal text-xs font-bold px-3 py-1 rounded-full border border-gold/40 shadow-md">
-                  {slide.badge}
-                </div>
-              </div>
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] mb-4 text-white tracking-tight">
+            {slide.title}
+          </h1>
 
-              <div className="flex items-center justify-between mt-4 pt-2 text-white">
-                <div className="flex items-center gap-2">
-                  {heroSlides.map((_, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => {
-                        setIsAutoPlaying(false)
-                        setProgress(0)
-                        setCurrentSlideIndex(idx)
-                      }}
-                      className={`h-2 rounded-full transition-all duration-300 ${
-                        idx === currentSlideIndex ? 'w-8 bg-gold' : 'w-2 bg-white/40 hover:bg-white/70'
-                      }`}
-                      aria-label={`Go to slide ${idx + 1}`}
-                    />
-                  ))}
-                </div>
+          <p className="text-gold font-semibold text-xl sm:text-2xl mb-4">
+            {slide.subtitle}
+          </p>
 
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={prevSlide}
-                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-charcoal border border-white/20 flex items-center justify-center transition-all"
-                    aria-label="Previous slide"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={nextSlide}
-                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-charcoal border border-white/20 flex items-center justify-center transition-all"
-                    aria-label="Next slide"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
+          <p className="text-white/85 text-base sm:text-lg leading-relaxed max-w-xl mb-8">
+            {slide.desc}
+          </p>
+
+          <div className="flex flex-wrap gap-2.5 mb-10">
+            {slide.specs.map((spec) => (
+              <span
+                key={spec}
+                className="px-4 py-2 rounded-xl bg-white/15 text-white text-xs sm:text-sm font-semibold border border-white/25 backdrop-blur-md flex items-center gap-2"
+              >
+                <span className="w-2 h-2 rounded-full bg-gold" />
+                {spec}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              onClick={() => navigate('products', slide.productId)}
+              className="px-9 py-4 bg-gold text-charcoal font-bold text-sm sm:text-base rounded-xl hover:bg-white hover:text-primary shadow-2xl hover:shadow-gold/40 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              Explore Products
+            </button>
+            <button
+              onClick={() => navigate('contact')}
+              className="px-8 py-4 bg-white/20 text-white font-semibold text-sm sm:text-base rounded-xl hover:bg-white/35 border border-white/30 backdrop-blur-md transition-all duration-300 shadow-lg"
+            >
+              Bulk & Wholesale Quote
+            </button>
           </div>
         </div>
 
-        <div className="mt-8 w-full bg-white/15 h-1 rounded-full overflow-hidden">
-          <div
-            className="bg-gold h-full transition-all duration-75 ease-linear"
-            style={{ width: `${progress}%` }}
-          />
+        {/* Video Slide Indicators & Controls */}
+        <div className="absolute bottom-8 right-8 lg:right-12 flex items-center gap-3 z-30 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/20">
+          <span className="text-xs font-bold text-white/80 mr-1">0{currentSlideIndex + 1} / 0{heroVideoSlides.length}</span>
+          {heroVideoSlides.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentSlideIndex(idx)}
+              className={`h-2.5 rounded-full transition-all duration-500 cursor-pointer ${
+                idx === currentSlideIndex ? 'w-8 bg-gold' : 'w-2.5 bg-white/40 hover:bg-white/70'
+              }`}
+              aria-label={`Go to video slide ${idx + 1}`}
+            />
+          ))}
         </div>
       </div>
     </section>
@@ -254,26 +164,33 @@ function HeroSection({ navigate }: { navigate: NavigateFn }) {
 // ─── Trust Bar ───────────────────────────────────────────────────────────────
 
 const trustItems = [
-  { icon: <ShieldIcon />, title: 'Quality Assured', desc: 'Every batch checked for consistency' },
-  { icon: <CleanIcon />, title: 'Hygienically Processed', desc: 'Clean facility, food-grade packaging' },
-  { icon: <GrainTrustIcon />, title: 'Carefully Selected', desc: 'Sourced from trusted growers' },
-  { icon: <TruckIcon />, title: 'Bulk & Retail Supply', desc: 'From 500g packs to 50kg sacks' },
+  { icon: <ShieldIcon className="w-7 h-7 lg:w-8 lg:h-8" />, title: 'Quality Assured', desc: 'Every batch checked for consistency' },
+  { icon: <CleanIcon className="w-7 h-7 lg:w-8 lg:h-8" />, title: 'Hygienically Processed', desc: 'Clean facility, food-grade packaging' },
+  { icon: <GrainTrustIcon className="w-7 h-7 lg:w-8 lg:h-8" />, title: 'Carefully Selected', desc: 'Sourced from trusted growers' },
+  { icon: <TruckIcon className="w-7 h-7 lg:w-8 lg:h-8" />, title: 'Bulk & Retail Supply', desc: 'From 500g packs to 50kg sacks' },
 ]
 
 function TrustBar() {
   return (
-    <section className="relative bg-gradient-to-r from-primary-dark via-primary to-primary-dark border-y border-gold/30 text-white py-8 overflow-hidden shadow-lg">
-      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#D7A93D_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
-      <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+    <section className="relative bg-gradient-to-r from-primary-dark via-primary to-primary-dark border-y-2 border-gold/40 text-white py-12 lg:py-16 overflow-hidden shadow-xl">
+      <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#D7A93D_1.5px,transparent_1.5px)] [background-size:20px_20px] pointer-events-none" />
+      <div className="relative max-w-[1340px] mx-auto px-5 lg:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {trustItems.map(({ icon, title, desc }) => (
-            <div key={title} className="flex items-start gap-4 group">
-              <div className="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shrink-0 text-gold shadow-md group-hover:scale-110 group-hover:border-gold/60 transition-all duration-300">
+            <div
+              key={title}
+              className="relative flex items-center gap-4 lg:gap-5 group bg-white/10 backdrop-blur-md p-5 rounded-2xl border border-white/20 hover:border-gold/60 hover:bg-white/15 cursor-pointer transition-all duration-300 shadow-md hover:-translate-y-1"
+            >
+              <div className="relative w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-gold/20 backdrop-blur-md border border-gold/40 flex items-center justify-center shrink-0 text-gold shadow-lg group-hover:scale-110 group-hover:bg-gold group-hover:text-charcoal transition-all duration-300">
                 {icon}
+                {/* Big Hand Pointer Indicator Badge on Hover */}
+                <div className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-gold text-charcoal flex items-center justify-center shadow-lg opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 border border-white/40">
+                  <HandPointerIcon className="w-4 h-4" />
+                </div>
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-white group-hover:text-gold transition-colors">{title}</h3>
-                <p className="text-xs text-white/70 mt-0.5 leading-relaxed">{desc}</p>
+                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-white group-hover:text-gold transition-colors leading-snug mb-1">{title}</h3>
+                <p className="text-xs sm:text-sm text-white/80 leading-relaxed">{desc}</p>
               </div>
             </div>
           ))}
@@ -311,11 +228,7 @@ const brandPillars = [
 
 function PillarsSection({ navigate }: { navigate: NavigateFn }) {
   return (
-    <section className="relative py-12 lg:py-16 bg-cream overflow-hidden">
-      <div className="absolute inset-0 opacity-45 pointer-events-none overflow-hidden">
-        <DiagonalSvgBackground accentColor="rgba(198, 40, 40, 0.18)" />
-      </div>
-
+    <section className="relative py-12 lg:py-16 bg-cream border-b border-sand/60 overflow-hidden">
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 lg:px-10">
         <div className="text-center mb-12 animate-fade-in-up">
           <SectionLabel center>Our Core Promises</SectionLabel>
@@ -749,8 +662,8 @@ function QualityProcess() {
 
 function CertificationsSection() {
   return (
-    <section className="relative py-10 lg:py-12 bg-sand/60 border-b border-sand">
-      <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
+    <section className="relative py-12 lg:py-16 bg-sand/50 overflow-hidden border-b border-sand">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-5 lg:px-10">
         <div className="text-center mb-10 animate-fade-in-up">
           <SectionLabel center>Quality & Exports</SectionLabel>
           <h2 className="font-serif text-3xl lg:text-4xl font-semibold text-charcoal">
@@ -798,7 +711,7 @@ function WhyChooseUs() {
       {/* Background Vector Orbs */}
       <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none animate-pulse-slow" />
       
-      <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-5 lg:px-10">
         <div className="text-center mb-14 animate-fade-in-up">
           <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-3">Why Laxmi Dals</p>
           <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-white">
@@ -832,11 +745,6 @@ function BulkCTA({ navigate }: { navigate: NavigateFn }) {
     <section className="relative py-12 lg:py-16 bg-cream overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
         <div className="relative rounded-3xl bg-gradient-to-r from-primary-dark via-primary to-primary-dark overflow-hidden border border-gold/30 shadow-2xl p-8 lg:p-14 text-white">
-          {/* Dynamic SVG Diagonal Overlay Accent */}
-          <div className="absolute inset-0 pointer-events-none opacity-20 z-0">
-            <DiagonalSvgBackground accentColor="rgba(251, 192, 45, 0.3)" />
-          </div>
-
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 animate-fade-in-up">
             <div>
               <span className="inline-block text-gold text-xs font-bold uppercase tracking-wider mb-2">Wholesale & Distributor Supply</span>
@@ -912,32 +820,45 @@ function TestimonialsSection() {
 
 function ContactTeaser({ navigate }: { navigate: NavigateFn }) {
   return (
-    <section className="py-12 lg:py-16 bg-white">
-      <div className="max-w-[1280px] mx-auto px-5 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+    <section className="relative py-16 lg:py-24 bg-cream/90 overflow-hidden border-t border-sand/60">
+      {/* Reduced Opacity Blurred Graphic Background Artwork (3360X2240_2) */}
+      <div className="absolute inset-0 pointer-events-none opacity-15 overflow-hidden">
+        <img
+          src="/why-india-trusts-bg.jpg"
+          alt="Get In Touch Soft Graphic Background"
+          className="w-full h-full object-cover filter blur-md mix-blend-multiply scale-105"
+        />
+      </div>
+      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none animate-pulse-slow" />
+      
+      <div className="relative z-10 max-w-[1280px] mx-auto px-5 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div>
             <SectionLabel>Get In Touch</SectionLabel>
-            <h2 className="font-serif text-4xl lg:text-5xl font-semibold text-charcoal leading-tight mb-5">
+            <h2 className="font-serif text-5xl lg:text-6xl font-bold text-charcoal leading-tight mb-6">
               Let's Talk
             </h2>
-            <p className="text-charcoal/60 leading-relaxed mb-8 max-w-md">
-              Whether you are looking for retail packs, wholesale pricing, distributor partnerships or bulk supply — our team is ready to help.
+            <p className="text-charcoal/75 text-base sm:text-lg lg:text-xl leading-relaxed mb-10 max-w-lg">
+              Whether you are looking for retail packs, wholesale pricing, distributor partnerships or bulk supply — our Vasad sales team is ready to help.
             </p>
 
-            <div className="space-y-5">
+            <div className="space-y-6">
               {[
                 { icon: <PhoneIconSm />, label: 'Domestic (Toll-Free)', value: '1800 572 4546' },
                 { icon: <PhoneIconSm />, label: 'International / Corporate', value: '+91 98250 45598' },
                 { icon: <MailIconSm />, label: 'Email', value: 'info@toordal.com' },
                 { icon: <LocationIconSm />, label: 'Address', value: 'Approach Road, Vasad — 388 306, Dist. Anand, Gujarat' },
               ].map(({ icon, label, value }) => (
-                <div key={label} className="flex items-start gap-4">
-                  <div className="w-9 h-9 rounded-lg bg-primary/8 flex items-center justify-center text-primary shrink-0">
+                <div
+                  key={label}
+                  className="flex items-center gap-4 p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-primary/25 shadow-[0_4px_20px_rgba(198,40,40,0.12)] hover:border-primary/50 hover:shadow-[0_6px_25px_rgba(198,40,40,0.2)] transition-all duration-300"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0 shadow-xs">
                     {icon}
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-charcoal/40 uppercase tracking-wide">{label}</p>
-                    <p className="text-sm font-medium text-charcoal mt-0.5">{value}</p>
+                    <p className="text-xs font-bold text-primary uppercase tracking-wider">{label}</p>
+                    <p className="text-base sm:text-lg font-bold text-charcoal mt-0.5">{value}</p>
                   </div>
                 </div>
               ))}
@@ -962,24 +883,27 @@ function QuickEnquiryForm() {
 
   if (submitted) {
     return (
-      <div className="bg-primary/5 border border-primary/15 rounded-2xl p-10 flex flex-col items-center justify-center text-center min-h-[340px]">
-        <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4">
-          <CheckCircleIcon className="w-7 h-7" />
+      <div className="bg-white/95 backdrop-blur-md rounded-3xl p-10 border-2 border-primary/40 shadow-[0_10px_35px_rgba(198,40,40,0.25)] flex flex-col items-center justify-center text-center min-h-[380px]">
+        <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4 shadow-md">
+          <CheckCircleIcon className="w-8 h-8" />
         </div>
-        <h3 className="font-serif text-2xl font-semibold text-charcoal mb-2">Thank You!</h3>
-        <p className="text-charcoal/60 text-sm max-w-xs">
-          Our team will contact you shortly.
+        <h3 className="font-serif text-3xl font-bold text-charcoal mb-2">Thank You!</h3>
+        <p className="text-charcoal/70 text-base max-w-xs">
+          Our Vasad sales team will contact you shortly.
         </p>
       </div>
     )
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-cream rounded-2xl p-7 space-y-4">
-      <h3 className="font-serif text-xl font-semibold text-charcoal">Quick Enquiry</h3>
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white/95 backdrop-blur-md rounded-3xl p-8 lg:p-10 border-2 border-primary/35 shadow-[0_10px_35px_rgba(198,40,40,0.22)] hover:shadow-[0_15px_45px_rgba(198,40,40,0.32)] hover:border-primary/60 transition-all duration-300 space-y-5"
+    >
+      <h3 className="font-serif text-2xl lg:text-3xl font-bold text-charcoal mb-2">Quick Enquiry</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="home-name" className="block text-xs font-semibold text-charcoal/55 uppercase tracking-wide mb-1.5">Full Name</label>
+          <label htmlFor="home-name" className="block text-xs font-bold text-charcoal/70 uppercase tracking-wider mb-2">Full Name</label>
           <input
             id="home-name"
             type="text"
@@ -987,11 +911,11 @@ function QuickEnquiryForm() {
             placeholder="Your name"
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
-            className="w-full px-4 py-3 text-sm bg-white border border-sand rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+            className="w-full px-4 py-3.5 text-base bg-cream/50 border border-sand rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
           />
         </div>
         <div>
-          <label htmlFor="home-phone" className="block text-xs font-semibold text-charcoal/55 uppercase tracking-wide mb-1.5">Phone</label>
+          <label htmlFor="home-phone" className="block text-xs font-bold text-charcoal/70 uppercase tracking-wider mb-2">Phone</label>
           <input
             id="home-phone"
             type="tel"
@@ -999,7 +923,7 @@ function QuickEnquiryForm() {
             placeholder="+91 XXXXX XXXXX"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            className="w-full px-4 py-3 text-sm bg-white border border-sand rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-colors"
+            className="w-full px-4 py-3.5 text-base bg-cream/50 border border-sand rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
           />
         </div>
       </div>
@@ -1090,25 +1014,33 @@ function CheckCircleIcon({ className }: { className?: string }) {
   )
 }
 
-function ShieldIcon() {
+function HandPointerIcon({ className = "w-4 h-4" }: { className?: string }) {
   return (
-    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+      <path fillRule="evenodd" d="M10.5 3.75a.75.75 0 01.75.75v5.25a.75.75 0 001.5 0V4.5a.75.75 0 011.5 0v5.25a.75.75 0 001.5 0V6a.75.75 0 011.5 0v6.75a5.25 5.25 0 01-5.25 5.25h-1.5a6.75 6.75 0 01-6.75-6.75v-1.5a2.25 2.25 0 014.5 0v.75a.75.75 0 001.5 0v-6a.75.75 0 011.5 0v6.75a.75.75 0 001.5 0V4.5a.75.75 0 01.75-.75z" clipRule="evenodd" />
+    </svg>
+  )
+}
+
+function ShieldIcon({ className = "w-7 h-7" }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
     </svg>
   )
 }
 
-function CleanIcon() {
+function CleanIcon({ className = "w-7 h-7" }: { className?: string }) {
   return (
-    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
     </svg>
   )
 }
 
-function GrainTrustIcon() {
+function GrainTrustIcon({ className = "w-7 h-7" }: { className?: string }) {
   return (
-    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
       <ellipse cx="12" cy="12" rx="5" ry="8" />
       <path strokeLinecap="round" d="M12 4c0 0-3 3-3 8s3 8 3 8" />
       <path strokeLinecap="round" d="M12 4c0 0 3 3 3 8s-3 8-3 8" />
@@ -1116,9 +1048,9 @@ function GrainTrustIcon() {
   )
 }
 
-function TruckIcon() {
+function TruckIcon({ className = "w-7 h-7" }: { className?: string }) {
   return (
-    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
+    <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
     </svg>
   )

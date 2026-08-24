@@ -35,17 +35,11 @@ export default function Header({ currentPage, navigate }: HeaderProps) {
   const isLight = scrolled || currentPage !== 'home'
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isLight
-          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-sand'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-[1280px] mx-auto px-5 lg:px-10 h-[76px] flex items-center justify-between gap-6">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-primary-dark/95 backdrop-blur-md shadow-lg border-b border-gold/30 transition-all duration-300">
+      <div className="max-w-[1280px] mx-auto px-5 lg:px-10 h-[92px] py-3.5 flex items-center justify-between gap-6">
         {/* Logo & Brand Title */}
         <button onClick={() => handleNav('home')} className="flex items-center gap-3.5 shrink-0 group text-left">
-          <div className="h-12 lg:h-14 px-3 py-1.5 bg-white rounded-xl border border-sand shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+          <div className="h-12 lg:h-14 px-3 py-1.5 bg-white rounded-xl border border-gold/40 shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform">
             <img
               src={brandAssets.logo}
               alt="Laxmi Toor Dal Logo"
@@ -54,7 +48,7 @@ export default function Header({ currentPage, navigate }: HeaderProps) {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className={`text-2xl lg:text-3xl font-bold font-serif leading-none tracking-wide ${isLight ? 'text-charcoal' : 'text-white'}`}>
+              <span className="text-2xl lg:text-3xl font-bold font-serif leading-none tracking-wide text-white">
                 LAXMI
               </span>
               <span className="px-2 py-0.5 bg-gold text-charcoal text-[11px] font-bold rounded-md tracking-wider uppercase shadow-2xs">
@@ -77,12 +71,8 @@ export default function Header({ currentPage, navigate }: HeaderProps) {
                 onClick={() => handleNav(page)}
                 className={`px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
                   isActive
-                    ? isLight
-                      ? 'text-primary bg-primary/10 shadow-2xs border border-primary/15'
-                      : 'text-white bg-white/25 backdrop-blur-md border border-white/30 shadow-xs'
-                    : isLight
-                    ? 'text-charcoal/80 hover:text-primary hover:bg-primary/5 font-medium'
-                    : 'text-white/85 hover:text-white hover:bg-white/15 font-medium'
+                    ? 'text-charcoal bg-gold font-bold shadow-md border border-gold/60'
+                    : 'text-white/90 hover:text-gold hover:bg-white/10 font-medium'
                 }`}
               >
                 {label}
@@ -98,26 +88,20 @@ export default function Header({ currentPage, navigate }: HeaderProps) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
-            className={`hidden sm:flex w-9 h-9 items-center justify-center rounded-full transition-colors ${
-              isLight
-                ? 'text-[#25D366] hover:bg-[#25D366]/10'
-                : 'text-white/75 hover:text-white hover:bg-white/10'
-            }`}
+            className="hidden sm:flex w-9 h-9 items-center justify-center rounded-full text-[#25D366] bg-white/10 hover:bg-[#25D366] hover:text-white transition-all duration-200"
           >
             <WhatsAppIcon className="w-[18px] h-[18px]" />
           </a>
           <button
             onClick={() => handleNav('contact')}
-            className="hidden lg:block px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary-dark transition-colors"
+            className="hidden lg:block px-5 py-2.5 bg-gold text-charcoal font-bold text-sm rounded-lg hover:bg-white hover:text-primary transition-all duration-200 shadow-md"
           >
             Enquire Now
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation"
-            className={`lg:hidden p-2 rounded-lg transition-colors ${
-              isLight ? 'text-charcoal hover:bg-sand' : 'text-white hover:bg-white/10'
-            }`}
+            className="lg:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
           >
             {mobileOpen ? <CloseIcon className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
           </button>
@@ -130,7 +114,7 @@ export default function Header({ currentPage, navigate }: HeaderProps) {
           mobileOpen ? 'max-h-[500px]' : 'max-h-0'
         }`}
       >
-        <div className="bg-white border-t border-sand px-5 py-4">
+        <div className="bg-primary-dark border-t border-gold/30 px-5 py-4 text-white">
           <nav className="flex flex-col gap-1 mb-4">
             {navLinks.map(({ label, page }) => (
               <button
@@ -138,23 +122,23 @@ export default function Header({ currentPage, navigate }: HeaderProps) {
                 onClick={() => handleNav(page)}
                 className={`w-full text-left px-4 py-3 text-sm font-medium rounded-lg transition-colors ${
                   currentPage === page
-                    ? 'text-primary bg-primary/8'
-                    : 'text-charcoal hover:text-primary hover:bg-primary/5'
+                    ? 'text-charcoal bg-gold font-bold'
+                    : 'text-white/90 hover:text-gold hover:bg-white/10'
                 }`}
               >
                 {label}
               </button>
             ))}
           </nav>
-          <div className="flex gap-3 pt-3 border-t border-sand">
+          <div className="flex gap-3 pt-3 border-t border-gold/20">
             <button
               onClick={() => handleNav('contact')}
-              className="flex-1 py-3 bg-primary text-white text-sm font-semibold rounded-lg"
+              className="flex-1 py-3 bg-gold text-charcoal text-sm font-bold rounded-lg"
             >
               Enquire Now
             </button>
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/919825045598"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 py-3 bg-[#25D366] text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2"

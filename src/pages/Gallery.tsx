@@ -18,15 +18,16 @@ export default function Gallery({ navigate }: GalleryProps) {
       : galleryImages.filter((img) => img.category === activeCategory)
 
   return (
-    <div className="min-h-screen bg-cream pt-24">
-      {/* Page header */}
-      <div className="relative bg-primary-dark py-20 lg:py-24 overflow-hidden">
-        <div className="absolute inset-0 opacity-15">
+    <div className="min-h-screen bg-cream">
+      {/* Page header with Pure High-Definition Photo Background */}
+      <div className="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-charcoal">
+        <div className="absolute inset-0">
           <img
-            src="https://toordal.com/wp-content/uploads/2015/05/hero_inner_pages-min-min.jpg"
-            alt="Laxmi Dals Media Gallery"
-            className="w-full h-full object-cover"
+            src="https://images.unsplash.com/photo-1595246140625-573b715d11dc?auto=format&fit=crop&q=80&w=2000"
+            alt="Laxmi Dals Media Gallery Milling Plant"
+            className="w-full h-full object-cover opacity-75"
           />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-transparent" />
         </div>
         <div className="relative max-w-[1280px] mx-auto px-5 lg:px-10">
           <nav className="flex items-center gap-2 text-xs text-white/40 mb-6 animate-fade-in-up">
